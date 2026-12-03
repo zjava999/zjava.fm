@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zjava.fm — TOP 1 RADIO WORLDWIDE • SAME BANGERY</title>
-  <!-- Czcionka Inter dla dopracowanego interfejsu studyjnego -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,43 +16,23 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
-          colors: {
-            studio: {
-              bg: '#06070c',
-              surface: '#0d1019',
-              card: '#121623',
-              border: 'rgba(255, 255, 255, 0.09)',
-            }
-          },
           keyframes: {
-            cinemaOrbitA: {
-              '0%': { transform: 'translate3d(-4%, -3%, 0) scale(1.55) rotate(0deg)' },
-              '50%': { transform: 'translate3d(4%, 3%, 0) scale(1.7) rotate(180deg)' },
-              '100%': { transform: 'translate3d(-4%, -3%, 0) scale(1.55) rotate(360deg)' },
-            },
-            cinemaOrbitB: {
-              '0%': { transform: 'translate3d(4%, -2%, 0) scale(1.5) rotate(360deg)' },
-              '50%': { transform: 'translate3d(-4%, 4%, 0) scale(1.65) rotate(180deg)' },
-              '100%': { transform: 'translate3d(4%, -2%, 0) scale(1.5) rotate(0deg)' },
-            },
             eqBar: {
-              '0%, 100%': { transform: 'scaleY(0.28)' },
-              '50%': { transform: 'scaleY(1)' },
+              '0%, 100%': { transform: 'scaleY(0.3)' },
+              '50%': { transform: 'scaleY(0.95)' },
             },
             dotPulse: {
-              '0%, 100%': { opacity: '0.28', transform: 'translate3d(0,0,0) scale(0.85)' },
-              '50%': { opacity: '1', transform: 'translate3d(0,0,0) scale(1.22)' },
+              '0%, 100%': { opacity: '0.3', transform: 'scale(0.9)' },
+              '50%': { opacity: '1', transform: 'scale(1.15)' },
             }
           },
           animation: {
-            cinemaOrbitA: 'cinemaOrbitA 44s linear infinite',
-            cinemaOrbitB: 'cinemaOrbitB 56s linear infinite',
-            eq1: 'eqBar 0.85s ease-in-out infinite',
-            eq2: 'eqBar 0.62s ease-in-out 0.14s infinite',
-            eq3: 'eqBar 1.02s ease-in-out 0.28s infinite',
-            dot1: 'dotPulse 1.35s ease-in-out infinite',
-            dot2: 'dotPulse 1.35s ease-in-out 0.22s infinite',
-            dot3: 'dotPulse 1.35s ease-in-out 0.44s infinite',
+            eq1: 'eqBar 1.1s ease-in-out infinite',
+            eq2: 'eqBar 0.85s ease-in-out 0.18s infinite',
+            eq3: 'eqBar 1.25s ease-in-out 0.35s infinite',
+            dot1: 'dotPulse 1.5s ease-in-out infinite',
+            dot2: 'dotPulse 1.5s ease-in-out 0.25s infinite',
+            dot3: 'dotPulse 1.5s ease-in-out 0.5s infinite',
           }
         }
       }
@@ -64,10 +42,9 @@
     :root {
       --album-primary: 16, 185, 129;
       --album-accent: 139, 92, 246;
-      --album-deep: 6, 7, 12;
+      --album-deep: 8, 10, 16;
       --album-hex: #10b981;
       --album-accent-hex: #8b5cf6;
-      --beat-pulse: 0;
     }
 
     html, body {
@@ -79,30 +56,58 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Subtelna siatka studyjna w tle */
-    .studio-grid-overlay {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-
-    /* Dynamiczna poświata reagująca na barwy okładki i puls utworu */
+    /* Dynamiczne tło dopasowane do barw albumu (bez ciężkiego bluru pełnoekranowego) */
     .adaptive-color-wash {
       background:
-        radial-gradient(circle at 14% 14%, rgba(var(--album-primary), 0.26), transparent 46%),
-        radial-gradient(circle at 86% 20%, rgba(var(--album-accent), 0.25), transparent 48%),
-        radial-gradient(circle at 50% 92%, rgba(var(--album-primary), 0.14), transparent 58%),
-        linear-gradient(to bottom, rgba(var(--album-deep), 0.65), rgba(6, 7, 12, 0.96));
-      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        radial-gradient(circle at 15% 15%, rgba(var(--album-primary), 0.24), transparent 48%),
+        radial-gradient(circle at 85% 22%, rgba(var(--album-accent), 0.22), transparent 50%),
+        linear-gradient(180deg, rgba(var(--album-deep), 0.92) 0%, #06070c 100%);
+      transition: background 0.75s ease;
     }
 
     .cover-reactive-halo {
       box-shadow:
-        0 0 calc(28px + var(--beat-pulse) * 26px) rgba(var(--album-primary), calc(0.28 + var(--beat-pulse) * 0.26)),
-        0 0 calc(56px + var(--beat-pulse) * 34px) rgba(var(--album-accent), 0.18),
-        0 24px 55px rgba(0, 0, 0, 0.75);
-      transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        0 0 36px rgba(var(--album-primary), 0.26),
+        0 20px 45px rgba(0, 0, 0, 0.72);
+      transition: box-shadow 0.6s ease;
+    }
+
+    /* Płynne przejście okładki (crossfade) */
+    .cover-crossfade-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    /* Chowanie sekcji wyboru playlisty i banera podczas słuchania (z podglądem po najechaniu) */
+    .collapsible-listening-drawer {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin 0.38s ease;
+    }
+
+    .collapsible-listening-drawer > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    body.is-listening-hidden .collapsible-listening-drawer {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    header:hover .collapsible-listening-drawer,
+    header:focus-within .collapsible-listening-drawer,
+    .banner-wrapper:hover .collapsible-listening-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     input[type="range"].studio-slider {
@@ -127,12 +132,11 @@
       border-radius: 9999px;
       background: rgb(var(--album-primary));
       border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(var(--album-primary), 0.85);
-      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+      transition: transform 0.12s ease, background-color 0.4s ease;
     }
 
     input[type="range"].studio-slider:hover::-webkit-slider-thumb {
-      transform: scale(1.2);
+      transform: scale(1.15);
     }
 
     input[type="range"].studio-slider::-moz-range-track {
@@ -147,7 +151,6 @@
       border-radius: 9999px;
       background: rgb(var(--album-primary));
       border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(var(--album-primary), 0.85);
     }
 
     .custom-scroll::-webkit-scrollbar {
@@ -162,43 +165,26 @@
       background: rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(var(--album-primary), 0.55);
-    }
 
-    /* =====================================================================
-       WARSTWY TŁA GPU (WYSOKA JAKOŚĆ KOLORU BEZ DŁAWIENIA GPU)
-       ===================================================================== */
-    .gpu-ambient-layer {
-      transform: translate3d(0, 0, 0) scale(1.42);
-      filter: blur(36px) saturate(165%) contrast(106%);
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-    }
-
-    /* =====================================================================
-       LIVE LYRICS — 120 FPS ENGINE
-       Sprężyste przejścia transform + opacity + płynne wypełnianie wersu
-       ===================================================================== */
+    /* Tekst piosenki — płynne, lekkie przejścia bez ciężkich filtrów */
     .live-lyrics-viewport {
       position: relative;
-      contain: layout style paint;
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.82) 11%,
-        #000000 23%,
-        #000000 77%,
-        rgba(0, 0, 0, 0.82) 89%,
+        rgba(0, 0, 0, 0.85) 12%,
+        #000000 24%,
+        #000000 76%,
+        rgba(0, 0, 0, 0.85) 88%,
         transparent 100%
       );
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.82) 11%,
-        #000000 23%,
-        #000000 77%,
-        rgba(0, 0, 0, 0.82) 89%,
+        rgba(0, 0, 0, 0.85) 12%,
+        #000000 24%,
+        #000000 76%,
+        rgba(0, 0, 0, 0.85) 88%,
         transparent 100%
       );
       scrollbar-width: none;
@@ -210,108 +196,68 @@
 
     .live-lyric-line {
       transform-origin: left center;
-      font-weight: 850;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
       color: #ffffff;
-      opacity: 0.22;
-      transform: translate3d(0, 0, 0) scale(0.945);
-      transition:
-        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.24;
+      transform: translate3d(0, 0, 0) scale(0.96);
+      transition: transform 0.32s ease, opacity 0.28s ease;
       will-change: transform, opacity;
-      backface-visibility: hidden;
       user-select: none;
     }
 
     .live-lyric-line.is-near {
-      opacity: 0.46;
-      transform: translate3d(0, 0, 0) scale(0.975);
+      opacity: 0.48;
+      transform: translate3d(0, 0, 0) scale(0.98);
     }
 
     .live-lyric-line.is-past {
-      opacity: 0.18;
-      transform: translate3d(0, 0, 0) scale(0.945);
+      opacity: 0.2;
+      transform: translate3d(0, 0, 0) scale(0.96);
     }
 
     .live-lyric-line:hover {
       opacity: 0.9 !important;
-      transform: translate3d(2px, 0, 0) scale(0.992) !important;
     }
 
     .live-lyric-line.is-active {
       opacity: 1 !important;
-      transform: translate3d(0, -1px, 0) scale(1.04) !important;
-      text-shadow:
-        0 4px 28px rgba(255, 255, 255, 0.25),
-        0 0 42px rgba(var(--album-primary), 0.28);
+      transform: translate3d(0, 0, 0) scale(1.03) !important;
+      color: #ffffff;
     }
 
-    /* Wypełnienie śpiewanego wersu sterowane bezpośrednio przez --line-pct (0% - 100%) */
-    .live-lyric-fill {
-      background-image: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        #ffffff var(--line-pct, 0%),
-        rgba(255, 255, 255, 0.44) calc(var(--line-pct, 0%) + 0.1%),
-        rgba(255, 255, 255, 0.44) 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Pełny ekran Cinema Mode */
     #cinema-lyrics-modal {
-      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s ease, transform 0.22s ease;
       will-change: opacity, transform;
     }
     #cinema-lyrics-modal.is-closed {
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, 0, 0) scale(1.025);
+      transform: scale(1.015);
     }
     #cinema-lyrics-modal.is-open {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: scale(1);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-white/20 selection:text-white">
-  <!-- Dynamiczne tło ambientowe dopasowane do barw albumu + wizualizator tła -->
+  <!-- Lekkie dynamiczne tło dopasowane do barw albumu -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div
-      id="ambient-cover-bg"
-      class="gpu-ambient-layer absolute -inset-16 bg-cover bg-center opacity-30 transition-opacity duration-700"
-    ></div>
     <div class="adaptive-color-wash absolute inset-0"></div>
-    <canvas id="bg-visualizer-canvas" class="absolute inset-0 w-full h-full opacity-35"></canvas>
-    <div class="studio-grid-overlay absolute inset-0 opacity-65"></div>
   </div>
 
   <!-- =====================================================================
-       TRYB PEŁNOEKRANOWY: ZJAVA.FM CINEMA MODE (120 FPS)
+       TRYB PEŁNOEKRANOWY: ZJAVA.FM CINEMA MODE (LEKKI DLA GPU)
        ===================================================================== -->
   <div
     id="cinema-lyrics-modal"
     aria-hidden="true"
-    class="is-closed fixed inset-0 z-50 bg-[#05060a] flex flex-col overflow-hidden"
+    class="is-closed fixed inset-0 z-50 bg-[#06070c] flex flex-col overflow-hidden"
   >
-    <!-- Dwie niezależne chmury światła z okładki albumu -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div
-        id="cinema-bg-layer-1"
-        class="gpu-ambient-layer absolute -inset-20 bg-cover bg-center opacity-50 animate-cinemaOrbitA"
-      ></div>
-      <div
-        id="cinema-bg-layer-2"
-        class="gpu-ambient-layer absolute -inset-24 bg-cover bg-center opacity-35 mix-blend-screen animate-cinemaOrbitB"
-      ></div>
-      <div
-        class="adaptive-color-wash absolute inset-0 opacity-85"
-      ></div>
-    </div>
+    <div class="adaptive-color-wash absolute inset-0 pointer-events-none"></div>
 
     <!-- Górny pasek nawigacji Cinema Mode -->
     <div class="relative z-10 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
@@ -319,9 +265,6 @@
         <span class="text-lg font-black tracking-tight text-white">zjava<span style="color: var(--album-hex);">.fm</span></span>
         <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-white/95 border border-white/15">
           TOP 1 WORLDWIDE • CINEMA LYRICS
-        </span>
-        <span id="cinema-sync-badge" class="hidden sm:inline-block text-xs font-bold" style="color: var(--album-hex);">
-          ● 120 HZ LIVE SYNC
         </span>
       </div>
 
@@ -350,15 +293,24 @@
 
     <!-- Główna siatka Cinema Mode -->
     <div class="relative z-10 flex-1 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
-      <!-- LEWA KOLUMNA: Okładka i pełne sterowanie -->
+      <!-- LEWA KOLUMNA: Okładka z płynnym przejściem (crossfade) i sterowanie -->
       <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full">
-        <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80">
+        <div class="cover-reactive-halo relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80 rounded-3xl overflow-hidden border border-white/20 bg-[#121622]">
           <img
-            id="cinema-cover"
+            id="cinema-cover-a"
             src="https://placehold.co/512x512/131724/10b981?text=zjava.fm"
             alt="Okładka utworu"
             crossorigin="anonymous"
-            class="cover-reactive-halo relative w-full h-full rounded-3xl object-cover border border-white/20"
+            class="cover-crossfade-img opacity-100"
+            onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm'"
+          />
+          <img
+            id="cinema-cover-b"
+            src="https://placehold.co/512x512/131724/10b981?text=zjava.fm"
+            alt=""
+            aria-hidden="true"
+            crossorigin="anonymous"
+            class="cover-crossfade-img opacity-0"
             onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm'"
           />
         </div>
@@ -416,7 +368,7 @@
             id="cinema-btn-play-pause"
             type="button"
             title="Odtwarzaj / Pauza"
-            class="w-16 h-16 rounded-full bg-white text-slate-950 hover:scale-105 shadow-2xl flex items-center justify-center transition active:scale-95"
+            class="w-16 h-16 rounded-full bg-white text-slate-950 hover:scale-105 shadow-xl flex items-center justify-center transition active:scale-95"
           >
             <svg id="cinema-icon-play" class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z"/>
@@ -473,14 +425,14 @@
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: Kinowy strumień tekstu 120 FPS -->
+      <!-- PRAWA KOLUMNA: Tekst piosenki na pełnym ekranie -->
       <div class="lg:col-span-7 h-[46vh] lg:h-[78vh] flex flex-col justify-center">
         <div
           id="cinema-lyrics-container"
-          class="live-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-7 sm:space-y-9"
+          class="live-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-6 sm:space-y-8"
         >
           <div class="text-center py-20 text-lg text-white/60 font-bold">
-            Włącz utwór, aby wyświetlić zsynchronizowany tekst na pełnym ekranie.
+            Włącz utwór, aby wyświetlić tekst piosenki na pełnym ekranie.
           </div>
         </div>
       </div>
@@ -489,13 +441,13 @@
 
   <!-- GÓRNY PASEK STUDIA RADIOWEGO -->
   <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]/95">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marka zjava.fm + odznaka TOP 1 RADIO WORLDWIDE + ON AIR -->
         <div class="flex items-center gap-3 flex-wrap">
           <div class="flex items-center gap-2.5">
             <div
-              class="w-10 h-10 rounded-xl p-[1px] shadow-lg transition-all duration-700"
+              class="w-10 h-10 rounded-xl p-[1px] transition-all duration-500"
               style="background: linear-gradient(135deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
             >
               <div class="w-full h-full rounded-[11px] bg-[#0c1018] flex items-center justify-center font-black text-lg tracking-tighter text-white">
@@ -506,19 +458,18 @@
               <div class="flex items-center gap-2">
                 <span class="text-xl font-black tracking-tight text-white">zjava<span style="color: var(--album-hex);">.fm</span></span>
                 <span
-                  class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md border text-white transition-colors duration-700"
+                  class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md border text-white transition-colors duration-500"
                   style="background-color: rgba(var(--album-primary), 0.18); border-color: rgba(var(--album-primary), 0.4);"
                 >
                   TOP 1 WORLDWIDE
                 </span>
               </div>
               <p class="text-[11px] font-semibold tracking-widest uppercase text-slate-400">
-                SAME BANGERY • 120 HZ STUDIO STREAM DECK
+                SAME BANGERY • STUDIO STREAM DECK
               </p>
             </div>
           </div>
 
-          <!-- Status ON AIR -->
           <div id="on-air-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-slate-300 transition-all">
             <span id="on-air-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
             <span id="on-air-text">STANDBY</span>
@@ -549,7 +500,7 @@
           <button
             id="btn-login-spotify"
             type="button"
-            class="px-4 py-2 rounded-xl hover:brightness-110 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+            class="px-4 py-2 rounded-xl hover:brightness-110 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-2"
             style="background-color: var(--album-hex);"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -578,77 +529,85 @@
         </div>
       </div>
 
-      <!-- PASEK WYBORU PLAYLISTY / URL / URI ORAZ PRZYCISK TUNE PLAYLIST -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center pt-1 border-t border-white/[0.06]">
-        <div class="lg:col-span-4">
-          <label for="playlist-select" class="sr-only">Wybierz playlistę z biblioteki Spotify</label>
-          <select
-            id="playlist-select"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white transition"
-          >
-            <option value="">-- Wybierz playlistę ze swojego konta Spotify --</option>
-          </select>
-        </div>
+      <!-- CHOWANY PASEK WYBORU PLAYLISTY / URL / URI ORAZ PRZYCISK TUNE PLAYLIST -->
+      <div class="collapsible-listening-drawer">
+        <div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center pt-3 mt-3 border-t border-white/[0.06]">
+            <div class="lg:col-span-4">
+              <label for="playlist-select" class="sr-only">Wybierz playlistę z biblioteki Spotify</label>
+              <select
+                id="playlist-select"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white transition"
+              >
+                <option value="">-- Wybierz playlistę ze swojego konta Spotify --</option>
+              </select>
+            </div>
 
-        <div class="lg:col-span-5">
-          <label for="playlist-custom-input" class="sr-only">Wklej link URL, URI lub ID playlisty Spotify</label>
-          <input
-            id="playlist-custom-input"
-            type="text"
-            placeholder="Lub wklej URL / URI / ID playlisty (np. https://open.spotify.com/playlist/...)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white placeholder:text-slate-500 transition"
-          />
-        </div>
+            <div class="lg:col-span-5">
+              <label for="playlist-custom-input" class="sr-only">Wklej link URL, URI lub ID playlisty Spotify</label>
+              <input
+                id="playlist-custom-input"
+                type="text"
+                placeholder="Lub wklej URL / URI / ID playlisty (np. https://open.spotify.com/playlist/...)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white placeholder:text-slate-500 transition"
+              />
+            </div>
 
-        <div class="lg:col-span-3 flex items-center gap-2">
-          <button
-            id="btn-tune-playlist"
-            type="button"
-            class="w-full px-4 py-2.5 rounded-xl hover:brightness-105 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2"
-            style="background: linear-gradient(90deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 18v-2h4v2H4zm0-5v-2h10v2H4zm0-5V6h16v2H4zm12 12v-7l6 3.5-6 3.5z"/>
-            </svg>
-            <span class="text-white drop-shadow">Włącz playlistę / Start radia</span>
-          </button>
+            <div class="lg:col-span-3 flex items-center gap-2">
+              <button
+                id="btn-tune-playlist"
+                type="button"
+                class="w-full px-4 py-2.5 rounded-xl hover:brightness-105 active:scale-[0.99] text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2"
+                style="background: linear-gradient(90deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
+              >
+                <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 18v-2h4v2H4zm0-5v-2h10v2H4zm0-5V6h16v2H4zm12 12v-7l6 3.5-6 3.5z"/>
+                </svg>
+                <span class="text-white">Włącz playlistę / Start radia</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- BANER KOMUNIKATÓW / DIAGNOSTYKI / BŁĘDÓW -->
-  <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
-    <div
-      id="status-banner"
-      role="status"
-      class="rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs sm:text-sm text-slate-100 flex items-start sm:items-center justify-between gap-3 transition-all"
-    >
-      <div class="flex items-start sm:items-center gap-2.5">
-        <span id="status-icon" class="mt-0.5 sm:mt-0 shrink-0" style="color: var(--album-hex);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </span>
-        <span id="status-message">
-          Aby uruchomić odtwarzacz <strong>zjava.fm Studio Player</strong> w przeglądarce, zaloguj się na konto <strong>Spotify Premium</strong> i wybierz playlistę. Pamiętaj o otwarciu strony pod adresem <code>https://zjava999.github.io/zjava.fm/index.html</code>.
-        </span>
+  <!-- CHOWANY BANER KOMUNIKATÓW / DIAGNOSTYKI -->
+  <div class="banner-wrapper max-w-[1440px] w-full mx-auto px-4 sm:px-6 collapsible-listening-drawer">
+    <div>
+      <div class="pt-4">
+        <div
+          id="status-banner"
+          role="status"
+          class="rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs sm:text-sm text-slate-100 flex items-start sm:items-center justify-between gap-3 transition-all"
+        >
+          <div class="flex items-start sm:items-center gap-2.5">
+            <span id="status-icon" class="mt-0.5 sm:mt-0 shrink-0" style="color: var(--album-hex);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <span id="status-message">
+              Aby uruchomić odtwarzacz <strong>zjava.fm Studio Player</strong> w przeglądarce, zaloguj się na konto <strong>Spotify Premium</strong> i wybierz playlistę. Pamiętaj o otwarciu strony pod adresem <code>https://zjava999.github.io/zjava.fm/index.html</code>.
+            </span>
+          </div>
+          <button
+            id="btn-dismiss-banner"
+            type="button"
+            aria-label="Ukryj komunikat"
+            class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-white/5 shrink-0"
+          >
+            ✕
+          </button>
+        </div>
       </div>
-      <button
-        id="btn-dismiss-banner"
-        type="button"
-        aria-label="Ukryj komunikat"
-        class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-white/5 shrink-0"
-      >
-        ✕
-      </button>
     </div>
   </div>
 
-  <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA: KONSOLETA (LEWO/ŚRODEK) + TEKST/KOLEJKA (PRAWO) -->
+  <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
     <!-- LEWA / ŚRODKOWA KONSOLETA NADAWCZA (7 z 12 kolumn na XL) -->
-    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/92 p-5 sm:p-7 shadow-2xl shadow-black/50 relative overflow-hidden">
+    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/95 p-5 sm:p-7 shadow-xl relative overflow-hidden">
       <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400 mb-6 pb-3 border-b border-white/[0.06]">
         <div class="flex items-center gap-2">
           <span style="color: var(--album-hex);">●</span>
@@ -660,21 +619,28 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <!-- OKŁADKA ALBUMU W RAMIE STUDYJNEJ + POŚWIATA DOPASOWANA DO BARW -->
+        <!-- OKŁADKA ALBUMU Z PŁYNNYM PRZEJŚCIEM (CROSSFADE) -->
         <div class="md:col-span-5 flex justify-center">
           <div class="relative w-56 h-56 sm:w-64 sm:h-64 group">
-            <div
-              class="cover-reactive-halo relative w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-[#151a28]"
-            >
+            <div class="cover-reactive-halo relative w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-[#151a28]">
               <img
-                id="track-cover"
+                id="track-cover-a"
                 src="https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO"
                 alt="Okładka aktualnego utworu"
                 crossorigin="anonymous"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                class="cover-crossfade-img opacity-100 group-hover:scale-[1.03]"
                 onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO'"
               />
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/75 border border-white/10 text-[10px] font-bold tracking-wider uppercase">
+              <img
+                id="track-cover-b"
+                src="https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO"
+                alt=""
+                aria-hidden="true"
+                crossorigin="anonymous"
+                class="cover-crossfade-img opacity-0 group-hover:scale-[1.03]"
+                onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO'"
+              />
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/80 border border-white/10 text-[10px] font-bold tracking-wider uppercase z-10">
                 <span style="color: var(--album-hex);">zjava.fm</span>
                 <span id="active-playlist-badge" class="text-slate-300 truncate max-w-[145px]">Brak playlisty</span>
               </div>
@@ -682,11 +648,11 @@
           </div>
         </div>
 
-        <!-- METADANE UTWORU, WYKONAWCA, ALBUM, WIZUALIZATOR SPEKTRUM I PASEK POSTĘPU -->
+        <!-- METADANE UTWORU, WYKONAWCA, ALBUM, TEKST PIOSENKI W MIEJSCU ANALIZATORA I PASEK POSTĘPU -->
         <div class="md:col-span-7 flex flex-col justify-between space-y-4">
           <div>
             <div
-              class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider mb-2.5 transition-colors duration-700"
+              class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider mb-2.5 transition-colors duration-500"
               style="background-color: rgba(var(--album-accent), 0.16); border-color: rgba(var(--album-accent), 0.35); color: #e2e8f0;"
             >
               <span>AKTUALNIE NA ANTENIE</span>
@@ -694,7 +660,7 @@
             <h1 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
               Wybierz playlistę i kliknij Start
             </h1>
-            <p id="track-artist" class="text-base sm:text-lg font-bold mt-1 truncate transition-colors duration-700" style="color: var(--album-hex);">
+            <p id="track-artist" class="text-base sm:text-lg font-bold mt-1 truncate transition-colors duration-500" style="color: var(--album-hex);">
               zjava.fm • Gotowe do nadawania
             </p>
             <p id="track-album" class="text-xs sm:text-sm text-slate-400 mt-0.5 truncate">
@@ -702,16 +668,18 @@
             </p>
           </div>
 
-          <!-- WIZUALIZATOR AUDIO NA ŻYWO (120 HZ CANVAS) -->
-          <div class="rounded-2xl border border-white/[0.07] bg-[#090c14]/90 px-3 py-2 overflow-hidden">
-            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">
-              <span>LIVE SPECTRUM ANALYZER</span>
-              <span id="visualizer-mode-label" style="color: var(--album-hex);">120 HZ</span>
+          <!-- TEKST PIOSENKI NA ŻYWO (W MIEJSCU DAWNEGO ANALIZATORA WIDMA) -->
+          <div class="rounded-2xl border border-white/10 bg-[#090c14]/90 px-4 py-3 min-h-[76px] flex flex-col justify-center">
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+              <span>TEKST PIOSENKI</span>
+              <span id="deck-lyric-next-hint" class="text-slate-500 truncate max-w-[180px]"></span>
             </div>
-            <canvas id="deck-visualizer-canvas" class="w-full h-11 block"></canvas>
+            <p id="deck-lyric-current" class="text-base sm:text-lg font-extrabold text-white leading-snug line-clamp-2">
+              Włącz utwór, aby wyświetlić tekst piosenki...
+            </p>
           </div>
 
-          <!-- INTERAKTYWNY PASEK POSTĘPU UTWORU (SEEK + CZAS mm:ss) -->
+          <!-- INTERAKTYWNY PASEK POSTĘPU UTWORU -->
           <div class="space-y-2">
             <input
               id="seek-slider"
@@ -734,7 +702,6 @@
 
       <!-- KONTROLKI TRANSPORTU, TEKSTU PIOSENKI I GŁOŚNOŚCI -->
       <div class="mt-7 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-        <!-- Przyciski transportu: Shuffle, Prev, Play/Pause, Next, Repeat -->
         <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             id="btn-shuffle"
@@ -765,13 +732,13 @@
             type="button"
             title="Odtwarzaj / Zatrzymaj"
             aria-label="Odtwarzaj lub zatrzymaj"
-            class="w-16 h-16 rounded-2xl hover:brightness-105 text-slate-950 shadow-xl flex items-center justify-center transition active:scale-95"
+            class="w-16 h-16 rounded-2xl hover:brightness-105 text-slate-950 shadow-lg flex items-center justify-center transition active:scale-95"
             style="background: linear-gradient(135deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
           >
-            <svg id="icon-play" class="w-7 h-7 fill-current ml-0.5 text-white drop-shadow" viewBox="0 0 24 24">
+            <svg id="icon-play" class="w-7 h-7 fill-current ml-0.5 text-white" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z"/>
             </svg>
-            <svg id="icon-pause" class="w-7 h-7 fill-current hidden text-white drop-shadow" viewBox="0 0 24 24">
+            <svg id="icon-pause" class="w-7 h-7 fill-current hidden text-white" viewBox="0 0 24 24">
               <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
             </svg>
           </button>
@@ -806,14 +773,13 @@
           </button>
         </div>
 
-        <!-- Prawa sekcja: przycisk pełnoekranowego tekstu Cinema Mode + głośność -->
         <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
           <button
             id="btn-open-cinema-from-deck"
             type="button"
-            title="Otwórz pełnoekranowy tekst piosenki (Cinema Mode • klawisz F)"
+            title="Otwórz pełnoekranowy tekst piosenki (klawisz F)"
             aria-label="Pełnoekranowy tekst piosenki"
-            class="p-3 rounded-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-white shadow-md transition active:scale-95 shrink-0"
+            class="p-3 rounded-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-white transition active:scale-95 shrink-0"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-5 8l-4 2v-4.5A8.38 8.38 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8-4.03 8-9 8a9.86 9.86 0 01-4-.83z"/>
@@ -852,23 +818,18 @@
       </div>
     </section>
 
-    <!-- PRAWY PANEL: TEKST NA ŻYWO, KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
-    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/92 p-5 shadow-2xl shadow-black/50 flex flex-col relative overflow-hidden">
-      <div
-        id="lyrics-ambient-tint"
-        class="gpu-ambient-layer absolute -inset-12 bg-cover bg-center opacity-20 pointer-events-none"
-      ></div>
-
+    <!-- PRAWY PANEL: TEKST PIOSENKI, KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
+    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/95 p-5 shadow-xl flex flex-col relative overflow-hidden">
       <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
             <span>Studio Deck Panel</span>
             <span
               id="right-panel-badge"
-              class="text-[10px] font-extrabold px-2 py-0.5 rounded-md border uppercase tracking-wider text-white transition-colors duration-700"
+              class="text-[10px] font-extrabold px-2 py-0.5 rounded-md border uppercase tracking-wider text-white transition-colors duration-500"
               style="background-color: rgba(var(--album-primary), 0.2); border-color: rgba(var(--album-primary), 0.4);"
             >
-              LIVE LYRICS
+              TEKST PIOSENKI
             </span>
           </h2>
           <p id="right-panel-subtitle" class="text-xs text-slate-400 mt-0.5">
@@ -880,7 +841,7 @@
           <button
             id="btn-open-cinema"
             type="button"
-            title="Otwórz tekst na pełnym ekranie (Cinema Mode)"
+            title="Otwórz tekst na pełnym ekranie"
             class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition flex items-center gap-1.5"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -927,7 +888,7 @@
         </button>
       </div>
 
-      <!-- Zawartość zakładki: TEKST PIOSENKI 120 HZ -->
+      <!-- Zawartość zakładki: TEKST PIOSENKI -->
       <div id="panel-lyrics" class="relative z-10 flex flex-col">
         <div class="flex items-center justify-between text-[11px] mb-2 px-1">
           <span id="lyrics-sync-status" class="text-slate-400 font-medium">
@@ -947,7 +908,7 @@
           class="live-lyrics-viewport h-[500px] overflow-y-auto px-3 sm:px-4 py-28 space-y-5"
         >
           <div class="text-center py-16 px-4 text-sm text-slate-400">
-            Włącz dowolny utwór na Spotify, a zsynchronizowany tekst pojawi się tutaj automatycznie.
+            Włącz dowolny utwór na Spotify, a tekst piosenki pojawi się tutaj automatycznie.
           </div>
         </div>
       </div>
@@ -969,17 +930,12 @@
   </main>
 
   <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05]">
-    <span>zjava.fm • TOP 1 RADIO WORLDWIDE • SAME BANGERY — Adaptive Color Studio + 120 Hz Visualizer</span>
+    <span>zjava.fm • TOP 1 RADIO WORLDWIDE • SAME BANGERY — Limit pamięci: max 2 GB RAM</span>
     <span>Skrót: <code class="text-slate-400">F</code> = pełny ekran tekstu • <code class="text-slate-400">Spacja</code> = Play/Pauza</span>
   </footer>
 
-  <!-- SKRYPT APLIKACJI: PKCE OAUTH + WEB PLAYBACK SDK + WEB API + ADAPTIVE PALETTE + 120 HZ ENGINE -->
+  <!-- SKRYPT APLIKACJI -->
   <script>
-    /**
-     * =========================================================================
-     * KONFIGURACJA APLIKACJI zjava.fm
-     * =========================================================================
-     */
     const CONFIG = {
       clientId: 'de49712b118449ee9e78e4cb1309b556',
       redirectUri: 'https://zjava999.github.io/zjava.fm/index.html',
@@ -995,6 +951,12 @@
       ],
       playerName: 'zjava.fm Studio Player',
       defaultVolume: 0.7,
+      maxRamBytes: 2 * 1024 * 1024 * 1024, // 2 GB RAM limit
+      maxCacheEntries: {
+        palettes: 24,
+        lyrics: 30,
+        playlistTracks: 400
+      },
       storageKeys: {
         accessToken: 'zjava_fm_access_token',
         refreshToken: 'zjava_fm_refresh_token',
@@ -1006,11 +968,6 @@
       }
     };
 
-    /**
-     * =========================================================================
-     * STAN APLIKACJI
-     * =========================================================================
-     */
     const state = {
       accessToken: null,
       refreshToken: null,
@@ -1020,7 +977,7 @@
       deviceId: null,
       isPlaying: false,
       shuffle: false,
-      repeatMode: 'off', // 'off' | 'context' | 'track'
+      repeatMode: 'off',
       volume: CONFIG.defaultVolume,
       lastNonZeroVolume: CONFIG.defaultVolume,
       positionMs: 0,
@@ -1033,12 +990,17 @@
       userPlaylists: [],
       queueTracks: [],
       playlistTracks: [],
-      activeRightTab: 'lyrics', // 'lyrics' | 'queue' | 'playlist'
+      activeRightTab: 'lyrics',
       isCinemaOpen: false,
       pollTimer: null,
-      rafId: null,
-      lastRafTime: 0,
+      tickTimer: null,
       lastFormattedSec: -1,
+      coverCrossfade: {
+        deckActiveSlot: 'a',
+        cinemaActiveSlot: 'a',
+        lastDeckUrl: '',
+        lastCinemaUrl: ''
+      },
       palette: {
         currentUrl: '',
         primaryRgb: [16, 185, 129],
@@ -1050,8 +1012,6 @@
         isSynced: false,
         lines: [],
         activeIndex: -1,
-        activeSpan: null,
-        lastPctBucket: -1,
         targetScrollTop: null,
         userScrolling: false,
         userScrollTimeout: null,
@@ -1059,17 +1019,7 @@
       }
     };
 
-    /**
-     * =========================================================================
-     * ELEMENTY DOM
-     * =========================================================================
-     */
     const dom = {
-      ambientBg: document.getElementById('ambient-cover-bg'),
-      lyricsAmbientTint: document.getElementById('lyrics-ambient-tint'),
-      bgVisualizerCanvas: document.getElementById('bg-visualizer-canvas'),
-      deckVisualizerCanvas: document.getElementById('deck-visualizer-canvas'),
-      visualizerModeLabel: document.getElementById('visualizer-mode-label'),
       onAirBadge: document.getElementById('on-air-badge'),
       onAirDot: document.getElementById('on-air-dot'),
       onAirText: document.getElementById('on-air-text'),
@@ -1088,11 +1038,14 @@
       statusMessage: document.getElementById('status-message'),
       btnDismissBanner: document.getElementById('btn-dismiss-banner'),
       deviceStatusLabel: document.getElementById('device-status-label'),
-      trackCover: document.getElementById('track-cover'),
+      trackCoverA: document.getElementById('track-cover-a'),
+      trackCoverB: document.getElementById('track-cover-b'),
       activePlaylistBadge: document.getElementById('active-playlist-badge'),
       trackTitle: document.getElementById('track-title'),
       trackArtist: document.getElementById('track-artist'),
       trackAlbum: document.getElementById('track-album'),
+      deckLyricCurrent: document.getElementById('deck-lyric-current'),
+      deckLyricNextHint: document.getElementById('deck-lyric-next-hint'),
       seekSlider: document.getElementById('seek-slider'),
       timeElapsed: document.getElementById('time-elapsed'),
       timeRemaining: document.getElementById('time-remaining'),
@@ -1125,12 +1078,10 @@
       btnResumeAutoscroll: document.getElementById('btn-resume-autoscroll'),
       lyricsScrollContainer: document.getElementById('lyrics-scroll-container'),
       cinemaModal: document.getElementById('cinema-lyrics-modal'),
-      cinemaBgLayer1: document.getElementById('cinema-bg-layer-1'),
-      cinemaBgLayer2: document.getElementById('cinema-bg-layer-2'),
-      cinemaSyncBadge: document.getElementById('cinema-sync-badge'),
       cinemaBtnResume: document.getElementById('cinema-btn-resume'),
       btnCloseCinema: document.getElementById('btn-close-cinema'),
-      cinemaCover: document.getElementById('cinema-cover'),
+      cinemaCoverA: document.getElementById('cinema-cover-a'),
+      cinemaCoverB: document.getElementById('cinema-cover-b'),
       cinemaTitle: document.getElementById('cinema-title'),
       cinemaArtist: document.getElementById('cinema-artist'),
       cinemaSeekSlider: document.getElementById('cinema-seek-slider'),
@@ -1150,9 +1101,93 @@
 
     /**
      * =========================================================================
-     * ADAPTIVE ALBUM COLOR ENGINE (DYNAMICZNE BARWY Z OKŁADKI)
+     * ZARZĄDZANIE PAMIĘCIĄ (LIMIT DO 2 GB RAM)
      * =========================================================================
      */
+    function setBoundedCacheEntry(map, key, value, maxEntries) {
+      if (map.has(key)) map.delete(key);
+      map.set(key, value);
+      while (map.size > maxEntries) {
+        const oldestKey = map.keys().next().value;
+        map.delete(oldestKey);
+      }
+    }
+
+    function enforceMemoryBudget() {
+      const mem = performance && performance.memory;
+      if (mem && typeof mem.usedJSHeapSize === 'number') {
+        if (mem.usedJSHeapSize > CONFIG.maxRamBytes * 0.75) {
+          state.palette.cache.clear();
+          state.lyrics.cache.clear();
+        }
+      }
+      while (state.palette.cache.size > CONFIG.maxCacheEntries.palettes) {
+        state.palette.cache.delete(state.palette.cache.keys().next().value);
+      }
+      while (state.lyrics.cache.size > CONFIG.maxCacheEntries.lyrics) {
+        state.lyrics.cache.delete(state.lyrics.cache.keys().next().value);
+      }
+      if (state.playlistTracks.length > CONFIG.maxCacheEntries.playlistTracks) {
+        state.playlistTracks = state.playlistTracks.slice(0, CONFIG.maxCacheEntries.playlistTracks);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DYNAMICZNE PRZEJŚCIE OKŁADKI (CROSSFADE) & PALETA KOLORÓW
+     * =========================================================================
+     */
+    function crossfadeCoverPair(imgA, imgB, slotKey, newUrl) {
+      if (!newUrl) return;
+      const useA = slotKey === 'a';
+      const frontImg = useA ? imgA : imgB;
+      const backImg = useA ? imgB : imgA;
+
+      backImg.src = newUrl;
+      backImg.onload = () => {
+        backImg.classList.remove('opacity-0');
+        backImg.classList.add('opacity-100');
+        frontImg.classList.remove('opacity-100');
+        frontImg.classList.add('opacity-0');
+        if (slotKey === 'a') {
+          state.coverCrossfade.deckActiveSlot = 'b';
+        }
+      };
+      backImg.classList.remove('opacity-0');
+      backImg.classList.add('opacity-100');
+      frontImg.classList.remove('opacity-100');
+      frontImg.classList.add('opacity-0');
+      if (slotKey === 'a') {
+        state.coverCrossfade.deckActiveSlot = 'b';
+      } else {
+        state.coverCrossfade.deckActiveSlot = 'a';
+      }
+    }
+
+    function applyCoverCrossfade(coverUrl) {
+      if (!coverUrl || coverUrl === state.coverCrossfade.lastDeckUrl) return;
+      state.coverCrossfade.lastDeckUrl = coverUrl;
+
+      crossfadeCoverPair(
+        dom.trackCoverA,
+        dom.trackCoverB,
+        state.coverCrossfade.deckActiveSlot,
+        coverUrl
+      );
+
+      if (state.isCinemaOpen || coverUrl !== state.coverCrossfade.lastCinemaUrl) {
+        state.coverCrossfade.lastCinemaUrl = coverUrl;
+        crossfadeCoverPair(
+          dom.cinemaCoverA,
+          dom.cinemaCoverB,
+          state.coverCrossfade.cinemaActiveSlot,
+          coverUrl
+        );
+        state.coverCrossfade.cinemaActiveSlot =
+          state.coverCrossfade.cinemaActiveSlot === 'a' ? 'b' : 'a';
+      }
+    }
+
     function rgbToHex([r, g, b]) {
       return '#' + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
     }
@@ -1185,7 +1220,6 @@
         applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
         return;
       }
-
       if (state.palette.currentUrl === coverUrl) return;
       state.palette.currentUrl = coverUrl;
 
@@ -1200,7 +1234,7 @@
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
-          const size = 24;
+          const size = 16;
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
@@ -1216,30 +1250,33 @@
             const r = data[i];
             const g = data[i + 1];
             const b = data[i + 2];
-            const a = data[i + 3];
-            if (a < 128) continue;
+            if (data[i + 3] < 128) continue;
 
             const maxC = Math.max(r, g, b);
             const minC = Math.min(r, g, b);
             const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
             const lum = (r + g + b) / 3;
 
-            // Unikamy skrajnej czerni i bieli, szukamy wyrazistych kolorów albumu
             const score = sat * 120 + (lum > 35 && lum < 235 ? 35 : 0);
             if (score > bestPrimaryScore) {
               bestPrimaryScore = score;
               bestPrimary = boostSaturation(r, g, b, 1.3);
             }
 
-            const distFromPrimary = Math.hypot(r - bestPrimary[0], g - bestPrimary[1], b - bestPrimary[2]);
-            const accentScore = sat * 90 + distFromPrimary * 0.45;
-            if (accentScore > bestAccentScore && distFromPrimary > 45) {
+            const dist = Math.hypot(r - bestPrimary[0], g - bestPrimary[1], b - bestPrimary[2]);
+            const accentScore = sat * 90 + dist * 0.45;
+            if (accentScore > bestAccentScore && dist > 45) {
               bestAccentScore = accentScore;
               bestAccent = boostSaturation(r, g, b, 1.35);
             }
           }
 
-          state.palette.cache.set(coverUrl, { primary: bestPrimary, accent: bestAccent });
+          setBoundedCacheEntry(
+            state.palette.cache,
+            coverUrl,
+            { primary: bestPrimary, accent: bestAccent },
+            CONFIG.maxCacheEntries.palettes
+          );
           if (state.palette.currentUrl === coverUrl) {
             applyPaletteToRoot(bestPrimary, bestAccent);
           }
@@ -1247,131 +1284,13 @@
           applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
         }
       };
-      img.onerror = () => {
-        applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
-      };
+      img.onerror = () => applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
       img.src = coverUrl;
     }
 
     /**
      * =========================================================================
-     * WIZUALIZATOR AUDIO NA ŻYWO (120 HZ CANVAS + PULS OKŁADKI)
-     * =========================================================================
-     */
-    const BAR_COUNT = 44;
-    const barSmoothed = new Float32Array(BAR_COUNT);
-
-    function resizeCanvases() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      const deckRect = dom.deckVisualizerCanvas.getBoundingClientRect();
-      if (deckRect.width > 0 && deckRect.height > 0) {
-        dom.deckVisualizerCanvas.width = Math.round(deckRect.width * dpr);
-        dom.deckVisualizerCanvas.height = Math.round(deckRect.height * dpr);
-      }
-
-      const bgRect = dom.bgVisualizerCanvas.getBoundingClientRect();
-      if (bgRect.width > 0 && bgRect.height > 0) {
-        dom.bgVisualizerCanvas.width = Math.round(bgRect.width * dpr);
-        dom.bgVisualizerCanvas.height = Math.round(bgRect.height * dpr);
-      }
-    }
-
-    function stepVisualizers(posMs, dtSec) {
-      const [pr, pg, pb] = state.palette.primaryRgb;
-      const [ar, ag, ab] = state.palette.accentRgb;
-      const t = posMs * 0.001;
-
-      // Subtelny puls w rytm muzyki (ok. 122 BPM / 2 Hz) gdy odtwarzanie trwa
-      const rawBeat = state.isPlaying
-        ? Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 4.06), 3)
-        : 0;
-      document.documentElement.style.setProperty('--beat-pulse', rawBeat.toFixed(3));
-
-      // 1. Wizualizator słupkowy na decku
-      const dCanvas = dom.deckVisualizerCanvas;
-      const dCtx = dCanvas.getContext('2d');
-      if (dCtx && dCanvas.width > 0 && dCanvas.height > 0) {
-        const w = dCanvas.width;
-        const h = dCanvas.height;
-        dCtx.clearRect(0, 0, w, h);
-
-        const gap = Math.max(2, Math.floor(w * 0.004));
-        const barW = Math.max(3, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
-        const lerpRate = 1 - Math.exp(-16 * Math.min(dtSec, 0.05));
-
-        for (let i = 0; i < BAR_COUNT; i++) {
-          const norm = i / (BAR_COUNT - 1);
-          const centerWeight = 1 - Math.abs(norm - 0.5) * 0.55;
-
-          let targetAmp = 0.08;
-          if (state.isPlaying) {
-            const waveA = Math.sin(t * 7.2 + i * 0.42);
-            const waveB = Math.cos(t * 11.5 - i * 0.27);
-            const bassBoost = (1 - norm) * rawBeat * 0.48;
-            targetAmp = Math.max(
-              0.12,
-              Math.min(1, (0.36 + 0.28 * waveA + 0.2 * waveB + bassBoost) * centerWeight)
-            );
-          }
-
-          barSmoothed[i] += (targetAmp - barSmoothed[i]) * lerpRate;
-          const barH = Math.max(4, barSmoothed[i] * (h - 6));
-          const x = i * (barW + gap);
-          const y = h - barH;
-
-          const grad = dCtx.createLinearGradient(0, y, 0, h);
-          grad.addColorStop(0, `rgba(${pr}, ${pg}, ${pb}, 0.95)`);
-          grad.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0.55)`);
-
-          dCtx.fillStyle = grad;
-          dCtx.beginPath();
-          if (dCtx.roundRect) {
-            dCtx.roundRect(x, y, barW, barH, 4);
-          } else {
-            dCtx.rect(x, y, barW, barH);
-          }
-          dCtx.fill();
-        }
-      }
-
-      // 2. Miękka fala świetlna w tle całego studia
-      const bCanvas = dom.bgVisualizerCanvas;
-      const bCtx = bCanvas.getContext('2d');
-      if (bCtx && bCanvas.width > 0 && bCanvas.height > 0) {
-        const bw = bCanvas.width;
-        const bh = bCanvas.height;
-        bCtx.clearRect(0, 0, bw, bh);
-
-        if (state.isPlaying) {
-          bCtx.beginPath();
-          const baseY = bh * 0.72;
-          bCtx.moveTo(0, bh);
-          for (let x = 0; x <= bw; x += 24) {
-            const nx = x / bw;
-            const amp = (28 + rawBeat * 34) * Math.sin(nx * Math.PI);
-            const y =
-              baseY -
-              Math.sin(nx * 7 + t * 2.4) * amp * 0.6 -
-              Math.cos(nx * 13 - t * 3.1) * amp * 0.4;
-            bCtx.lineTo(x, y);
-          }
-          bCtx.lineTo(bw, bh);
-          bCtx.closePath();
-
-          const bgGrad = bCtx.createLinearGradient(0, baseY - 80, 0, bh);
-          bgGrad.addColorStop(0, `rgba(${pr}, ${pg}, ${pb}, 0.22)`);
-          bgGrad.addColorStop(0.6, `rgba(${ar}, ${ag}, ${ab}, 0.12)`);
-          bgGrad.addColorStop(1, 'rgba(6, 7, 12, 0)');
-          bCtx.fillStyle = bgGrad;
-          bCtx.fill();
-        }
-      }
-    }
-
-    /**
-     * =========================================================================
-     * NARZĘDZIA POMOCNICZE (FORMATOWANIE CZASU, PARSOWANIE URI, KOMUNIKATY)
+     * NARZĘDZIA POMOCNICZE
      * =========================================================================
      */
     function formatMs(ms) {
@@ -1402,25 +1321,13 @@
     function parsePlaylistUri(rawInput) {
       if (!rawInput) return '';
       const trimmed = rawInput.trim();
-
-      if (/^spotify:playlist:[a-zA-Z0-9]+$/.test(trimmed)) {
-        return trimmed;
-      }
-
+      if (/^spotify:playlist:[a-zA-Z0-9]+$/.test(trimmed)) return trimmed;
       try {
         const url = new URL(trimmed);
         const match = url.pathname.match(/playlist\/([a-zA-Z0-9]+)/);
-        if (match && match[1]) {
-          return `spotify:playlist:${match[1]}`;
-        }
-      } catch {
-        // Nie jest poprawnym URL-em
-      }
-
-      if (/^[a-zA-Z0-9]{15,30}$/.test(trimmed)) {
-        return `spotify:playlist:${trimmed}`;
-      }
-
+        if (match && match[1]) return `spotify:playlist:${match[1]}`;
+      } catch {}
+      if (/^[a-zA-Z0-9]{15,30}$/.test(trimmed)) return `spotify:playlist:${trimmed}`;
       return '';
     }
 
@@ -1442,12 +1349,24 @@
       dom.cinemaModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
 
+      if (state.coverCrossfade.lastDeckUrl) {
+        crossfadeCoverPair(
+          dom.cinemaCoverA,
+          dom.cinemaCoverB,
+          state.coverCrossfade.cinemaActiveSlot,
+          state.coverCrossfade.lastDeckUrl
+        );
+        state.coverCrossfade.cinemaActiveSlot =
+          state.coverCrossfade.cinemaActiveSlot === 'a' ? 'b' : 'a';
+      }
+
       state.lyrics.userScrolling = false;
       state.lyrics.targetScrollTop = null;
       dom.btnResumeAutoscroll.classList.add('hidden');
       dom.cinemaBtnResume.classList.add('hidden');
 
       recomputeScrollTarget(state.lyrics.activeIndex);
+      stepLyricsEngine(getInterpolatedPositionMs(), true);
     }
 
     function closeCinemaMode() {
@@ -1459,11 +1378,12 @@
 
       state.lyrics.targetScrollTop = null;
       recomputeScrollTarget(state.lyrics.activeIndex);
+      stepLyricsEngine(getInterpolatedPositionMs(), true);
     }
 
     /**
      * =========================================================================
-     * SILNIK TEKSTÓW PIOSENEK (120 FPS READY)
+     * SILNIK TEKSTÓW PIOSENEK (PODGLĄD W DECKU + PANEL + FULLSCREEN)
      * =========================================================================
      */
     function cleanTrackQuery(str) {
@@ -1489,7 +1409,6 @@
         if (matches.length === 0) continue;
 
         const lyricContent = rawLine.replace(timeTagRegex, '').trim();
-
         for (const m of matches) {
           const minutes = parseInt(m[1], 10);
           const seconds = parseInt(m[2], 10);
@@ -1517,13 +1436,8 @@
 
         const next = parsed[i + 1];
         if (next && !current.isInstrumental && !next.isInstrumental) {
-          const gap = next.timeMs - current.timeMs;
-          if (gap > 7500) {
-            enriched.push({
-              timeMs: current.timeMs + 3200,
-              text: '',
-              isInstrumental: true
-            });
+          if (next.timeMs - current.timeMs > 7500) {
+            enriched.push({ timeMs: current.timeMs + 3200, text: '', isInstrumental: true });
           }
         }
       }
@@ -1546,8 +1460,6 @@
 
       state.lyrics.trackKey = trackKey;
       state.lyrics.activeIndex = -1;
-      state.lyrics.activeSpan = null;
-      state.lyrics.lastPctBucket = -1;
       state.lyrics.targetScrollTop = null;
       state.lyrics.userScrolling = false;
       dom.btnResumeAutoscroll.classList.add('hidden');
@@ -1561,8 +1473,9 @@
         return;
       }
 
-      dom.lyricsSyncStatus.textContent = 'Szukam zsynchronizowanego tekstu...';
-      dom.cinemaSyncBadge.textContent = 'Szukam tekstu...';
+      dom.lyricsSyncStatus.textContent = 'Szukam tekstu piosenki...';
+      dom.deckLyricCurrent.textContent = 'Szukam tekstu piosenki...';
+      dom.deckLyricNextHint.textContent = '';
 
       const loadingHtml = `
         <div class="flex flex-col items-center justify-center py-20 gap-3 text-slate-400">
@@ -1571,7 +1484,7 @@
             <span class="w-2.5 h-2.5 rounded-full animate-dot2" style="background-color: var(--album-hex);"></span>
             <span class="w-2.5 h-2.5 rounded-full animate-dot3" style="background-color: var(--album-hex);"></span>
           </div>
-          <span class="text-xs font-semibold tracking-wide">Synchronizowanie tekstu utworu...</span>
+          <span class="text-xs font-semibold tracking-wide">Ładowanie tekstu piosenki...</span>
         </div>
       `;
       dom.lyricsScrollContainer.innerHTML = loadingHtml;
@@ -1587,9 +1500,7 @@
         if (durationSec) getUrl.searchParams.set('duration', String(durationSec));
 
         const resGet = await fetch(getUrl.toString());
-        if (resGet.ok) {
-          data = await resGet.json();
-        }
+        if (resGet.ok) data = await resGet.json();
 
         if (!data || (!data.syncedLyrics && !data.plainLyrics)) {
           const searchUrl = new URL('https://lrclib.net/api/search');
@@ -1607,32 +1518,26 @@
 
         if (state.lyrics.trackKey !== trackKey) return;
 
+        let resultObj;
         if (data && data.syncedLyrics) {
-          const parsedLines = parseLrcLyrics(data.syncedLyrics);
-          const resultObj = { isSynced: true, lines: parsedLines };
-          state.lyrics.cache.set(trackKey, resultObj);
-          state.lyrics.isSynced = true;
-          state.lyrics.lines = parsedLines;
+          resultObj = { isSynced: true, lines: parseLrcLyrics(data.syncedLyrics) };
         } else if (data && data.plainLyrics) {
           const plainLines = data.plainLyrics
             .split(/\r?\n/)
             .map((line) => line.trim())
             .filter(Boolean)
             .map((text) => ({ timeMs: -1, text, isInstrumental: false }));
-          const resultObj = { isSynced: false, lines: plainLines };
-          state.lyrics.cache.set(trackKey, resultObj);
-          state.lyrics.isSynced = false;
-          state.lyrics.lines = plainLines;
+          resultObj = { isSynced: false, lines: plainLines };
         } else {
-          const emptyObj = { isSynced: false, lines: [] };
-          state.lyrics.cache.set(trackKey, emptyObj);
-          state.lyrics.isSynced = false;
-          state.lyrics.lines = [];
+          resultObj = { isSynced: false, lines: [] };
         }
 
+        setBoundedCacheEntry(state.lyrics.cache, trackKey, resultObj, CONFIG.maxCacheEntries.lyrics);
+        state.lyrics.isSynced = resultObj.isSynced;
+        state.lyrics.lines = resultObj.lines;
         renderLyrics();
       } catch (err) {
-        console.warn('Błąd pobierania tekstu piosenki:', err);
+        console.warn('Błąd pobierania tekstu:', err);
         if (state.lyrics.trackKey === trackKey) {
           state.lyrics.isSynced = false;
           state.lyrics.lines = [];
@@ -1648,14 +1553,14 @@
         container.innerHTML = `
           <div class="text-center py-20 px-4 space-y-2">
             <div class="${isCinema ? 'text-2xl' : 'text-base'} font-extrabold text-white/80">Brak dostępnego tekstu piosenki</div>
-            <p class="${isCinema ? 'text-sm' : 'text-xs'} text-white/50">Dla tego nagrania (lub wersji instrumentalnej) nie znaleziono napisów.</p>
+            <p class="${isCinema ? 'text-sm' : 'text-xs'} text-white/50">Dla tego nagrania nie znaleziono tekstu.</p>
           </div>
         `;
         return;
       }
 
       const syncedTextSize = isCinema
-        ? 'text-2xl sm:text-4xl xl:text-[2.85rem]'
+        ? 'text-2xl sm:text-4xl xl:text-[2.75rem]'
         : 'text-xl sm:text-2xl';
       const plainTextSize = isCinema
         ? 'text-xl sm:text-3xl font-bold text-white/90 leading-snug py-1'
@@ -1667,7 +1572,7 @@
 
         if (line.isInstrumental) {
           lineEl.className = 'live-lyric-line py-2 cursor-pointer flex items-center gap-2.5';
-          const dotSize = isCinema ? 'w-3.5 h-3.5' : 'w-2.5 h-2.5';
+          const dotSize = isCinema ? 'w-3 h-3' : 'w-2.5 h-2.5';
           lineEl.innerHTML = `
             <span class="${dotSize} rounded-full bg-white/85 animate-dot1"></span>
             <span class="${dotSize} rounded-full bg-white/85 animate-dot2"></span>
@@ -1690,7 +1595,7 @@
             dom.btnResumeAutoscroll.classList.add('hidden');
             dom.cinemaBtnResume.classList.add('hidden');
             seekToPosition(line.timeMs);
-            stepLyricsEngine(line.timeMs, 0.016, true);
+            stepLyricsEngine(line.timeMs, true);
           });
         }
 
@@ -1699,33 +1604,33 @@
     }
 
     function renderLyrics() {
-      if (!state.lyrics.lines || state.lyrics.lines.length === 0) {
-        dom.lyricsSyncStatus.textContent = 'Brak tekstu w bazie dla tego utworu';
-        dom.cinemaSyncBadge.textContent = 'Brak tekstu';
+      const lines = state.lyrics.lines;
+      if (!lines || lines.length === 0) {
+        dom.lyricsSyncStatus.textContent = 'Brak tekstu dla tego utworu';
+        dom.deckLyricCurrent.textContent = 'Brak dostępnego tekstu piosenki';
+        dom.deckLyricNextHint.textContent = '';
       } else if (state.lyrics.isSynced) {
-        dom.lyricsSyncStatus.innerHTML = `<span class="font-bold" style="color: var(--album-hex);">● 120 HZ LIVE SYNC</span> • Kliknij wers, aby przeskoczyć`;
-        dom.cinemaSyncBadge.textContent = '● 120 HZ LIVE SYNC';
+        dom.lyricsSyncStatus.textContent = 'Kliknij dowolny wers, aby przewinąć utwór';
       } else {
-        dom.lyricsSyncStatus.innerHTML = `<span class="font-bold text-white/85">● TEKST STATYCZNY</span> • Brak znaczników czasu`;
-        dom.cinemaSyncBadge.textContent = '● TEKST STATYCZNY';
+        dom.lyricsSyncStatus.textContent = 'Tekst statyczny (bez znaczników czasu)';
+        const firstLine = lines.find((l) => !l.isInstrumental)?.text || '';
+        dom.deckLyricCurrent.textContent = firstLine || 'Tekst piosenki dostępny w panelu obok';
+        dom.deckLyricNextHint.textContent = '';
       }
 
       buildLyricsElementsIntoContainer(dom.lyricsScrollContainer, false);
       buildLyricsElementsIntoContainer(dom.cinemaLyricsContainer, true);
 
       state.lyrics.activeIndex = -1;
-      state.lyrics.activeSpan = null;
-      state.lyrics.lastPctBucket = -1;
-      stepLyricsEngine(getInterpolatedPositionMs(), 0.016, true);
+      stepLyricsEngine(getInterpolatedPositionMs(), true);
     }
 
     function recomputeScrollTarget(foundIdx) {
       if (foundIdx < 0 || state.lyrics.userScrolling) return;
       const container = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
-      const children = container.children;
-      if (!children || !children[foundIdx]) return;
+      const activeEl = container.children?.[foundIdx];
+      if (!activeEl) return;
 
-      const activeEl = children[foundIdx];
       state.lyrics.targetScrollTop = Math.max(
         0,
         activeEl.offsetTop - container.clientHeight * 0.42 + activeEl.clientHeight / 2
@@ -1734,38 +1639,52 @@
 
     function applyActiveClassesToContainer(container, foundIdx, prevIdx) {
       const children = container.children;
-      if (!children || children.length === 0) return null;
+      if (!children || children.length === 0) return;
 
       const start = Math.max(0, Math.min(prevIdx, foundIdx) - 2);
       const end = Math.min(children.length - 1, Math.max(prevIdx, foundIdx) + 2);
 
       for (let i = start; i <= end; i++) {
         const el = children[i];
-        const span = el.querySelector('span');
         el.classList.remove('is-active', 'is-near', 'is-past');
-
         if (i === foundIdx) {
           el.classList.add('is-active');
-        } else {
-          if (span && !state.lyrics.lines[i]?.isInstrumental) {
-            span.classList.remove('live-lyric-fill');
-            span.style.removeProperty('--line-pct');
-          }
-          if (Math.abs(i - foundIdx) === 1) {
-            el.classList.add('is-near');
-          } else if (i < foundIdx) {
-            el.classList.add('is-past');
-          }
+        } else if (Math.abs(i - foundIdx) === 1) {
+          el.classList.add('is-near');
+        } else if (i < foundIdx) {
+          el.classList.add('is-past');
         }
       }
-
-      return children[foundIdx]?.querySelector('span') || null;
     }
 
-    function stepLyricsEngine(currentPosMs, dtSec, forceScroll = false) {
+    function updateDeckLyricCard(foundIdx) {
+      const lines = state.lyrics.lines;
+      if (!lines || lines.length === 0) return;
+
+      if (foundIdx < 0) {
+        const firstText = lines.find((l) => !l.isInstrumental)?.text || '♪';
+        dom.deckLyricCurrent.textContent = firstText;
+        dom.deckLyricNextHint.textContent = '';
+        return;
+      }
+
+      const cur = lines[foundIdx];
+      dom.deckLyricCurrent.textContent = cur.isInstrumental ? '♪ ♪ ♪' : (cur.text || '♪');
+
+      let nextText = '';
+      for (let j = foundIdx + 1; j < lines.length; j++) {
+        if (!lines[j].isInstrumental && lines[j].text) {
+          nextText = lines[j].text;
+          break;
+        }
+      }
+      dom.deckLyricNextHint.textContent = nextText ? `Dalej: ${nextText}` : '';
+    }
+
+    function stepLyricsEngine(currentPosMs, forceScroll = false) {
       if (!state.lyrics.isSynced || !state.lyrics.lines.length) return;
 
-      const effectiveMs = currentPosMs + 160;
+      const effectiveMs = currentPosMs + 150;
       const lines = state.lyrics.lines;
 
       let foundIdx = -1;
@@ -1780,41 +1699,21 @@
       const prevIdx = state.lyrics.activeIndex;
       if (foundIdx !== prevIdx) {
         state.lyrics.activeIndex = foundIdx;
-        state.lyrics.lastPctBucket = -1;
-
-        const panelSpan = applyActiveClassesToContainer(dom.lyricsScrollContainer, foundIdx, prevIdx);
-        const cinemaSpan = applyActiveClassesToContainer(dom.cinemaLyricsContainer, foundIdx, prevIdx);
-        state.lyrics.activeSpan = state.isCinemaOpen ? cinemaSpan : panelSpan;
-
+        applyActiveClassesToContainer(dom.lyricsScrollContainer, foundIdx, prevIdx);
+        applyActiveClassesToContainer(dom.cinemaLyricsContainer, foundIdx, prevIdx);
+        updateDeckLyricCard(foundIdx);
         recomputeScrollTarget(foundIdx);
       } else if (forceScroll) {
         recomputeScrollTarget(foundIdx);
       }
 
-      if (foundIdx >= 0 && !lines[foundIdx].isInstrumental) {
-        const currentStart = lines[foundIdx].timeMs;
-        const nextStart = lines[foundIdx + 1]?.timeMs ?? (state.durationMs || currentStart + 3500);
-        const lineDur = Math.max(400, nextStart - currentStart);
-        const pct = Math.max(0, Math.min(100, ((effectiveMs - currentStart) / lineDur) * 100));
-        const pctBucket = Math.round(pct * 2) / 2;
-
-        if (pctBucket !== state.lyrics.lastPctBucket) {
-          state.lyrics.lastPctBucket = pctBucket;
-          const activeContainer = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
-          const span = activeContainer.children[foundIdx]?.querySelector('span');
-          if (span) {
-            span.classList.add('live-lyric-fill');
-            span.style.setProperty('--line-pct', `${pctBucket}%`);
-          }
-        }
-      }
-
       if (!state.lyrics.userScrolling && typeof state.lyrics.targetScrollTop === 'number') {
         const container = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
         const diff = state.lyrics.targetScrollTop - container.scrollTop;
-        if (Math.abs(diff) > 0.5) {
-          const factor = 1 - Math.exp(-9.5 * Math.min(dtSec, 0.05));
-          container.scrollTop += diff * factor;
+        if (Math.abs(diff) > 1) {
+          container.scrollTop += diff * 0.24;
+        } else if (Math.abs(diff) > 0) {
+          container.scrollTop = state.lyrics.targetScrollTop;
         }
       }
     }
@@ -1832,8 +1731,7 @@
 
     async function sha256(plain) {
       const encoder = new TextEncoder();
-      const data = encoder.encode(plain);
-      return crypto.subtle.digest('SHA-256', data);
+      return crypto.subtle.digest('SHA-256', encoder.encode(plain));
     }
 
     function base64UrlEncode(arrayBuffer) {
@@ -1842,10 +1740,7 @@
       for (let i = 0; i < bytes.byteLength; i++) {
         binary += String.fromCharCode(bytes[i]);
       }
-      return btoa(binary)
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/, '');
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
     function saveTokens(tokenPayload) {
@@ -1884,11 +1779,7 @@
       }
 
       if (state.player) {
-        try {
-          state.player.disconnect();
-        } catch (err) {
-          console.warn('Błąd rozłączania odtwarzacza:', err);
-        }
+        try { state.player.disconnect(); } catch {}
         state.player = null;
       }
 
@@ -1931,21 +1822,18 @@
 
         window.location.href = authUrl.toString();
       } catch (err) {
-        console.error('Błąd inicjalizacji PKCE:', err);
         showBanner(`Nie udało się rozpocząć logowania PKCE: <strong>${err.message}</strong>`, 'error');
       }
     }
 
     async function exchangeCodeForToken(code) {
       const codeVerifier = sessionStorage.getItem(CONFIG.storageKeys.codeVerifier);
-      if (!codeVerifier) {
-        throw new Error('Brak zapisanego code_verifier w sesji przeglądarki.');
-      }
+      if (!codeVerifier) throw new Error('Brak zapisanego code_verifier w sesji przeglądarki.');
 
       const body = new URLSearchParams({
         client_id: CONFIG.clientId,
         grant_type: 'authorization_code',
-        code: code,
+        code,
         redirect_uri: CONFIG.redirectUri,
         code_verifier: codeVerifier
       });
@@ -1957,9 +1845,7 @@
       });
 
       const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error_description || data.error || 'Błąd wymiany kodu autoryzacji na token.');
-      }
+      if (!response.ok) throw new Error(data.error_description || data.error || 'Błąd wymiany kodu na token.');
 
       sessionStorage.removeItem(CONFIG.storageKeys.codeVerifier);
       sessionStorage.removeItem(CONFIG.storageKeys.authState);
@@ -1967,9 +1853,7 @@
     }
 
     async function refreshAccessToken() {
-      if (!state.refreshToken) {
-        throw new Error('Brak refresh_token. Zaloguj się ponownie przez Spotify.');
-      }
+      if (!state.refreshToken) throw new Error('Brak refresh_token. Zaloguj się ponownie przez Spotify.');
 
       const body = new URLSearchParams({
         client_id: CONFIG.clientId,
@@ -1994,14 +1878,10 @@
     }
 
     async function getValidAccessToken() {
-      if (!state.accessToken && state.refreshToken) {
-        return await refreshAccessToken();
-      }
-
+      if (!state.accessToken && state.refreshToken) return await refreshAccessToken();
       if (state.accessToken && state.expiresAt && Date.now() > state.expiresAt - 60000 && state.refreshToken) {
         return await refreshAccessToken();
       }
-
       return state.accessToken;
     }
 
@@ -2013,8 +1893,7 @@
 
       if (!code && !error) return;
 
-      const cleanUrl = `${window.location.origin}${window.location.pathname}`;
-      window.history.replaceState({}, document.title, cleanUrl);
+      window.history.replaceState({}, document.title, `${window.location.origin}${window.location.pathname}`);
 
       if (error) {
         showBanner(`Logowanie Spotify anulowane lub odrzucone: <strong>${error}</strong>`, 'error');
@@ -2023,30 +1902,27 @@
 
       const expectedState = sessionStorage.getItem(CONFIG.storageKeys.authState);
       if (expectedState && returnedState !== expectedState) {
-        showBanner('Weryfikacja parametru <code>state</code> nie powiodła się. Spróbuj zalogować się ponownie.', 'error');
+        showBanner('Weryfikacja parametru <code>state</code> nie powiodła się.', 'error');
         return;
       }
 
       try {
         showBanner('Trwa wymiana kodu autoryzacji PKCE na token dostępu Spotify...', 'info');
         await exchangeCodeForToken(code);
-        showBanner('Zalogowano pomyślnie do <strong>zjava.fm</strong>! Ładuję profil, playlisty i odtwarzacz...', 'success');
+        showBanner('Zalogowano pomyślnie do <strong>zjava.fm</strong>!', 'success');
       } catch (err) {
-        console.error(err);
         showBanner(`Błąd autoryzacji Spotify: <strong>${err.message}</strong>`, 'error');
       }
     }
 
     /**
      * =========================================================================
-     * KOMUNIKACJA Z SPOTIFY WEB API
+     * SPOTIFY WEB API
      * =========================================================================
      */
     async function spotifyApi(endpoint, options = {}, allowRetry = true) {
       const token = await getValidAccessToken();
-      if (!token) {
-        throw new Error('Brak aktywnego tokena Spotify. Kliknij „Zaloguj przez Spotify”.');
-      }
+      if (!token) throw new Error('Brak aktywnego tokena Spotify. Kliknij „Zaloguj przez Spotify”.');
 
       const headers = new Headers(options.headers || {});
       headers.set('Authorization', `Bearer ${token}`);
@@ -2054,37 +1930,24 @@
         headers.set('Content-Type', 'application/json');
       }
 
-      const response = await fetch(`https://api.spotify.com/v1${endpoint}`, {
-        ...options,
-        headers
-      });
+      const response = await fetch(`https://api.spotify.com/v1${endpoint}`, { ...options, headers });
 
       if (response.status === 401 && allowRetry && state.refreshToken) {
         await refreshAccessToken();
         return spotifyApi(endpoint, options, false);
       }
 
-      if (response.status === 204) {
-        return null;
-      }
+      if (response.status === 204) return null;
 
       const text = await response.text();
       let json = null;
       if (text) {
-        try {
-          json = JSON.parse(text);
-        } catch {
-          json = { raw: text };
-        }
+        try { json = JSON.parse(text); } catch { json = { raw: text }; }
       }
 
       if (!response.ok) {
-        const apiMessage =
-          json?.error?.message ||
-          `Błąd Spotify Web API (${response.status} ${response.statusText})`;
-        const err = new Error(apiMessage);
+        const err = new Error(json?.error?.message || `Błąd Spotify Web API (${response.status})`);
         err.status = response.status;
-        err.reason = json?.error?.reason || '';
         throw err;
       }
 
@@ -2095,24 +1958,15 @@
       try {
         const me = await spotifyApi('/me');
         if (!me) return;
-
         dom.userName.textContent = me.display_name || me.email || 'Słuchacz zjava.fm';
         const productLabel = (me.product || 'free').toUpperCase();
         dom.userProduct.textContent = productLabel;
-
-        if (me.images && me.images.length > 0 && me.images[0].url) {
-          dom.userAvatar.src = me.images[0].url;
-        }
-
+        if (me.images?.[0]?.url) dom.userAvatar.src = me.images[0].url;
         if (me.product && me.product.toLowerCase() !== 'premium') {
-          showBanner(
-            `Twoje konto ma plan <strong>${productLabel}</strong>. Odtwarzanie w przeglądarce przez Web Playback SDK wymaga konta <strong>Spotify Premium</strong>.`,
-            'warning'
-          );
+          showBanner(`Konto ma plan <strong>${productLabel}</strong>. SDK wymaga <strong>Spotify Premium</strong>.`, 'warning');
         }
       } catch (err) {
-        console.error('Błąd pobierania profilu /me:', err);
-        showBanner(`Nie udało się pobrać profilu użytkownika: <strong>${err.message}</strong>`, 'error');
+        showBanner(`Nie udało się pobrać profilu: <strong>${err.message}</strong>`, 'error');
       }
     }
 
@@ -2123,10 +1977,10 @@
         state.userPlaylists = items;
 
         const previouslySelected = dom.playlistSelect.value || state.activePlaylistUri;
-
         dom.playlistSelect.innerHTML = '<option value="">-- Wybierz playlistę ze swojego konta Spotify --</option>';
+
         for (const pl of items) {
-          if (!pl || !pl.uri) continue;
+          if (!pl?.uri) continue;
           const opt = document.createElement('option');
           opt.value = pl.uri;
           const trackCount = pl.tracks?.total ?? pl.items?.total ?? '?';
@@ -2134,12 +1988,9 @@
           dom.playlistSelect.appendChild(opt);
         }
 
-        if (previouslySelected) {
-          dom.playlistSelect.value = previouslySelected;
-        }
+        if (previouslySelected) dom.playlistSelect.value = previouslySelected;
       } catch (err) {
-        console.error('Błąd pobierania playlist:', err);
-        showBanner(`Nie udało się pobrać Twoich playlist: <strong>${err.message}</strong>`, 'error');
+        showBanner(`Nie udało się pobrać playlist: <strong>${err.message}</strong>`, 'error');
       }
     }
 
@@ -2162,11 +2013,11 @@
         const rawItems = data?.tracks?.items || [];
         state.playlistTracks = rawItems
           .map((entry) => entry?.track)
-          .filter((track) => track && track.uri && track.id);
+          .filter((track) => track && track.uri && track.id)
+          .slice(0, CONFIG.maxCacheEntries.playlistTracks);
 
         renderPlaylistPanel();
       } catch (err) {
-        console.error('Błąd pobierania utworów playlisty:', err);
         showBanner(`Nie udało się wczytać utworów playlisty: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2181,12 +2032,10 @@
         }
 
         const upcoming = Array.isArray(queueData.queue) ? queueData.queue : [];
-        state.queueTracks = upcoming.filter((t) => t && t.uri);
+        state.queueTracks = upcoming.filter((t) => t && t.uri).slice(0, 40);
         renderQueuePanel();
       } catch (err) {
-        if (err.status !== 404) {
-          console.warn('Kolejka niedostępna:', err.message);
-        }
+        if (err.status !== 404) console.warn('Kolejka niedostępna:', err.message);
         renderQueuePanel();
       }
     }
@@ -2214,7 +2063,7 @@
           dom.deviceStatusLabel.textContent = `Urządzenie: ${playback.device.name}`;
         }
 
-        if (playback.context?.uri && playback.context.uri.startsWith('spotify:playlist:')) {
+        if (playback.context?.uri?.startsWith('spotify:playlist:')) {
           state.activePlaylistUri = playback.context.uri;
           localStorage.setItem(CONFIG.storageKeys.lastPlaylistUri, state.activePlaylistUri);
           const matchingPl = state.userPlaylists.find((p) => p.uri === state.activePlaylistUri);
@@ -2224,9 +2073,7 @@
           }
         }
 
-        if (playback.item) {
-          applyTrackMetadata(playback.item);
-        }
+        if (playback.item) applyTrackMetadata(playback.item);
 
         if (typeof playback.progress_ms === 'number') {
           state.positionMs = playback.progress_ms;
@@ -2244,7 +2091,7 @@
 
     /**
      * =========================================================================
-     * SPOTIFY WEB PLAYBACK SDK (ODTWARZACZ W PRZEGLĄDARCE)
+     * SPOTIFY WEB PLAYBACK SDK
      * =========================================================================
      */
     function loadSpotifySdkScript() {
@@ -2252,7 +2099,6 @@
         initSpotifyPlayer();
         return;
       }
-
       if (document.getElementById('spotify-sdk-script')) return;
 
       const script = document.createElement('script');
@@ -2260,7 +2106,7 @@
       script.src = 'https://sdk.scdn.co/spotify-player.js';
       script.async = true;
       script.onerror = () => {
-        showBanner('Nie udało się załadować skryptu <strong>Spotify Web Playback SDK</strong>. Sprawdź połączenie internetowe lub blokady w przeglądarce.', 'error');
+        showBanner('Nie udało się załadować skryptu <strong>Spotify Web Playback SDK</strong>.', 'error');
       };
       document.body.appendChild(script);
     }
@@ -2275,8 +2121,7 @@
     };
 
     function initSpotifyPlayer() {
-      if (!state.accessToken || !window.Spotify || !window.Spotify.Player) return;
-      if (state.player) return;
+      if (!state.accessToken || !window.Spotify || !window.Spotify.Player || state.player) return;
 
       try {
         const player = new window.Spotify.Player({
@@ -2285,8 +2130,7 @@
             try {
               const validToken = await getValidAccessToken();
               cb(validToken || state.accessToken || '');
-            } catch (err) {
-              console.error('getOAuthToken error:', err);
+            } catch {
               cb('');
             }
           },
@@ -2296,13 +2140,11 @@
         player.addListener('ready', ({ device_id }) => {
           state.deviceId = device_id;
           dom.deviceStatusLabel.textContent = `Urządzenie: ${CONFIG.playerName} (Gotowe)`;
-          showBanner(`Odtwarzacz <strong>${CONFIG.playerName}</strong> jest połączony i gotowy do nadawania!`, 'success');
+          showBanner(`Odtwarzacz <strong>${CONFIG.playerName}</strong> jest połączony!`, 'success');
         });
 
         player.addListener('not_ready', ({ device_id }) => {
-          if (state.deviceId === device_id) {
-            state.deviceId = null;
-          }
+          if (state.deviceId === device_id) state.deviceId = null;
           dom.deviceStatusLabel.textContent = 'Urządzenie: rozłączone / nieaktywne';
         });
 
@@ -2338,37 +2180,28 @@
         });
 
         player.addListener('initialization_error', ({ message }) => {
-          showBanner(`Błąd inicjalizacji Web Playback SDK: <strong>${message}</strong>`, 'error');
+          showBanner(`Błąd inicjalizacji SDK: <strong>${message}</strong>`, 'error');
         });
-
         player.addListener('authentication_error', ({ message }) => {
-          showBanner(`Błąd autoryzacji Web Playback SDK: <strong>${message}</strong>. Kliknij „Zaloguj przez Spotify”.`, 'error');
+          showBanner(`Błąd autoryzacji SDK: <strong>${message}</strong>`, 'error');
         });
-
         player.addListener('account_error', ({ message }) => {
-          showBanner(`Błąd konta Spotify SDK: <strong>${message}</strong>. Wymagane jest konto <strong>Spotify Premium</strong>.`, 'warning');
+          showBanner(`Błąd konta SDK: <strong>${message}</strong>. Wymagane <strong>Spotify Premium</strong>.`, 'warning');
         });
-
         player.addListener('playback_error', ({ message }) => {
           showBanner(`Błąd odtwarzania: <strong>${message}</strong>`, 'error');
         });
 
-        player.connect().then((connected) => {
-          if (!connected) {
-            showBanner('Nie udało się połączyć odtwarzacza SDK ze Spotify.', 'error');
-          }
-        });
-
+        player.connect();
         state.player = player;
       } catch (err) {
-        console.error('Błąd tworzenia Spotify.Player:', err);
         showBanner(`Nie udało się uruchomić odtwarzacza: <strong>${err.message}</strong>`, 'error');
       }
     }
 
     /**
      * =========================================================================
-     * STEROWANIE ODTWARZANIEM I PLAYLISTĄ (TUNE / PLAY / PAUSE / SKIP / SEEK)
+     * STEROWANIE ODTWARZANIEM I PLAYLISTĄ
      * =========================================================================
      */
     function resolveSelectedPlaylistUri() {
@@ -2383,10 +2216,7 @@
       if (!targetDeviceId) return;
       await spotifyApi('/me/player', {
         method: 'PUT',
-        body: JSON.stringify({
-          device_ids: [targetDeviceId],
-          play: false
-        })
+        body: JSON.stringify({ device_ids: [targetDeviceId], play: false })
       });
     }
 
@@ -2399,7 +2229,7 @@
 
         const playlistUri = resolveSelectedPlaylistUri();
         if (!playlistUri) {
-          showBanner('Wybierz playlistę z listy rozwijanej albo wklej jej link/URI/ID w polu obok.', 'warning');
+          showBanner('Wybierz playlistę z listy albo wklej jej link/URI/ID w polu obok.', 'warning');
           return;
         }
 
@@ -2416,18 +2246,12 @@
           dom.activePlaylistBadge.textContent = extractPlaylistId(playlistUri);
         }
 
-        showBanner(`Strojenie anteny <strong>zjava.fm</strong> na playlistę...`, 'info');
+        showBanner('Strojenie anteny <strong>zjava.fm</strong> na playlistę...', 'info');
 
-        if (state.deviceId) {
-          await ensureDeviceTransferred(state.deviceId);
-        }
+        if (state.deviceId) await ensureDeviceTransferred(state.deviceId);
 
-        const playPayload = {
-          context_uri: playlistUri
-        };
-        if (specificTrackUri) {
-          playPayload.offset = { uri: specificTrackUri };
-        }
+        const playPayload = { context_uri: playlistUri };
+        if (specificTrackUri) playPayload.offset = { uri: specificTrackUri };
 
         const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
         await spotifyApi(`/me/player/play${queryDevice}`, {
@@ -2448,7 +2272,6 @@
 
         showBanner(`Na antenie <strong>zjava.fm</strong> gra playlista: <strong>${state.activePlaylistName || playlistUri}</strong>!`, 'success');
       } catch (err) {
-        console.error('Błąd uruchamiania playlisty:', err);
         showBanner(`Nie udało się uruchomić playlisty: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2480,7 +2303,6 @@
         state.lastPositionUpdatePerf = performance.now();
         updatePlaybackUi();
       } catch (err) {
-        console.error('Błąd Play/Pause:', err);
         showBanner(`Nie udało się zmienić stanu odtwarzania: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2496,7 +2318,6 @@
           loadPlaybackQueue();
         }, 350);
       } catch (err) {
-        console.error('Błąd skip next:', err);
         showBanner(`Nie udało się przejść do kolejnego utworu: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2512,7 +2333,6 @@
           loadPlaybackQueue();
         }, 350);
       } catch (err) {
-        console.error('Błąd skip previous:', err);
         showBanner(`Nie udało się cofnąć do poprzedniego utworu: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2526,30 +2346,20 @@
         updatePlaybackUi();
         showBanner(`Losowanie utworów (Shuffle): <strong>${nextShuffle ? 'WŁĄCZONE' : 'WYŁĄCZONE'}</strong>`, 'info');
       } catch (err) {
-        console.error('Błąd shuffle:', err);
         showBanner(`Nie udało się przełączyć losowania: <strong>${err.message}</strong>`, 'error');
       }
     }
 
     async function cycleRepeatMode() {
       const order = ['off', 'context', 'track'];
-      const currentIndex = order.indexOf(state.repeatMode);
-      const nextMode = order[(currentIndex + 1) % order.length];
+      const nextMode = order[(order.indexOf(state.repeatMode) + 1) % order.length];
 
       try {
         const queryDevice = state.deviceId ? `&device_id=${encodeURIComponent(state.deviceId)}` : '';
         await spotifyApi(`/me/player/repeat?state=${nextMode}${queryDevice}`, { method: 'PUT' });
         state.repeatMode = nextMode;
         updatePlaybackUi();
-
-        const labels = {
-          off: 'WYŁĄCZONA',
-          context: 'CAŁA PLAYLISTA / KONTEKST',
-          track: 'BIEŻĄCY UTWÓR (1)'
-        };
-        showBanner(`Pętla odtwarzania: <strong>${labels[nextMode]}</strong>`, 'info');
       } catch (err) {
-        console.error('Błąd repeat:', err);
         showBanner(`Nie udało się zmienić trybu pętli: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2563,9 +2373,8 @@
         state.lastPositionUpdatePerf = performance.now();
         state.lastFormattedSec = -1;
         updateTimeDisplay(clamped, state.durationMs, true);
-        stepLyricsEngine(clamped, 0.016, true);
+        stepLyricsEngine(clamped, true);
       } catch (err) {
-        console.error('Błąd seek:', err);
         showBanner(`Nie udało się przewinąć utworu: <strong>${err.message}</strong>`, 'error');
       }
     }
@@ -2573,23 +2382,17 @@
     async function setPlayerVolume(volFloat) {
       const clamped = Math.max(0, Math.min(1, volFloat));
       state.volume = clamped;
-      if (clamped > 0) {
-        state.lastNonZeroVolume = clamped;
-      }
+      if (clamped > 0) state.lastNonZeroVolume = clamped;
       updateVolumeUi();
 
       try {
-        if (state.player) {
-          await state.player.setVolume(clamped);
-        }
+        if (state.player) await state.player.setVolume(clamped);
         if (state.accessToken) {
           const percent = Math.round(clamped * 100);
           const queryDevice = state.deviceId ? `&device_id=${encodeURIComponent(state.deviceId)}` : '';
           await spotifyApi(`/me/player/volume?volume_percent=${percent}${queryDevice}`, { method: 'PUT' });
         }
-      } catch (err) {
-        console.debug('Volume sync info:', err.message);
-      }
+      } catch {}
     }
 
     async function playTrackFromQueueOrPlaylist(trackUri) {
@@ -2597,16 +2400,12 @@
       try {
         const playlistUri = resolveSelectedPlaylistUri();
         const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
-
-        if (state.deviceId) {
-          await ensureDeviceTransferred(state.deviceId);
-        }
+        if (state.deviceId) await ensureDeviceTransferred(state.deviceId);
 
         const inCurrentPlaylist = state.playlistTracks.some((t) => t.uri === trackUri);
-        const body =
-          playlistUri && inCurrentPlaylist
-            ? { context_uri: playlistUri, offset: { uri: trackUri } }
-            : { uris: [trackUri] };
+        const body = playlistUri && inCurrentPlaylist
+          ? { context_uri: playlistUri, offset: { uri: trackUri } }
+          : { uris: [trackUri] };
 
         await spotifyApi(`/me/player/play${queryDevice}`, {
           method: 'PUT',
@@ -2623,57 +2422,42 @@
           loadPlaybackQueue();
         }, 350);
       } catch (err) {
-        console.error('Błąd włączania wybranego utworu:', err);
         showBanner(`Nie udało się włączyć utworu: <strong>${err.message}</strong>`, 'error');
       }
     }
 
     /**
      * =========================================================================
-     * AKTUALIZACJA INTERFEJSU (METADANE, CZAS, KONTROLKI, KOLEJKA, TEKST)
+     * AKTUALIZACJA INTERFEJSU
      * =========================================================================
      */
     function applyTrackMetadata(track) {
       if (!track) return;
       state.currentTrack = track;
-      if (typeof track.duration_ms === 'number') {
-        state.durationMs = track.duration_ms;
-      }
+      if (typeof track.duration_ms === 'number') state.durationMs = track.duration_ms;
 
       const title = track.name || 'Nieznany tytuł';
-      const artists = Array.isArray(track.artists)
-        ? track.artists.map((a) => a.name).join(', ')
-        : 'Nieznany wykonawca';
+      const artists = Array.isArray(track.artists) ? track.artists.map((a) => a.name).join(', ') : 'Nieznany wykonawca';
       const album = track.album?.name || 'Singiel / Nieznany album';
       const images = track.album?.images || [];
-      const coverUrl =
-        images[0]?.url ||
-        images[1]?.url ||
-        'https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO';
+      const coverUrl = images[0]?.url || images[1]?.url || 'https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO';
 
       dom.trackTitle.textContent = title;
       dom.trackArtist.textContent = artists;
       dom.trackAlbum.textContent = `Album: ${album}`;
-      dom.trackCover.src = coverUrl;
-      dom.ambientBg.style.backgroundImage = `url("${coverUrl}")`;
-      dom.lyricsAmbientTint.style.backgroundImage = `url("${coverUrl}")`;
-
       dom.cinemaTitle.textContent = title;
       dom.cinemaArtist.textContent = artists;
-      dom.cinemaCover.src = coverUrl;
-      dom.cinemaBgLayer1.style.backgroundImage = `url("${coverUrl}")`;
-      dom.cinemaBgLayer2.style.backgroundImage = `url("${coverUrl}")`;
 
+      applyCoverCrossfade(coverUrl);
       extractPaletteFromCover(coverUrl);
       fetchLyricsForTrack(track);
+      enforceMemoryBudget();
     }
 
     function getInterpolatedPositionMs() {
-      if (!state.isPlaying) {
-        return Math.min(state.positionMs, state.durationMs || state.positionMs);
-      }
-      const elapsedSinceSync = Math.max(0, performance.now() - state.lastPositionUpdatePerf);
-      const current = state.positionMs + elapsedSinceSync;
+      if (!state.isPlaying) return Math.min(state.positionMs, state.durationMs || state.positionMs);
+      const elapsed = Math.max(0, performance.now() - state.lastPositionUpdatePerf);
+      const current = state.positionMs + elapsed;
       return state.durationMs > 0 ? Math.min(current, state.durationMs) : current;
     }
 
@@ -2702,10 +2486,11 @@
     }
 
     function updatePlaybackUi() {
+      document.body.classList.toggle('is-listening-hidden', Boolean(state.isPlaying));
+
       if (state.isPlaying) {
-        dom.onAirBadge.className =
-          'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/25 bg-white/10 text-xs font-extrabold tracking-wider text-white transition-all';
-        dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full animate-ping';
+        dom.onAirBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/25 bg-white/10 text-xs font-extrabold tracking-wider text-white transition-all';
+        dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full';
         dom.onAirDot.style.backgroundColor = 'var(--album-hex)';
         dom.onAirText.textContent = 'ON AIR • LIVE';
         dom.eqBars.classList.remove('hidden');
@@ -2714,10 +2499,8 @@
         dom.iconPause.classList.remove('hidden');
         dom.cinemaIconPlay.classList.add('hidden');
         dom.cinemaIconPause.classList.remove('hidden');
-        dom.visualizerModeLabel.textContent = 'LIVE • 120 HZ';
       } else {
-        dom.onAirBadge.className =
-          'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-slate-300 transition-all';
+        dom.onAirBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-slate-300 transition-all';
         dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
         dom.onAirDot.style.backgroundColor = '';
         dom.onAirText.textContent = state.accessToken ? 'PAUZA / STANDBY' : 'STANDBY';
@@ -2727,58 +2510,39 @@
         dom.iconPause.classList.add('hidden');
         dom.cinemaIconPlay.classList.remove('hidden');
         dom.cinemaIconPause.classList.add('hidden');
-        dom.visualizerModeLabel.textContent = 'STANDBY';
       }
 
       if (state.shuffle) {
-        dom.btnShuffle.className =
-          'p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
-        dom.cinemaBtnShuffle.className =
-          'p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
+        dom.btnShuffle.className = 'p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
+        dom.cinemaBtnShuffle.className = 'p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
       } else {
-        dom.btnShuffle.className =
-          'p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
-        dom.cinemaBtnShuffle.className =
-          'p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
+        dom.btnShuffle.className = 'p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
+        dom.cinemaBtnShuffle.className = 'p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
       }
 
       if (state.repeatMode === 'off') {
-        dom.btnRepeat.className =
-          'relative p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
+        dom.btnRepeat.className = 'relative p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
         dom.repeatBadge.classList.add('hidden');
-        dom.btnRepeat.title = 'Tryb pętli: wyłączony';
-
-        dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
+        dom.cinemaBtnRepeat.className = 'relative p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
         dom.cinemaRepeatBadge.classList.add('hidden');
       } else if (state.repeatMode === 'context') {
-        dom.btnRepeat.className =
-          'relative p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
+        dom.btnRepeat.className = 'relative p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
         dom.repeatBadge.classList.add('hidden');
-        dom.btnRepeat.title = 'Tryb pętli: cała playlista';
-
-        dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
+        dom.cinemaBtnRepeat.className = 'relative p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
         dom.cinemaRepeatBadge.classList.add('hidden');
       } else {
-        dom.btnRepeat.className =
-          'relative p-3 rounded-2xl border border-white/40 bg-white/20 text-white transition active:scale-95';
+        dom.btnRepeat.className = 'relative p-3 rounded-2xl border border-white/40 bg-white/20 text-white transition active:scale-95';
         dom.repeatBadge.classList.remove('hidden');
-        dom.btnRepeat.title = 'Tryb pętli: bieżący utwór (1)';
-
-        dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full bg-white/25 text-white transition active:scale-95';
+        dom.cinemaBtnRepeat.className = 'relative p-2.5 rounded-full bg-white/25 text-white transition active:scale-95';
         dom.cinemaRepeatBadge.classList.remove('hidden');
       }
 
-      if (state.activePlaylistName) {
-        dom.activePlaylistBadge.textContent = state.activePlaylistName;
-      }
+      if (state.activePlaylistName) dom.activePlaylistBadge.textContent = state.activePlaylistName;
 
       updateVolumeUi();
       const currentPos = getInterpolatedPositionMs();
       updateTimeDisplay(currentPos, state.durationMs, true);
-      stepLyricsEngine(currentPos, 0.016, false);
+      stepLyricsEngine(currentPos, false);
     }
 
     function updateVolumeUi() {
@@ -2800,42 +2564,29 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className =
-        `w-full text-left flex items-center gap-3 p-2.5 rounded-2xl border transition group ` +
+        'w-full text-left flex items-center gap-3 p-2.5 rounded-2xl border transition group ' +
         (isCurrentTrack
           ? 'border-white/30 bg-white/10'
           : 'border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.07] hover:border-white/15');
 
-      const thumb =
-        track.album?.images?.[2]?.url ||
-        track.album?.images?.[1]?.url ||
-        track.album?.images?.[0]?.url ||
-        'https://placehold.co/64x64/131724/10b981?text=♪';
-
-      const artists = Array.isArray(track.artists)
-        ? track.artists.map((a) => a.name).join(', ')
-        : 'Nieznany wykonawca';
+      const thumb = track.album?.images?.[2]?.url || track.album?.images?.[1]?.url || track.album?.images?.[0]?.url || 'https://placehold.co/64x64/131724/10b981?text=♪';
+      const artists = Array.isArray(track.artists) ? track.artists.map((a) => a.name).join(', ') : 'Nieznany wykonawca';
 
       const indexSpan = document.createElement('span');
-      indexSpan.className = `w-5 text-center text-xs font-mono font-bold shrink-0 ${
-        isCurrentTrack ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'
-      }`;
+      indexSpan.className = `w-5 text-center text-xs font-mono font-bold shrink-0 ${isCurrentTrack ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'}`;
       indexSpan.textContent = isCurrentTrack ? '▶' : indexLabel;
 
       const img = document.createElement('img');
       img.src = thumb;
       img.alt = track.name || 'Okładka';
       img.className = 'w-11 h-11 rounded-xl object-cover shrink-0 border border-white/10';
-      img.onerror = function () {
-        this.src = 'https://placehold.co/64x64/131724/10b981?text=♪';
-      };
+      img.onerror = function () { this.src = 'https://placehold.co/64x64/131724/10b981?text=♪'; };
 
       const metaDiv = document.createElement('div');
       metaDiv.className = 'min-w-0 flex-1';
 
       const titleDiv = document.createElement('div');
-      titleDiv.className = `text-sm font-bold truncate ${
-        isCurrentTrack ? 'text-white' : 'text-white group-hover:text-slate-200'
-      }`;
+      titleDiv.className = 'text-sm font-bold truncate text-white';
       titleDiv.textContent = track.name || 'Nieznany utwór';
 
       const artistDiv = document.createElement('div');
@@ -2854,21 +2605,17 @@
       btn.appendChild(metaDiv);
       btn.appendChild(durSpan);
 
-      btn.addEventListener('click', () => {
-        playTrackFromQueueOrPlaylist(track.uri);
-      });
-
+      btn.addEventListener('click', () => playTrackFromQueueOrPlaylist(track.uri));
       return btn;
     }
 
     function renderQueuePanel() {
       dom.panelQueue.innerHTML = '';
-
       if (!state.queueTracks || state.queueTracks.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'text-center py-10 px-4 text-sm text-slate-400';
         empty.textContent = state.accessToken
-          ? 'Brak dodatkowych utworów w kolejce na ten moment. Włącz playlistę lub kliknij „Odśwież”.'
+          ? 'Brak dodatkowych utworów w kolejce na ten moment.'
           : 'Zaloguj się przez Spotify, aby podejrzeć kolejkę utworów.';
         dom.panelQueue.appendChild(empty);
         return;
@@ -2882,7 +2629,6 @@
 
     function renderPlaylistPanel() {
       dom.panelPlaylist.innerHTML = '';
-
       if (!state.playlistTracks || state.playlistTracks.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'text-center py-10 px-4 text-sm text-slate-400';
@@ -2899,7 +2645,6 @@
 
     function switchRightTab(tabName) {
       state.activeRightTab = tabName;
-
       const isLyrics = tabName === 'lyrics';
       const isQueue = tabName === 'queue';
       const isPlaylist = tabName === 'playlist';
@@ -2908,20 +2653,18 @@
       dom.panelQueue.classList.toggle('hidden', !isQueue);
       dom.panelPlaylist.classList.toggle('hidden', !isPlaylist);
 
-      const inactiveTabClass =
-        'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate';
-      const activeTabClass =
-        'py-2 px-2.5 rounded-xl text-xs font-bold bg-white/15 text-white border border-white/20 transition truncate';
+      const inactiveTabClass = 'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate';
+      const activeTabClass = 'py-2 px-2.5 rounded-xl text-xs font-bold bg-white/15 text-white border border-white/20 transition truncate';
 
       dom.tabLyrics.className = isLyrics ? activeTabClass : inactiveTabClass;
       dom.tabQueue.className = isQueue ? activeTabClass : inactiveTabClass;
       dom.tabPlaylist.className = isPlaylist ? activeTabClass : inactiveTabClass;
 
       if (isLyrics) {
-        dom.rightPanelBadge.textContent = 'LIVE LYRICS';
+        dom.rightPanelBadge.textContent = 'TEKST PIOSENKI';
         dom.rightPanelSubtitle.textContent = 'Kliknij dowolny wers, aby przewinąć utwór do tego momentu';
         recomputeScrollTarget(state.lyrics.activeIndex);
-        stepLyricsEngine(getInterpolatedPositionMs(), 0.016, true);
+        stepLyricsEngine(getInterpolatedPositionMs(), true);
       } else if (isQueue) {
         dom.rightPanelBadge.textContent = 'UP NEXT';
         dom.rightPanelSubtitle.textContent = 'Kliknij dowolny utwór, aby od razu go włączyć na antenie';
@@ -2933,17 +2676,16 @@
 
     /**
      * =========================================================================
-     * PODPIĘCIE ZDARZEŃ UI I PĘTLE 120 FPS (REQUESTANIMATIONFRAME)
+     * ZDARZENIA UI I LEKKA PĘTLA SYNCHRONIZACJI
      * =========================================================================
      */
     function bindEvents() {
-      window.addEventListener('resize', resizeCanvases, { passive: true });
       dom.btnLogin.addEventListener('click', startPkceLogin);
 
       dom.btnRefreshToken.addEventListener('click', async () => {
         try {
           await refreshAccessToken();
-          showBanner('Token dostępu Spotify został pomyślnie odświeżony.', 'success');
+          showBanner('Token dostępu Spotify został odświeżony.', 'success');
         } catch (err) {
           showBanner(`Błąd odświeżania tokena: <strong>${err.message}</strong>`, 'error');
         }
@@ -2951,7 +2693,7 @@
 
       dom.btnLogout.addEventListener('click', () => {
         clearSession(true);
-        showBanner('Wylogowano ze Spotify. Możesz zalogować się ponownie w dowolnym momencie.', 'info');
+        showBanner('Wylogowano ze Spotify.', 'info');
       });
 
       dom.btnTunePlaylist.addEventListener('click', () => tuneAndStartPlaylist(null));
@@ -2982,16 +2724,12 @@
 
       dom.btnPlayPause.addEventListener('click', togglePlayPause);
       dom.cinemaBtnPlayPause.addEventListener('click', togglePlayPause);
-
       dom.btnNext.addEventListener('click', skipToNext);
       dom.cinemaBtnNext.addEventListener('click', skipToNext);
-
       dom.btnPrev.addEventListener('click', skipToPrevious);
       dom.cinemaBtnPrev.addEventListener('click', skipToPrevious);
-
       dom.btnShuffle.addEventListener('click', toggleShuffle);
       dom.cinemaBtnShuffle.addEventListener('click', toggleShuffle);
-
       dom.btnRepeat.addEventListener('click', cycleRepeatMode);
       dom.cinemaBtnRepeat.addEventListener('click', cycleRepeatMode);
 
@@ -3022,9 +2760,7 @@
         dom.btnResumeAutoscroll.classList.remove('hidden');
         dom.cinemaBtnResume.classList.remove('hidden');
 
-        if (state.lyrics.userScrollTimeout) {
-          clearTimeout(state.lyrics.userScrollTimeout);
-        }
+        if (state.lyrics.userScrollTimeout) clearTimeout(state.lyrics.userScrollTimeout);
         state.lyrics.userScrollTimeout = setTimeout(() => {
           state.lyrics.userScrolling = false;
           dom.btnResumeAutoscroll.classList.add('hidden');
@@ -3050,37 +2786,25 @@
 
       const handleSeekPreview = (sliderEl) => {
         state.isSeeking = true;
-        const ratio = Number(sliderEl.value) / 1000;
-        const previewMs = ratio * (state.durationMs || 0);
+        const previewMs = (Number(sliderEl.value) / 1000) * (state.durationMs || 0);
         updateTimeDisplay(previewMs, state.durationMs, true);
-        stepLyricsEngine(previewMs, 0.016, false);
+        stepLyricsEngine(previewMs, false);
       };
 
       const handleSeekCommit = (sliderEl) => {
         if (!state.isSeeking) return;
-        const ratio = Number(sliderEl.value) / 1000;
-        const targetMs = ratio * (state.durationMs || 0);
+        const targetMs = (Number(sliderEl.value) / 1000) * (state.durationMs || 0);
         state.isSeeking = false;
         seekToPosition(targetMs);
       };
 
       dom.seekSlider.addEventListener('input', () => handleSeekPreview(dom.seekSlider));
       dom.seekSlider.addEventListener('change', () => handleSeekCommit(dom.seekSlider));
-      dom.seekSlider.addEventListener('mouseup', () => handleSeekCommit(dom.seekSlider));
-      dom.seekSlider.addEventListener('touchend', () => handleSeekCommit(dom.seekSlider));
-
       dom.cinemaSeekSlider.addEventListener('input', () => handleSeekPreview(dom.cinemaSeekSlider));
       dom.cinemaSeekSlider.addEventListener('change', () => handleSeekCommit(dom.cinemaSeekSlider));
-      dom.cinemaSeekSlider.addEventListener('mouseup', () => handleSeekCommit(dom.cinemaSeekSlider));
-      dom.cinemaSeekSlider.addEventListener('touchend', () => handleSeekCommit(dom.cinemaSeekSlider));
 
-      dom.volumeSlider.addEventListener('input', () => {
-        setPlayerVolume(Number(dom.volumeSlider.value) / 100);
-      });
-
-      dom.cinemaVolumeSlider.addEventListener('input', () => {
-        setPlayerVolume(Number(dom.cinemaVolumeSlider.value) / 100);
-      });
+      dom.volumeSlider.addEventListener('input', () => setPlayerVolume(Number(dom.volumeSlider.value) / 100));
+      dom.cinemaVolumeSlider.addEventListener('input', () => setPlayerVolume(Number(dom.cinemaVolumeSlider.value) / 100));
 
       dom.btnMute.addEventListener('click', () => {
         if (state.volume > 0) {
@@ -3114,49 +2838,31 @@
       });
 
       dom.btnDismissBanner.addEventListener('click', () => {
-        dom.statusBanner.classList.add('hidden');
+        dom.statusBanner.closest('.banner-wrapper').classList.add('hidden');
       });
     }
 
-    /**
-     * Główna pętla 120 FPS (requestAnimationFrame)
-     */
-    function rafTick(nowPerf) {
-      const dtSec = state.lastRafTime ? (nowPerf - state.lastRafTime) / 1000 : 0.008;
-      state.lastRafTime = nowPerf;
-      const currentPos = getInterpolatedPositionMs();
-
-      stepVisualizers(currentPos, dtSec);
-
-      if (!state.isSeeking && state.durationMs > 0) {
-        updateTimeDisplay(currentPos, state.durationMs, false);
-        if (state.isPlaying || state.isCinemaOpen || state.activeRightTab === 'lyrics') {
-          stepLyricsEngine(currentPos, dtSec, false);
-        }
-      }
-
-      state.rafId = requestAnimationFrame(rafTick);
-    }
-
     function startLoops() {
-      resizeCanvases();
-      if (state.rafId) cancelAnimationFrame(state.rafId);
-      state.lastRafTime = performance.now();
-      state.rafId = requestAnimationFrame(rafTick);
+      if (state.tickTimer) clearInterval(state.tickTimer);
+      state.tickTimer = setInterval(() => {
+        if (!state.isSeeking && state.durationMs > 0) {
+          const currentPos = getInterpolatedPositionMs();
+          updateTimeDisplay(currentPos, state.durationMs, false);
+          if (state.isPlaying || state.isCinemaOpen || state.activeRightTab === 'lyrics') {
+            stepLyricsEngine(currentPos, false);
+          }
+        }
+      }, 120);
 
       if (state.pollTimer) clearInterval(state.pollTimer);
       state.pollTimer = setInterval(async () => {
         if (!state.accessToken) return;
         await pollPlayerState();
         await loadPlaybackQueue();
+        enforceMemoryBudget();
       }, 5000);
     }
 
-    /**
-     * =========================================================================
-     * START APLIKACJI
-     * =========================================================================
-     */
     async function bootstrap() {
       bindEvents();
       loadSavedTokens();
@@ -3169,7 +2875,7 @@
         try {
           await refreshAccessToken();
         } catch (err) {
-          console.warn('Automatyczne odświeżenie tokena przy starcie nie powiodło się:', err.message);
+          console.warn('Automatyczne odświeżenie tokena nie powiodło się:', err.message);
         }
       }
 
@@ -3181,9 +2887,7 @@
 
         if (state.activePlaylistUri) {
           dom.playlistSelect.value = state.activePlaylistUri;
-          if (state.activePlaylistName) {
-            dom.activePlaylistBadge.textContent = state.activePlaylistName;
-          }
+          if (state.activePlaylistName) dom.activePlaylistBadge.textContent = state.activePlaylistName;
           await loadPlaylistTracks(state.activePlaylistUri);
         }
 

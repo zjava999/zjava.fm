@@ -136,10 +136,12 @@
       border-radius: 9999px;
     }
 
-    /* Tekst piosenki — lekkie przejścia bez spowalniania trybu pełnoekranowego */
+    /* Tekst piosenki w stylu Apple Music (płynne wypełnianie + lekkie powiększenie aktywnego wersu) */
     .live-lyrics-viewport {
       position: relative;
       scrollbar-width: none;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .live-lyrics-viewport::-webkit-scrollbar {
@@ -147,30 +149,47 @@
     }
 
     .live-lyric-line {
+      --lyric-progress: 0%;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: #ffffff;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
+      line-height: 1.24;
+      color: rgba(255, 255, 255, 0.28);
+      opacity: 0.34;
+      transform: scale(0.985);
+      transform-origin: left center;
+      transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
       user-select: none;
+      will-change: transform, opacity;
     }
 
     .live-lyric-line.is-near {
-      opacity: 0.52;
+      opacity: 0.56;
+      color: rgba(255, 255, 255, 0.52);
     }
 
     .live-lyric-line.is-past {
-      opacity: 0.22;
+      opacity: 0.28;
+      color: rgba(255, 255, 255, 0.42);
     }
 
     .live-lyric-line:hover {
-      opacity: 0.9 !important;
+      opacity: 0.92 !important;
+      color: #ffffff;
     }
 
     .live-lyric-line.is-active {
       opacity: 1 !important;
-      color: #ffffff;
+      transform: scale(1.02);
+      color: transparent;
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #ffffff calc(var(--lyric-progress) - 8%),
+        rgba(255, 255, 255, 0.42) calc(var(--lyric-progress) + 12%),
+        rgba(255, 255, 255, 0.28) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
     }
 
     /* Pełny ekran bez animacji transform/blur, aby działał maksymalnie płynnie */
@@ -179,6 +198,14 @@
     }
     #cinema-lyrics-modal.is-open {
       display: flex;
+    }
+
+    /* Klatka tekstu w Cinema Mode kończy się ok. 5 mm (~19px) poniżej suwaka głośności */
+    .cinema-lyrics-frame {
+      height: calc(100% + 19px);
+      margin-top: 19px;
+      overflow: hidden;
+      position: relative;
     }
   </style>
 </head>
@@ -192,7 +219,7 @@
     class="fixed inset-0 z-50 bg-[#07090f] flex-col overflow-hidden"
   >
     <!-- Górny pasek nawigacji Cinema Mode -->
-    <div class="max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4 border-b border-white/[0.06]">
+    <div class="max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4 border-b border-white/[0.06] shrink-0">
       <div class="flex items-center gap-3 flex-wrap">
         <span class="text-lg font-black tracking-tight text-white">zjava<span class="text-slate-300">.fm</span></span>
         <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-slate-200 border border-white/15">
@@ -223,10 +250,10 @@
       </div>
     </div>
 
-    <!-- Główna siatka Cinema Mode -->
-    <div class="flex-1 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
-      <!-- LEWA KOLUMNA: Okładka z płynnym przejściem (crossfade) i sterowanie -->
-      <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full">
+    <!-- Główna siatka Cinema Mode (oddzielne kolumny, zero nachodzenia na sterowanie i głośność) -->
+    <div class="flex-1 min-h-0 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch overflow-hidden">
+      <!-- LEWA KOLUMNA: Okładka z płynnym przejściem (crossfade), sterowanie i głośność -->
+      <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full z-10 shrink-0">
         <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80 rounded-3xl overflow-hidden border border-white/15 bg-[#121622] shadow-2xl">
           <img
             id="cinema-cover-a"
@@ -336,7 +363,7 @@
           </button>
         </div>
 
-        <div class="w-full flex items-center gap-3 pt-1">
+        <div id="cinema-volume-row" class="w-full flex items-center gap-3 pt-1">
           <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
           </svg>
@@ -355,14 +382,16 @@
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: Tekst piosenki na pełnym ekranie -->
-      <div class="lg:col-span-7 h-[46vh] lg:h-[78vh] flex flex-col justify-center">
-        <div
-          id="cinema-lyrics-container"
-          class="live-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-5 sm:space-y-7"
-        >
-          <div class="text-center py-20 text-lg text-slate-400 font-bold">
-            Włącz utwór, aby wyświetlić tekst piosenki na pełnym ekranie.
+      <!-- PRAWA KOLUMNA: Tekst piosenki na pełnym ekranie (kończy się ~5 mm pod suwakiem głośności) -->
+      <div class="lg:col-span-7 min-h-0 flex flex-col justify-center overflow-hidden">
+        <div class="cinema-lyrics-frame flex flex-col justify-center">
+          <div
+            id="cinema-lyrics-container"
+            class="live-lyrics-viewport h-full px-2 sm:px-6 py-[32vh] space-y-5 sm:space-y-7"
+          >
+            <div class="text-center py-20 text-lg text-slate-400 font-bold">
+              Włącz utwór, aby wyświetlić tekst piosenki na pełnym ekranie.
+            </div>
           </div>
         </div>
       </div>
@@ -499,7 +528,7 @@
               </svg>
             </span>
             <span id="status-message">
-              Aby uruchomić odtwarzacz <strong>zjava.fm Studio Player</strong> w przeglądarce, zaloguj się na konto <strong>Spotify Premium</strong> i wybierz playlistę. Pamiętaj o otwarciu strony pod adresem <code>https://zjava999.github.io/zjava.fm/index.html</code>.
+              Aby uruchomić odtwarzacz <strong>zjava.fm Studio Player</strong> w przeglądarce, zaloguj się na konto <strong>Spotify Premium</strong> i wybierz playlistę lub wyszukaj dowolny utwór. Pamiętaj o otwarciu strony pod adresem <code>https://zjava999.github.io/zjava.fm/index.html</code>.
             </span>
           </div>
           <button
@@ -514,6 +543,50 @@
       </div>
     </div>
   </div>
+
+  <!-- WYSZUKIWARKA DOWOLNEJ PIOSENKI -->
+  <section class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-2xl border border-white/10 bg-[#0e121d] p-3.5 sm:p-4 shadow-lg">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <label for="track-search-input" class="sr-only">Wyszukaj dowolny utwór lub wykonawcę na Spotify</label>
+          <input
+            id="track-search-input"
+            type="text"
+            placeholder="Wyszukaj dowolną piosenkę lub wykonawcę i puść od razu..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:border-white/25 focus:outline-none text-sm text-white placeholder:text-slate-500"
+          />
+          <button
+            id="btn-clear-search"
+            type="button"
+            title="Wyczyść wyszukiwanie"
+            aria-label="Wyczyść wyszukiwanie"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded"
+          >
+            ✕
+          </button>
+        </div>
+        <button
+          id="btn-search-tracks"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-sm shrink-0"
+        >
+          Szukaj utworu
+        </button>
+      </div>
+
+      <div id="search-results-box" class="hidden mt-3 pt-3 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 px-1">
+          <span id="search-results-label">Wyniki wyszukiwania</span>
+          <button id="btn-close-search-results" type="button" class="hover:text-white">Ukryj wyniki</button>
+        </div>
+        <div id="search-results-list" class="space-y-1.5 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -562,7 +635,7 @@
               <span>AKTUALNIE NA ANTENIE</span>
             </div>
             <h1 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
-              Wybierz playlistę i kliknij Start
+              Wybierz playlistę lub wyszukaj utwór
             </h1>
             <p id="track-artist" class="text-base sm:text-lg font-bold text-white mt-1 truncate">
               zjava.fm • Gotowe do nadawania
@@ -860,6 +933,8 @@
       activePlaylistName: localStorage.getItem(CONFIG.storageKeys.lastPlaylistName) || '',
       userPlaylists: [],
       queueTracks: [],
+      searchResults: [],
+      searchDebounceTimer: null,
       activeRightTab: 'lyrics',
       isCinemaOpen: false,
       pollTimer: null,
@@ -899,6 +974,13 @@
       statusBanner: document.getElementById('status-banner'),
       statusMessage: document.getElementById('status-message'),
       btnDismissBanner: document.getElementById('btn-dismiss-banner'),
+      trackSearchInput: document.getElementById('track-search-input'),
+      btnClearSearch: document.getElementById('btn-clear-search'),
+      btnSearchTracks: document.getElementById('btn-search-tracks'),
+      searchResultsBox: document.getElementById('search-results-box'),
+      searchResultsLabel: document.getElementById('search-results-label'),
+      btnCloseSearchResults: document.getElementById('btn-close-search-results'),
+      searchResultsList: document.getElementById('search-results-list'),
       deviceStatusLabel: document.getElementById('device-status-label'),
       trackCoverA: document.getElementById('track-cover-a'),
       trackCoverB: document.getElementById('track-cover-b'),
@@ -1096,7 +1178,7 @@
 
     /**
      * =========================================================================
-     * SILNIK TEKSTÓW PIOSENEK
+     * SILNIK TEKSTÓW PIOSENEK (APPLE MUSIC STYLE)
      * =========================================================================
      */
     function cleanTrackQuery(str) {
@@ -1347,9 +1429,36 @@
       });
     }
 
+    function updateActiveLyricFillProgress(foundIdx, effectiveMs) {
+      if (foundIdx < 0 || !state.lyrics.isSynced) return;
+      const lines = state.lyrics.lines;
+      const currentLine = lines[foundIdx];
+      if (!currentLine || currentLine.isInstrumental) return;
+
+      const nextLine = lines[foundIdx + 1];
+      const endMs = nextLine
+        ? Math.max(currentLine.timeMs + 800, nextLine.timeMs)
+        : Math.max(currentLine.timeMs + 2500, state.durationMs || currentLine.timeMs + 4000);
+
+      const span = Math.max(500, endMs - currentLine.timeMs);
+      const rawPct = ((effectiveMs - currentLine.timeMs) / span) * 100;
+      const clampedPct = Math.max(0, Math.min(100, Math.round(rawPct)));
+      const propVal = `${clampedPct}%`;
+
+      const panelActiveEl = dom.lyricsScrollContainer.children?.[foundIdx];
+      if (panelActiveEl) panelActiveEl.style.setProperty('--lyric-progress', propVal);
+
+      const cinemaActiveEl = dom.cinemaLyricsContainer.children?.[foundIdx];
+      if (cinemaActiveEl) cinemaActiveEl.style.setProperty('--lyric-progress', propVal);
+    }
+
     function applyActiveClassesToContainer(container, foundIdx, prevIdx) {
       const children = container.children;
       if (!children || children.length === 0) return;
+
+      if (prevIdx >= 0 && children[prevIdx]) {
+        children[prevIdx].style.setProperty('--lyric-progress', '100%');
+      }
 
       const start = Math.max(0, Math.min(prevIdx, foundIdx) - 2);
       const end = Math.min(children.length - 1, Math.max(prevIdx, foundIdx) + 2);
@@ -1391,6 +1500,8 @@
       } else if (forceScroll) {
         scrollActiveLyricIntoView(foundIdx, true);
       }
+
+      updateActiveLyricFillProgress(foundIdx, effectiveMs);
     }
 
     /**
@@ -1665,6 +1776,82 @@
         if (previouslySelected) dom.playlistSelect.value = previouslySelected;
       } catch (err) {
         showBanner(`Nie udało się pobrać playlist: <strong>${err.message}</strong>`, 'error');
+      }
+    }
+
+    async function searchSpotifyTracks(query) {
+      const trimmed = (query || '').trim();
+      if (!trimmed) {
+        dom.searchResultsBox.classList.add('hidden');
+        state.searchResults = [];
+        return;
+      }
+
+      if (!state.accessToken && !state.refreshToken) {
+        showBanner('Zaloguj się przez Spotify, aby wyszukiwać utwory.', 'warning');
+        return;
+      }
+
+      try {
+        dom.searchResultsBox.classList.remove('hidden');
+        dom.searchResultsLabel.textContent = `Szukam: „${trimmed}”...`;
+
+        const q = encodeURIComponent(trimmed);
+        const data = await spotifyApi(`/search?q=${q}&type=track&limit=10`);
+        const tracks = data?.tracks?.items || [];
+        state.searchResults = tracks;
+        renderSearchResults(tracks, trimmed);
+      } catch (err) {
+        dom.searchResultsLabel.textContent = 'Błąd wyszukiwania';
+        dom.searchResultsList.innerHTML = `<div class="text-xs text-rose-300 py-2 px-1">${err.message}</div>`;
+      }
+    }
+
+    function renderSearchResults(tracks, query) {
+      dom.searchResultsList.innerHTML = '';
+      if (!tracks || tracks.length === 0) {
+        dom.searchResultsLabel.textContent = `Brak wyników dla „${query}”`;
+        dom.searchResultsList.innerHTML = `<div class="text-xs text-slate-400 py-3 px-2">Nie znaleziono pasujących utworów na Spotify.</div>`;
+        return;
+      }
+
+      dom.searchResultsLabel.textContent = `Wyniki dla „${query}” (${tracks.length}) — kliknij, aby puścić`;
+      tracks.forEach((track, idx) => {
+        const row = createTrackRowElement(track, String(idx + 1), false, (uri) => {
+          playSingleTrackNow(uri, track);
+        });
+        dom.searchResultsList.appendChild(row);
+      });
+    }
+
+    async function playSingleTrackNow(trackUri, trackMeta = null) {
+      if (!trackUri) return;
+      try {
+        if (!state.accessToken && !state.refreshToken) {
+          showBanner('Zaloguj się przez Spotify, aby odtworzyć utwór.', 'warning');
+          return;
+        }
+
+        if (state.deviceId) await ensureDeviceTransferred(state.deviceId);
+        const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
+
+        await spotifyApi(`/me/player/play${queryDevice}`, {
+          method: 'PUT',
+          body: JSON.stringify({ uris: [trackUri] })
+        });
+
+        state.isPlaying = true;
+        state.positionMs = 0;
+        state.lastPositionUpdatePerf = performance.now();
+        if (trackMeta) applyTrackMetadata(trackMeta);
+        updatePlaybackUi();
+
+        setTimeout(() => {
+          pollPlayerState();
+          loadPlaybackQueue();
+        }, 400);
+      } catch (err) {
+        showBanner(`Nie udało się włączyć utworu: <strong>${err.message}</strong>`, 'error');
       }
     }
 
@@ -2194,7 +2381,7 @@
       }
     }
 
-    function createTrackRowElement(track, indexLabel, isCurrentTrack = false) {
+    function createTrackRowElement(track, indexLabel, isCurrentTrack = false, customClickHandler = null) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className =
@@ -2239,7 +2426,10 @@
       btn.appendChild(metaDiv);
       btn.appendChild(durSpan);
 
-      btn.addEventListener('click', () => playTrackFromQueue(track.uri));
+      btn.addEventListener('click', () => {
+        if (typeof customClickHandler === 'function') customClickHandler(track.uri);
+        else playTrackFromQueue(track.uri);
+      });
       return btn;
     }
 
@@ -2317,6 +2507,41 @@
           e.preventDefault();
           tuneAndStartPlaylist(null);
         }
+      });
+
+      dom.trackSearchInput.addEventListener('input', () => {
+        const val = dom.trackSearchInput.value;
+        dom.btnClearSearch.classList.toggle('hidden', !val.trim());
+        clearTimeout(state.searchDebounceTimer);
+        if (!val.trim()) {
+          dom.searchResultsBox.classList.add('hidden');
+          return;
+        }
+        state.searchDebounceTimer = setTimeout(() => searchSpotifyTracks(val), 350);
+      });
+
+      dom.trackSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          clearTimeout(state.searchDebounceTimer);
+          searchSpotifyTracks(dom.trackSearchInput.value);
+        }
+      });
+
+      dom.btnSearchTracks.addEventListener('click', () => {
+        clearTimeout(state.searchDebounceTimer);
+        searchSpotifyTracks(dom.trackSearchInput.value);
+      });
+
+      dom.btnClearSearch.addEventListener('click', () => {
+        dom.trackSearchInput.value = '';
+        dom.btnClearSearch.classList.add('hidden');
+        dom.searchResultsBox.classList.add('hidden');
+        state.searchResults = [];
+      });
+
+      dom.btnCloseSearchResults.addEventListener('click', () => {
+        dom.searchResultsBox.classList.add('hidden');
       });
 
       dom.btnPlayPause.addEventListener('click', togglePlayPause);

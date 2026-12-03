@@ -34,16 +34,29 @@
               '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
               '50%': { opacity: '0.75', transform: 'scale(1.06)' },
             },
+            cinemaSpin: {
+              '0%': { transform: 'scale(1.35) rotate(0deg)' },
+              '50%': { transform: 'scale(1.48) rotate(180deg)' },
+              '100%': { transform: 'scale(1.35) rotate(360deg)' },
+            },
             eqBar: {
               '0%, 100%': { transform: 'scaleY(0.3)' },
               '50%': { transform: 'scaleY(1)' },
+            },
+            appleDotPulse: {
+              '0%, 100%': { opacity: '0.28', transform: 'scale(0.85)' },
+              '50%': { opacity: '1', transform: 'scale(1.2)' },
             }
           },
           animation: {
             pulseGlow: 'pulseGlow 9s ease-in-out infinite',
+            cinemaSpin: 'cinemaSpin 38s linear infinite',
             eq1: 'eqBar 0.9s ease-in-out infinite',
             eq2: 'eqBar 0.65s ease-in-out 0.15s infinite',
             eq3: 'eqBar 1.05s ease-in-out 0.3s infinite',
+            dot1: 'appleDotPulse 1.4s ease-in-out infinite',
+            dot2: 'appleDotPulse 1.4s ease-in-out 0.25s infinite',
+            dot3: 'appleDotPulse 1.4s ease-in-out 0.5s infinite',
           }
         }
       }
@@ -68,7 +81,7 @@
     input[type="range"].studio-slider::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     input[type="range"].studio-slider::-webkit-slider-thumb {
@@ -92,7 +105,7 @@
     input[type="range"].studio-slider::-moz-range-track {
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     input[type="range"].studio-slider::-moz-range-thumb {
@@ -119,6 +132,112 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: rgba(16, 185, 129, 0.45);
     }
+
+    /* =====================================================================
+       APPLE MUSIC LYRICS — STYLING & FIZYKA ANIMACJI 1:1
+       ===================================================================== */
+    .apple-lyrics-viewport {
+      position: relative;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 12%,
+        #000000 24%,
+        #000000 76%,
+        rgba(0, 0, 0, 0.85) 88%,
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 12%,
+        #000000 24%,
+        #000000 76%,
+        rgba(0, 0, 0, 0.85) 88%,
+        transparent 100%
+      );
+      scrollbar-width: none;
+    }
+
+    .apple-lyrics-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .apple-lyric-line {
+      transform-origin: left center;
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.22;
+      color: rgba(255, 255, 255, 0.30);
+      filter: blur(1.7px);
+      transform: scale(0.95) translateY(0px);
+      transition:
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        text-shadow 0.45s ease;
+      will-change: transform, filter, color;
+      user-select: none;
+    }
+
+    .apple-lyric-line.is-near {
+      color: rgba(255, 255, 255, 0.48);
+      filter: blur(0.75px);
+      transform: scale(0.97);
+    }
+
+    .apple-lyric-line.is-past {
+      color: rgba(255, 255, 255, 0.24);
+      filter: blur(1.45px);
+      transform: scale(0.95);
+    }
+
+    .apple-lyrics-viewport:hover .apple-lyric-line {
+      filter: blur(0px);
+    }
+
+    .apple-lyric-line:hover {
+      color: rgba(255, 255, 255, 0.88) !important;
+      transform: scale(0.99) !important;
+    }
+
+    .apple-lyric-line.is-active {
+      color: #ffffff !important;
+      filter: blur(0px) !important;
+      transform: scale(1.035) translateY(-1px) !important;
+      text-shadow:
+        0 0 32px rgba(255, 255, 255, 0.35),
+        0 4px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .apple-lyric-word-glow {
+      background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #ffffff var(--line-progress, 100%),
+        rgba(255, 255, 255, 0.52) var(--line-progress, 100%),
+        rgba(255, 255, 255, 0.52) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animacja otwierania trybu pełnoekranowego Cinema Mode */
+    #cinema-lyrics-modal {
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cinema-lyrics-modal.is-closed {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+    #cinema-lyrics-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -129,6 +248,205 @@
       class="absolute -inset-24 bg-cover bg-center blur-[110px] opacity-25 scale-110 transition-all duration-1000 animate-pulseGlow"
     ></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(16,185,129,0.14),transparent_45%),radial-gradient(circle_at_85%_20%,rgba(139,92,246,0.16),transparent_45%),linear-gradient(to_bottom,rgba(7,8,13,0.72),rgba(7,8,13,0.96))]"></div>
+  </div>
+
+  <!-- =====================================================================
+       TRYB PEŁNOEKRANOWY: APPLE MUSIC SING / CINEMA MODE
+       ===================================================================== -->
+  <div
+    id="cinema-lyrics-modal"
+    aria-hidden="true"
+    class="is-closed fixed inset-0 z-50 bg-[#05060a] flex flex-col overflow-hidden"
+  >
+    <!-- Żywe, obracające się tło z okładki albumu (identyczne jak w Apple Music) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div
+        id="cinema-bg-layer-1"
+        class="absolute -inset-32 bg-cover bg-center blur-[120px] opacity-45 saturate-150 animate-cinemaSpin transition-all duration-1000"
+      ></div>
+      <div
+        id="cinema-bg-layer-2"
+        class="absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(16,185,129,0.16),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(139,92,246,0.20),transparent_55%),linear-gradient(to_bottom,rgba(5,6,10,0.52),rgba(5,6,10,0.82))]"
+      ></div>
+    </div>
+
+    <!-- Górny pasek nawigacji Cinema Mode -->
+    <div class="relative z-10 max-w-[1600px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-black tracking-tight text-white">zjava<span class="text-emerald-400">.fm</span></span>
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-white/90 border border-white/15 backdrop-blur-md">
+          APPLE MUSIC LIVE LYRICS
+        </span>
+        <span id="cinema-sync-badge" class="hidden sm:inline-block text-xs font-semibold text-emerald-300">
+          ● LIVE SYNC
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="cinema-btn-resume"
+          type="button"
+          class="hidden px-3.5 py-2 rounded-full bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-bold text-xs backdrop-blur-md transition"
+        >
+          ↻ Wróć do bieżącego wersu
+        </button>
+
+        <button
+          id="btn-close-cinema"
+          type="button"
+          title="Zamknij pełny ekran (Esc)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+          </svg>
+          <span>Zamknij pełny ekran</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Główna siatka Cinema Mode: Lewa kolumna (Okładka + Sterowanie) | Prawa kolumna (Wielki tekst) -->
+    <div class="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
+      <!-- LEWA KOLUMNA: Okładka i pełne sterowanie -->
+      <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full">
+        <!-- Duża okładka z efektem głębi -->
+        <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80 group">
+          <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-emerald-400/30 via-violet-500/25 to-white/10 blur-2xl opacity-80"></div>
+          <img
+            id="cinema-cover"
+            src="https://placehold.co/512x512/131724/10b981?text=zjava.fm"
+            alt="Okładka utworu"
+            class="relative w-full h-full rounded-3xl object-cover shadow-[0_25px_70px_rgba(0,0,0,0.75)] border border-white/15"
+            onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm'"
+          />
+        </div>
+
+        <!-- Tytuł i wykonawca -->
+        <div class="w-full text-center lg:text-left space-y-1">
+          <h2 id="cinema-title" class="text-xl sm:text-2xl xl:text-3xl font-black tracking-tight text-white truncate">
+            Wybierz utwór
+          </h2>
+          <p id="cinema-artist" class="text-sm sm:text-base xl:text-lg font-semibold text-white/70 truncate">
+            zjava.fm • TOP 1 RADIO
+          </p>
+        </div>
+
+        <!-- Pasek postępu w Cinema Mode -->
+        <div class="w-full space-y-1.5">
+          <input
+            id="cinema-seek-slider"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            aria-label="Pozycja w utworze"
+            class="w-full studio-slider"
+          />
+          <div class="flex items-center justify-between text-xs font-mono font-semibold text-white/60">
+            <span id="cinema-time-elapsed" class="text-white">00:00</span>
+            <span id="cinema-time-remaining">-00:00</span>
+          </div>
+        </div>
+
+        <!-- Kontrolki transportu w Cinema Mode -->
+        <div class="w-full flex items-center justify-center lg:justify-between gap-3">
+          <button
+            id="cinema-btn-shuffle"
+            type="button"
+            title="Shuffle"
+            class="p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+            </svg>
+          </button>
+
+          <button
+            id="cinema-btn-prev"
+            type="button"
+            title="Poprzedni utwór"
+            class="p-3 rounded-full hover:bg-white/10 text-white transition active:scale-95"
+          >
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <button
+            id="cinema-btn-play-pause"
+            type="button"
+            title="Odtwarzaj / Pauza"
+            class="w-16 h-16 rounded-full bg-white text-slate-950 hover:scale-105 shadow-2xl shadow-white/20 flex items-center justify-center transition active:scale-95"
+          >
+            <svg id="cinema-icon-play" class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="cinema-icon-pause" class="w-7 h-7 fill-current hidden" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            </svg>
+          </button>
+
+          <button
+            id="cinema-btn-next"
+            type="button"
+            title="Następny utwór"
+            class="p-3 rounded-full hover:bg-white/10 text-white transition active:scale-95"
+          >
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+
+          <button
+            id="cinema-btn-repeat"
+            type="button"
+            title="Pętla"
+            class="relative p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3"/>
+            </svg>
+            <span id="cinema-repeat-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-[1px] rounded-full text-[9px] font-black bg-emerald-400 text-slate-950">
+              1
+            </span>
+          </button>
+        </div>
+
+        <!-- Głośność w Cinema Mode -->
+        <div class="w-full flex items-center gap-3 pt-1">
+          <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+          </svg>
+          <input
+            id="cinema-volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="70"
+            aria-label="Głośność"
+            class="w-full studio-slider"
+          />
+          <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- PRAWA KOLUMNA: Ogromny, kinowy strumień tekstu Apple Music -->
+      <div class="lg:col-span-7 h-[46vh] lg:h-[78vh] flex flex-col justify-center">
+        <div
+          id="cinema-lyrics-container"
+          class="apple-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-7 sm:space-y-9 scroll-smooth"
+        >
+          <div class="text-center py-20 text-lg text-white/60 font-bold">
+            Włącz utwór, aby wyświetlić zsynchronizowany tekst na pełnym ekranie.
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- GÓRNY PASEK STUDIA RADIOWEGO -->
@@ -281,7 +599,7 @@
     </div>
   </div>
 
-  <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA: KONSOLETA (LEWO/ŚRODEK) + KOLEJKA (PRAWO) -->
+  <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA: KONSOLETA (LEWO/ŚRODEK) + TEKST/KOLEJKA (PRAWO) -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
     <!-- LEWA / ŚRODKOWA KONSOLETA NADAWCZA (7 z 12 kolumn na XL) -->
     <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/85 backdrop-blur-xl p-5 sm:p-7 shadow-2xl shadow-black/50 relative overflow-hidden">
@@ -360,10 +678,10 @@
         </div>
       </div>
 
-      <!-- KONTROLKI TRANSPORTU I GŁOŚNOŚCI -->
-      <div class="mt-7 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-5">
+      <!-- KONTROLKI TRANSPORTU, TEKSTU PIOSENKI I GŁOŚNOŚCI -->
+      <div class="mt-7 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
         <!-- Przyciski transportu: Shuffle, Prev, Play/Pause, Next, Repeat -->
-        <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             id="btn-shuffle"
             type="button"
@@ -435,91 +753,158 @@
           </button>
         </div>
 
-        <!-- Regulacja głośności + wyciszenie -->
-        <div class="flex items-center gap-2.5 w-full sm:w-56 bg-white/[0.03] border border-white/[0.06] px-3.5 py-2.5 rounded-2xl">
+        <!-- Prawa sekcja: przycisk pełnoekranowego tekstu Cinema Mode + głośność -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
           <button
-            id="btn-mute"
+            id="btn-open-cinema-from-deck"
             type="button"
-            title="Wycisz / Włącz dźwięk"
-            aria-label="Wycisz lub włącz dźwięk"
-            class="text-slate-300 hover:text-emerald-400 transition shrink-0"
+            title="Otwórz pełnoekranowy tekst piosenki (Apple Music Sing Mode • klawisz F)"
+            aria-label="Pełnoekranowy tekst piosenki"
+            class="p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95 shrink-0"
           >
-            <svg id="icon-volume-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
-            </svg>
-            <svg id="icon-volume-off" class="w-5 h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-5 8l-4 2v-4.5A8.38 8.38 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8-4.03 8-9 8a9.86 9.86 0 01-4-.83z"/>
             </svg>
           </button>
-          <input
-            id="volume-slider"
-            type="range"
-            min="0"
-            max="100"
-            value="70"
-            aria-label="Głośność odtwarzacza"
-            class="w-full studio-slider"
-          />
-          <span id="volume-value" class="text-xs font-mono font-semibold text-slate-400 w-9 text-right">70%</span>
+
+          <div class="flex items-center gap-2.5 flex-1 sm:w-48 bg-white/[0.03] border border-white/[0.06] px-3.5 py-2.5 rounded-2xl">
+            <button
+              id="btn-mute"
+              type="button"
+              title="Wycisz / Włącz dźwięk"
+              aria-label="Wycisz lub włącz dźwięk"
+              class="text-slate-300 hover:text-emerald-400 transition shrink-0"
+            >
+              <svg id="icon-volume-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+              </svg>
+              <svg id="icon-volume-off" class="w-5 h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+              </svg>
+            </button>
+            <input
+              id="volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              aria-label="Głośność odtwarzacza"
+              class="w-full studio-slider"
+            />
+            <span id="volume-value" class="text-xs font-mono font-semibold text-slate-400 w-9 text-right">70%</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PRAWY PANEL: KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
-    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/85 backdrop-blur-xl p-5 shadow-2xl shadow-black/50 flex flex-col">
-      <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+    <!-- PRAWY PANEL: TEKST APPLE MUSIC, KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
+    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/85 backdrop-blur-xl p-5 shadow-2xl shadow-black/50 flex flex-col relative overflow-hidden">
+      <!-- Subtelna poświata z okładki wewnątrz panelu tekstu -->
+      <div
+        id="lyrics-ambient-tint"
+        class="absolute inset-0 bg-cover bg-center blur-3xl opacity-15 pointer-events-none transition-all duration-1000"
+      ></div>
+
+      <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
-            <span>Kolejka i playlista</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-400/25">
-              QUEUE
+            <span>Studio Deck Panel</span>
+            <span id="right-panel-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 uppercase tracking-wider">
+              LIVE LYRICS
             </span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Kliknij dowolny utwór, aby od razu go włączyć na antenie</p>
+          <p id="right-panel-subtitle" class="text-xs text-slate-400 mt-0.5">
+            Kliknij dowolny wers, aby przewinąć utwór do tego momentu
+          </p>
         </div>
 
-        <button
-          id="btn-refresh-lists"
-          type="button"
-          title="Odśwież kolejkę i utwory z playlisty"
-          class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-          <span>Odśwież</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-open-cinema"
+            type="button"
+            title="Otwórz tekst na pełnym ekranie (Cinema Mode)"
+            class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+            </svg>
+            <span>Pełny ekran</span>
+          </button>
+
+          <button
+            id="btn-refresh-lists"
+            type="button"
+            title="Odśwież tekst, kolejkę i utwory z playlisty"
+            class="p-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Zakładki przełączania widoku w prawym panelu -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#090c14] border border-white/[0.06] my-4">
+      <div class="relative z-10 grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#090c14]/90 border border-white/[0.06] my-4">
+        <button
+          id="tab-lyrics"
+          type="button"
+          class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate"
+        >
+          Tekst piosenki
+        </button>
         <button
           id="tab-queue"
           type="button"
-          class="py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition"
+          class="py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate"
         >
-          Kolejka (Up Next)
+          Kolejka
         </button>
         <button
           id="tab-playlist"
           type="button"
-          class="py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition"
+          class="py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate"
         >
-          Wybrana playlista
+          Playlista
         </button>
       </div>
 
+      <!-- Zawartość zakładki: TEKST PIOSENKI W STYLU APPLE MUSIC -->
+      <div id="panel-lyrics" class="relative z-10 flex flex-col">
+        <div class="flex items-center justify-between text-[11px] mb-2 px-1">
+          <span id="lyrics-sync-status" class="text-slate-400 font-medium">
+            Gotowy do synchronizacji z odtwarzaczem
+          </span>
+          <button
+            id="btn-resume-autoscroll"
+            type="button"
+            class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[11px] transition"
+          >
+            ↻ Wróć do bieżącego wersu
+          </button>
+        </div>
+
+        <div
+          id="lyrics-scroll-container"
+          class="apple-lyrics-viewport h-[500px] overflow-y-auto px-3 sm:px-4 py-28 space-y-5 scroll-smooth"
+        >
+          <div class="text-center py-16 px-4 text-sm text-slate-400">
+            Włącz dowolny utwór na Spotify, a zsynchronizowany tekst w stylu <strong class="text-white">Apple Music</strong> pojawi się tutaj automatycznie.
+          </div>
+        </div>
+      </div>
+
       <!-- Zawartość zakładki: KOLEJKA SPOTIFY -->
-      <div id="panel-queue" class="space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-1">
+      <div id="panel-queue" class="relative z-10 hidden space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-1">
         <div class="text-center py-12 px-4 text-sm text-slate-400">
           Zaloguj się przez Spotify i włącz odtwarzanie, aby zobaczyć kolejkę nadchodzących utworów.
         </div>
       </div>
 
       <!-- Zawartość zakładki: UTWORY Z WYBRANEJ PLAYLISTY -->
-      <div id="panel-playlist" class="hidden space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-1">
+      <div id="panel-playlist" class="relative z-10 hidden space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-1">
         <div class="text-center py-12 px-4 text-sm text-slate-400">
           Wybierz playlistę z listy lub wklej jej link/URI, aby przeglądać utwory i włączać je jednym kliknięciem.
         </div>
@@ -528,11 +913,11 @@
   </main>
 
   <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05]">
-    <span>zjava.fm • TOP 1 RADIO • SAME BANGERY — lokalne studio Web Playback SDK</span>
-    <span>Redirect URI: <code class="text-slate-400">https://zjava999.github.io/zjava.fm/index.html</code></span>
+    <span>zjava.fm • TOP 1 RADIO • SAME BANGERY — lokalne studio Web Playback SDK + Apple Music Live Lyrics</span>
+    <span>Skrót: <code class="text-slate-400">F</code> = pełny ekran tekstu • <code class="text-slate-400">Spacja</code> = Play/Pauza</span>
   </footer>
 
-  <!-- SKRYPT APLIKACJI: PKCE OAUTH + WEB PLAYBACK SDK + WEB API -->
+  <!-- SKRYPT APLIKACJI: PKCE OAUTH + WEB PLAYBACK SDK + WEB API + APPLE MUSIC LYRICS -->
   <script>
     /**
      * =========================================================================
@@ -592,9 +977,19 @@
       userPlaylists: [],
       queueTracks: [],
       playlistTracks: [],
-      activeRightTab: 'queue',
+      activeRightTab: 'lyrics', // 'lyrics' | 'queue' | 'playlist'
+      isCinemaOpen: false,
       pollTimer: null,
-      progressTimer: null
+      progressTimer: null,
+      lyrics: {
+        trackKey: '',
+        isSynced: false,
+        lines: [],
+        activeIndex: -1,
+        userScrolling: false,
+        userScrollTimeout: null,
+        cache: new Map()
+      }
     };
 
     /**
@@ -604,6 +999,7 @@
      */
     const dom = {
       ambientBg: document.getElementById('ambient-cover-bg'),
+      lyricsAmbientTint: document.getElementById('lyrics-ambient-tint'),
       coverGlow: document.getElementById('cover-glow'),
       onAirBadge: document.getElementById('on-air-badge'),
       onAirDot: document.getElementById('on-air-dot'),
@@ -640,16 +1036,47 @@
       btnNext: document.getElementById('btn-next'),
       btnRepeat: document.getElementById('btn-repeat'),
       repeatBadge: document.getElementById('repeat-badge'),
+      btnOpenCinemaFromDeck: document.getElementById('btn-open-cinema-from-deck'),
+      btnOpenCinema: document.getElementById('btn-open-cinema'),
       btnMute: document.getElementById('btn-mute'),
       iconVolumeOn: document.getElementById('icon-volume-on'),
       iconVolumeOff: document.getElementById('icon-volume-off'),
       volumeSlider: document.getElementById('volume-slider'),
       volumeValue: document.getElementById('volume-value'),
       btnRefreshLists: document.getElementById('btn-refresh-lists'),
+      rightPanelBadge: document.getElementById('right-panel-badge'),
+      rightPanelSubtitle: document.getElementById('right-panel-subtitle'),
+      tabLyrics: document.getElementById('tab-lyrics'),
       tabQueue: document.getElementById('tab-queue'),
       tabPlaylist: document.getElementById('tab-playlist'),
+      panelLyrics: document.getElementById('panel-lyrics'),
       panelQueue: document.getElementById('panel-queue'),
-      panelPlaylist: document.getElementById('panel-playlist')
+      panelPlaylist: document.getElementById('panel-playlist'),
+      lyricsSyncStatus: document.getElementById('lyrics-sync-status'),
+      btnResumeAutoscroll: document.getElementById('btn-resume-autoscroll'),
+      lyricsScrollContainer: document.getElementById('lyrics-scroll-container'),
+      // Elementy trybu pełnoekranowego Cinema Mode
+      cinemaModal: document.getElementById('cinema-lyrics-modal'),
+      cinemaBgLayer1: document.getElementById('cinema-bg-layer-1'),
+      cinemaSyncBadge: document.getElementById('cinema-sync-badge'),
+      cinemaBtnResume: document.getElementById('cinema-btn-resume'),
+      btnCloseCinema: document.getElementById('btn-close-cinema'),
+      cinemaCover: document.getElementById('cinema-cover'),
+      cinemaTitle: document.getElementById('cinema-title'),
+      cinemaArtist: document.getElementById('cinema-artist'),
+      cinemaSeekSlider: document.getElementById('cinema-seek-slider'),
+      cinemaTimeElapsed: document.getElementById('cinema-time-elapsed'),
+      cinemaTimeRemaining: document.getElementById('cinema-time-remaining'),
+      cinemaBtnShuffle: document.getElementById('cinema-btn-shuffle'),
+      cinemaBtnPrev: document.getElementById('cinema-btn-prev'),
+      cinemaBtnPlayPause: document.getElementById('cinema-btn-play-pause'),
+      cinemaIconPlay: document.getElementById('cinema-icon-play'),
+      cinemaIconPause: document.getElementById('cinema-icon-pause'),
+      cinemaBtnNext: document.getElementById('cinema-btn-next'),
+      cinemaBtnRepeat: document.getElementById('cinema-btn-repeat'),
+      cinemaRepeatBadge: document.getElementById('cinema-repeat-badge'),
+      cinemaVolumeSlider: document.getElementById('cinema-volume-slider'),
+      cinemaLyricsContainer: document.getElementById('cinema-lyrics-container')
     };
 
     /**
@@ -682,10 +1109,6 @@
       dom.statusMessage.innerHTML = htmlMessage;
     }
 
-    /**
-     * Wyciąga poprawne Spotify URI playlisty (spotify:playlist:ID)
-     * z pełnego linku URL, URI lub samego ID.
-     */
     function parsePlaylistUri(rawInput) {
       if (!rawInput) return '';
       const trimmed = rawInput.trim();
@@ -701,7 +1124,7 @@
           return `spotify:playlist:${match[1]}`;
         }
       } catch {
-        // Nie jest poprawnym URL-em — sprawdzimy czy to czyste ID
+        // Nie jest poprawnym URL-em
       }
 
       if (/^[a-zA-Z0-9]{15,30}$/.test(trimmed)) {
@@ -715,6 +1138,369 @@
       if (!uri) return '';
       const parts = uri.split(':');
       return parts.length === 3 ? parts[2] : uri;
+    }
+
+    /**
+     * =========================================================================
+     * TRYB PEŁNOEKRANOWY: APPLE MUSIC SING / CINEMA MODE
+     * =========================================================================
+     */
+    function openCinemaMode() {
+      state.isCinemaOpen = true;
+      dom.cinemaModal.classList.remove('is-closed');
+      dom.cinemaModal.classList.add('is-open');
+      dom.cinemaModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      state.lyrics.userScrolling = false;
+      dom.btnResumeAutoscroll.classList.add('hidden');
+      dom.cinemaBtnResume.classList.add('hidden');
+
+      setTimeout(() => {
+        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+      }, 60);
+    }
+
+    function closeCinemaMode() {
+      state.isCinemaOpen = false;
+      dom.cinemaModal.classList.remove('is-open');
+      dom.cinemaModal.classList.add('is-closed');
+      dom.cinemaModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      setTimeout(() => {
+        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+      }, 60);
+    }
+
+    /**
+     * =========================================================================
+     * SILNIK TEKSTÓW PIOSENEK W STYLU APPLE MUSIC (LRCLIB + LRC PARSER + SYNC)
+     * =========================================================================
+     */
+    function cleanTrackQuery(str) {
+      if (!str) return '';
+      return str
+        .replace(/\(feat\.?[^)]*\)/gi, '')
+        .replace(/\[feat\.?[^\]]*\]/gi, '')
+        .replace(/\(with [^)]*\)/gi, '')
+        .replace(/-\s*remaster(ed)?.*$/gi, '')
+        .replace(/-\s*radio edit.*$/gi, '')
+        .trim();
+    }
+
+    function parseLrcLyrics(lrcText) {
+      if (!lrcText || typeof lrcText !== 'string') return [];
+
+      const rawLines = lrcText.split(/\r?\n/);
+      const parsed = [];
+      const timeTagRegex = /\[(\d{1,3}):(\d{2})(?:[.,](\d{1,3}))?\]/g;
+
+      for (const rawLine of rawLines) {
+        const matches = [...rawLine.matchAll(timeTagRegex)];
+        if (matches.length === 0) continue;
+
+        const lyricContent = rawLine.replace(timeTagRegex, '').trim();
+
+        for (const m of matches) {
+          const minutes = parseInt(m[1], 10);
+          const seconds = parseInt(m[2], 10);
+          const fracStr = (m[3] || '0').padEnd(3, '0').slice(0, 3);
+          const millis = parseInt(fracStr, 10);
+          const timeMs = minutes * 60 * 1000 + seconds * 1000 + millis;
+
+          parsed.push({
+            timeMs,
+            text: lyricContent,
+            isInstrumental: lyricContent === '' || lyricContent === '♪' || lyricContent === '...'
+          });
+        }
+      }
+
+      parsed.sort((a, b) => a.timeMs - b.timeMs);
+
+      const enriched = [];
+      for (let i = 0; i < parsed.length; i++) {
+        const current = parsed[i];
+        if (i === 0 && current.timeMs > 6500 && !current.isInstrumental) {
+          enriched.push({ timeMs: 500, text: '', isInstrumental: true });
+        }
+        enriched.push(current);
+
+        const next = parsed[i + 1];
+        if (next && !current.isInstrumental && !next.isInstrumental) {
+          const gap = next.timeMs - current.timeMs;
+          if (gap > 7500) {
+            enriched.push({
+              timeMs: current.timeMs + 3200,
+              text: '',
+              isInstrumental: true
+            });
+          }
+        }
+      }
+
+      return enriched;
+    }
+
+    async function fetchLyricsForTrack(track) {
+      if (!track || !track.name) return;
+
+      const primaryArtist = Array.isArray(track.artists) && track.artists[0]?.name
+        ? track.artists[0].name
+        : '';
+      const trackName = track.name;
+      const albumName = track.album?.name || '';
+      const durationSec = track.duration_ms ? Math.round(track.duration_ms / 1000) : null;
+
+      const trackKey = `${track.uri || trackName}::${primaryArtist}`;
+      if (state.lyrics.trackKey === trackKey) return;
+
+      state.lyrics.trackKey = trackKey;
+      state.lyrics.activeIndex = -1;
+      state.lyrics.userScrolling = false;
+      dom.btnResumeAutoscroll.classList.add('hidden');
+      dom.cinemaBtnResume.classList.add('hidden');
+
+      if (state.lyrics.cache.has(trackKey)) {
+        const cached = state.lyrics.cache.get(trackKey);
+        state.lyrics.isSynced = cached.isSynced;
+        state.lyrics.lines = cached.lines;
+        renderAppleLyrics();
+        return;
+      }
+
+      dom.lyricsSyncStatus.textContent = 'Szukam zsynchronizowanego tekstu...';
+      dom.cinemaSyncBadge.textContent = 'Szukam tekstu...';
+
+      const loadingHtml = `
+        <div class="flex flex-col items-center justify-center py-20 gap-3 text-slate-400">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot1"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot2"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot3"></span>
+          </div>
+          <span class="text-xs font-semibold tracking-wide">Synchronizowanie tekstu utworu...</span>
+        </div>
+      `;
+      dom.lyricsScrollContainer.innerHTML = loadingHtml;
+      dom.cinemaLyricsContainer.innerHTML = loadingHtml;
+
+      try {
+        let data = null;
+
+        const getUrl = new URL('https://lrclib.net/api/get');
+        getUrl.searchParams.set('track_name', trackName);
+        getUrl.searchParams.set('artist_name', primaryArtist);
+        if (albumName) getUrl.searchParams.set('album_name', albumName);
+        if (durationSec) getUrl.searchParams.set('duration', String(durationSec));
+
+        const resGet = await fetch(getUrl.toString());
+        if (resGet.ok) {
+          data = await resGet.json();
+        }
+
+        if (!data || (!data.syncedLyrics && !data.plainLyrics)) {
+          const searchUrl = new URL('https://lrclib.net/api/search');
+          searchUrl.searchParams.set('track_name', cleanTrackQuery(trackName));
+          searchUrl.searchParams.set('artist_name', cleanTrackQuery(primaryArtist));
+
+          const resSearch = await fetch(searchUrl.toString());
+          if (resSearch.ok) {
+            const results = await resSearch.json();
+            if (Array.isArray(results) && results.length > 0) {
+              data = results.find((item) => item.syncedLyrics) || results[0];
+            }
+          }
+        }
+
+        if (state.lyrics.trackKey !== trackKey) return;
+
+        if (data && data.syncedLyrics) {
+          const parsedLines = parseLrcLyrics(data.syncedLyrics);
+          const resultObj = { isSynced: true, lines: parsedLines };
+          state.lyrics.cache.set(trackKey, resultObj);
+          state.lyrics.isSynced = true;
+          state.lyrics.lines = parsedLines;
+        } else if (data && data.plainLyrics) {
+          const plainLines = data.plainLyrics
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .map((text) => ({ timeMs: -1, text, isInstrumental: false }));
+          const resultObj = { isSynced: false, lines: plainLines };
+          state.lyrics.cache.set(trackKey, resultObj);
+          state.lyrics.isSynced = false;
+          state.lyrics.lines = plainLines;
+        } else {
+          const emptyObj = { isSynced: false, lines: [] };
+          state.lyrics.cache.set(trackKey, emptyObj);
+          state.lyrics.isSynced = false;
+          state.lyrics.lines = [];
+        }
+
+        renderAppleLyrics();
+      } catch (err) {
+        console.warn('Błąd pobierania tekstu piosenki:', err);
+        if (state.lyrics.trackKey === trackKey) {
+          state.lyrics.isSynced = false;
+          state.lyrics.lines = [];
+          renderAppleLyrics();
+        }
+      }
+    }
+
+    function buildLyricsElementsIntoContainer(container, isCinema = false) {
+      container.innerHTML = '';
+
+      if (!state.lyrics.lines || state.lyrics.lines.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-20 px-4 space-y-2">
+            <div class="${isCinema ? 'text-2xl' : 'text-base'} font-extrabold text-white/80">Brak dostępnego tekstu piosenki</div>
+            <p class="${isCinema ? 'text-sm' : 'text-xs'} text-white/50">Dla tego nagrania (lub wersji instrumentalnej) nie znaleziono napisów.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const syncedTextSize = isCinema
+        ? 'text-2xl sm:text-4xl xl:text-[2.75rem]'
+        : 'text-xl sm:text-2xl';
+      const plainTextSize = isCinema
+        ? 'text-xl sm:text-3xl font-bold text-white/90 leading-snug py-1'
+        : 'text-lg sm:text-xl font-bold text-slate-200/90 leading-snug py-0.5';
+
+      state.lyrics.lines.forEach((line, idx) => {
+        const lineEl = document.createElement('div');
+        lineEl.dataset.lyricIndex = String(idx);
+
+        if (line.isInstrumental) {
+          lineEl.className = 'apple-lyric-line py-2 cursor-pointer flex items-center gap-2.5';
+          const dotSize = isCinema ? 'w-3.5 h-3.5' : 'w-2.5 h-2.5';
+          lineEl.innerHTML = `
+            <span class="${dotSize} rounded-full bg-white/85 animate-dot1"></span>
+            <span class="${dotSize} rounded-full bg-white/85 animate-dot2"></span>
+            <span class="${dotSize} rounded-full bg-white/85 animate-dot3"></span>
+          `;
+        } else {
+          lineEl.className = state.lyrics.isSynced
+            ? `apple-lyric-line ${syncedTextSize} cursor-pointer py-0.5`
+            : plainTextSize;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = line.text;
+          lineEl.appendChild(textSpan);
+        }
+
+        if (state.lyrics.isSynced && line.timeMs >= 0) {
+          lineEl.title = `Przewiń do ${formatMs(line.timeMs)}`;
+          lineEl.addEventListener('click', () => {
+            state.lyrics.userScrolling = false;
+            dom.btnResumeAutoscroll.classList.add('hidden');
+            dom.cinemaBtnResume.classList.add('hidden');
+            seekToPosition(line.timeMs);
+            updateAppleLyricsSync(line.timeMs, true);
+          });
+        }
+
+        container.appendChild(lineEl);
+      });
+    }
+
+    function renderAppleLyrics() {
+      if (!state.lyrics.lines || state.lyrics.lines.length === 0) {
+        dom.lyricsSyncStatus.textContent = 'Brak tekstu w bazie dla tego utworu';
+        dom.cinemaSyncBadge.textContent = 'Brak tekstu';
+      } else if (state.lyrics.isSynced) {
+        dom.lyricsSyncStatus.innerHTML = `<span class="text-emerald-400 font-bold">● LIVE SYNC</span> • Kliknij wers, aby przeskoczyć`;
+        dom.cinemaSyncBadge.textContent = '● LIVE SYNC';
+      } else {
+        dom.lyricsSyncStatus.innerHTML = `<span class="text-violet-300 font-bold">● TEKST STATYCZNY</span> • Brak znaczników czasu`;
+        dom.cinemaSyncBadge.textContent = '● TEKST STATYCZNY';
+      }
+
+      buildLyricsElementsIntoContainer(dom.lyricsScrollContainer, false);
+      buildLyricsElementsIntoContainer(dom.cinemaLyricsContainer, true);
+
+      if (state.lyrics.isSynced) {
+        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+      }
+    }
+
+    function syncSingleLyricsContainer(container, foundIdx, effectiveMs, forceScroll) {
+      const children = container.children;
+      if (!children || children.length === 0) return;
+
+      const lines = state.lyrics.lines;
+
+      if (foundIdx >= 0 && children[foundIdx]) {
+        const currentStart = lines[foundIdx].timeMs;
+        const nextStart = lines[foundIdx + 1]?.timeMs ?? (state.durationMs || currentStart + 3500);
+        const lineDur = Math.max(400, nextStart - currentStart);
+        const pct = Math.max(0, Math.min(100, ((effectiveMs - currentStart) / lineDur) * 100));
+        const span = children[foundIdx].querySelector('span');
+        if (span && !lines[foundIdx].isInstrumental) {
+          span.classList.add('apple-lyric-word-glow');
+          span.style.setProperty('--line-progress', `${pct.toFixed(1)}%`);
+        }
+      }
+
+      for (let i = 0; i < children.length; i++) {
+        const el = children[i];
+        const span = el.querySelector('span');
+
+        el.classList.remove('is-active', 'is-near', 'is-past');
+
+        if (i === foundIdx) {
+          el.classList.add('is-active');
+        } else {
+          if (span && !lines[i]?.isInstrumental) {
+            span.classList.remove('apple-lyric-word-glow');
+            span.style.removeProperty('--line-progress');
+          }
+          if (Math.abs(i - foundIdx) === 1) {
+            el.classList.add('is-near');
+          } else if (i < foundIdx) {
+            el.classList.add('is-past');
+          }
+        }
+      }
+
+      if (foundIdx >= 0 && children[foundIdx] && (!state.lyrics.userScrolling || forceScroll)) {
+        const activeEl = children[foundIdx];
+        const targetScrollTop =
+          activeEl.offsetTop - container.clientHeight * 0.42 + activeEl.clientHeight / 2;
+
+        container.scrollTo({
+          top: Math.max(0, targetScrollTop),
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    function updateAppleLyricsSync(currentPosMs, forceScroll = false) {
+      if (!state.lyrics.isSynced || !state.lyrics.lines.length) return;
+
+      const effectiveMs = currentPosMs + 180;
+      const lines = state.lyrics.lines;
+
+      let foundIdx = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (effectiveMs >= lines[i].timeMs) {
+          foundIdx = i;
+        } else {
+          break;
+        }
+      }
+
+      const lineChanged = foundIdx !== state.lyrics.activeIndex;
+      state.lyrics.activeIndex = foundIdx;
+
+      if (state.isCinemaOpen) {
+        syncSingleLyricsContainer(dom.cinemaLyricsContainer, foundIdx, effectiveMs, forceScroll && lineChanged || forceScroll);
+      } else {
+        syncSingleLyricsContainer(dom.lyricsScrollContainer, foundIdx, effectiveMs, forceScroll && lineChanged || forceScroll);
+      }
     }
 
     /**
@@ -896,7 +1682,6 @@
         return await refreshAccessToken();
       }
 
-      // Odśwież token z 60-sekundowym wyprzedzeniem przed wygaśnięciem
       if (state.accessToken && state.expiresAt && Date.now() > state.expiresAt - 60000 && state.refreshToken) {
         return await refreshAccessToken();
       }
@@ -912,7 +1697,6 @@
 
       if (!code && !error) return;
 
-      // Posprzątaj parametry z paska adresu URL po odczytaniu
       const cleanUrl = `${window.location.origin}${window.location.pathname}`;
       window.history.replaceState({}, document.title, cleanUrl);
 
@@ -1022,7 +1806,6 @@
         const items = data?.items || [];
         state.userPlaylists = items;
 
-        // Zachowaj aktualnie wybraną wartość lub ostatnią zapisaną
         const previouslySelected = dom.playlistSelect.value || state.activePlaylistUri;
 
         dom.playlistSelect.innerHTML = '<option value="">-- Wybierz playlistę ze swojego konta Spotify --</option>';
@@ -1053,7 +1836,6 @@
       }
 
       try {
-        // Pobieramy szczegóły playlisty (w tym nazwę oraz utwory)
         const data = await spotifyApi(`/playlists/${playlistId}?fields=name,tracks.items(track(id,uri,name,duration_ms,artists(name),album(name,images)))`);
         if (data?.name) {
           state.activePlaylistName = data.name;
@@ -1086,7 +1868,6 @@
         state.queueTracks = upcoming.filter((t) => t && t.uri);
         renderQueuePanel();
       } catch (err) {
-        // Gdy nie ma aktywnego urządzenia, Spotify potrafi zwrócić 404/204 — nie spamujemy błędem
         if (err.status !== 404) {
           console.warn('Kolejka niedostępna:', err.message);
         }
@@ -1215,7 +1996,6 @@
           state.isPlaying = !sdkState.paused;
           state.shuffle = Boolean(sdkState.shuffle);
 
-          // W SDK repeat_mode: 0 = off, 1 = context, 2 = track
           if (sdkState.repeat_mode === 2) state.repeatMode = 'track';
           else if (sdkState.repeat_mode === 1) state.repeatMode = 'context';
           else state.repeatMode = 'off';
@@ -1466,6 +2246,7 @@
         state.positionMs = clamped;
         state.lastPositionUpdatePerf = performance.now();
         updateTimeDisplay(clamped, state.durationMs);
+        updateAppleLyricsSync(clamped, true);
       } catch (err) {
         console.error('Błąd seek:', err);
         showBanner(`Nie udało się przewinąć utworu: <strong>${err.message}</strong>`, 'error');
@@ -1490,7 +2271,6 @@
           await spotifyApi(`/me/player/volume?volume_percent=${percent}${queryDevice}`, { method: 'PUT' });
         }
       } catch (err) {
-        // Ignorujemy drobne błędy głośności gdy urządzenie nie jest jeszcze aktywne
         console.debug('Volume sync info:', err.message);
       }
     }
@@ -1505,8 +2285,6 @@
           await ensureDeviceTransferred(state.deviceId);
         }
 
-        // Jeśli utwór pochodzi z aktywnej playlisty, uruchamiamy go z offsetem w kontekście playlisty;
-        // w przeciwnym razie odtwarzamy bezpośrednio wskazany URI utworu.
         const inCurrentPlaylist = state.playlistTracks.some((t) => t.uri === trackUri);
         const body =
           playlistUri && inCurrentPlaylist
@@ -1535,7 +2313,7 @@
 
     /**
      * =========================================================================
-     * AKTUALIZACJA INTERFEJSU (METADANE, CZAS, KONTROLKI, KOLEJKA)
+     * AKTUALIZACJA INTERFEJSU (METADANE, CZAS, KONTROLKI, KOLEJKA, TEKST)
      * =========================================================================
      */
     function applyTrackMetadata(track) {
@@ -1561,6 +2339,16 @@
       dom.trackAlbum.textContent = `Album: ${album}`;
       dom.trackCover.src = coverUrl;
       dom.ambientBg.style.backgroundImage = `url("${coverUrl}")`;
+      dom.lyricsAmbientTint.style.backgroundImage = `url("${coverUrl}")`;
+
+      // Synchronizacja danych w trybie pełnoekranowym Cinema Mode
+      dom.cinemaTitle.textContent = title;
+      dom.cinemaArtist.textContent = artists;
+      dom.cinemaCover.src = coverUrl;
+      dom.cinemaBgLayer1.style.backgroundImage = `url("${coverUrl}")`;
+
+      // Pobierz zsynchronizowany tekst Apple Music
+      fetchLyricsForTrack(track);
     }
 
     function getInterpolatedPositionMs() {
@@ -1581,14 +2369,17 @@
       dom.timeRemaining.textContent = `Pozostało: ${formatMs(remMs)}`;
       dom.timeDuration.textContent = formatMs(safeDur);
 
+      dom.cinemaTimeElapsed.textContent = formatMs(safePos);
+      dom.cinemaTimeRemaining.textContent = `-${formatMs(remMs)}`;
+
       if (!state.isSeeking) {
         const ratio = safeDur > 0 ? Math.round((safePos / safeDur) * 1000) : 0;
         dom.seekSlider.value = String(ratio);
+        dom.cinemaSeekSlider.value = String(ratio);
       }
     }
 
     function updatePlaybackUi() {
-      // Odznaka ON AIR / STANDBY
       if (state.isPlaying) {
         dom.onAirBadge.className =
           'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-xs font-extrabold tracking-wider text-emerald-300 shadow-lg shadow-emerald-500/15 transition-all';
@@ -1598,6 +2389,8 @@
         dom.eqBars.classList.add('inline-flex');
         dom.iconPlay.classList.add('hidden');
         dom.iconPause.classList.remove('hidden');
+        dom.cinemaIconPlay.classList.add('hidden');
+        dom.cinemaIconPause.classList.remove('hidden');
       } else {
         dom.onAirBadge.className =
           'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-slate-300 transition-all';
@@ -1607,33 +2400,49 @@
         dom.eqBars.classList.remove('inline-flex');
         dom.iconPlay.classList.remove('hidden');
         dom.iconPause.classList.add('hidden');
+        dom.cinemaIconPlay.classList.remove('hidden');
+        dom.cinemaIconPause.classList.add('hidden');
       }
 
-      // Przycisk Shuffle
       if (state.shuffle) {
         dom.btnShuffle.className =
           'p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95';
+        dom.cinemaBtnShuffle.className =
+          'p-2.5 rounded-full bg-emerald-500/25 text-emerald-300 transition active:scale-95';
       } else {
         dom.btnShuffle.className =
           'p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
+        dom.cinemaBtnShuffle.className =
+          'p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95';
       }
 
-      // Przycisk Repeat (off / context / track)
       if (state.repeatMode === 'off') {
         dom.btnRepeat.className =
           'relative p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
         dom.repeatBadge.classList.add('hidden');
         dom.btnRepeat.title = 'Tryb pętli: wyłączony';
+
+        dom.cinemaBtnRepeat.className =
+          'relative p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95';
+        dom.cinemaRepeatBadge.classList.add('hidden');
       } else if (state.repeatMode === 'context') {
         dom.btnRepeat.className =
           'relative p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95';
         dom.repeatBadge.classList.add('hidden');
         dom.btnRepeat.title = 'Tryb pętli: cała playlista';
+
+        dom.cinemaBtnRepeat.className =
+          'relative p-2.5 rounded-full bg-emerald-500/25 text-emerald-300 transition active:scale-95';
+        dom.cinemaRepeatBadge.classList.add('hidden');
       } else {
         dom.btnRepeat.className =
           'relative p-3 rounded-2xl border border-violet-400/60 bg-violet-500/25 text-violet-200 shadow-md shadow-violet-500/20 transition active:scale-95';
         dom.repeatBadge.classList.remove('hidden');
         dom.btnRepeat.title = 'Tryb pętli: bieżący utwór (1)';
+
+        dom.cinemaBtnRepeat.className =
+          'relative p-2.5 rounded-full bg-violet-500/30 text-violet-200 transition active:scale-95';
+        dom.cinemaRepeatBadge.classList.remove('hidden');
       }
 
       if (state.activePlaylistName) {
@@ -1641,12 +2450,15 @@
       }
 
       updateVolumeUi();
-      updateTimeDisplay(getInterpolatedPositionMs(), state.durationMs);
+      const currentPos = getInterpolatedPositionMs();
+      updateTimeDisplay(currentPos, state.durationMs);
+      updateAppleLyricsSync(currentPos, false);
     }
 
     function updateVolumeUi() {
       const percent = Math.round(state.volume * 100);
       dom.volumeSlider.value = String(percent);
+      dom.cinemaVolumeSlider.value = String(percent);
       dom.volumeValue.textContent = `${percent}%`;
 
       if (percent === 0) {
@@ -1761,21 +2573,40 @@
 
     function switchRightTab(tabName) {
       state.activeRightTab = tabName;
+
+      const isLyrics = tabName === 'lyrics';
       const isQueue = tabName === 'queue';
+      const isPlaylist = tabName === 'playlist';
 
+      dom.panelLyrics.classList.toggle('hidden', !isLyrics);
       dom.panelQueue.classList.toggle('hidden', !isQueue);
-      dom.panelPlaylist.classList.toggle('hidden', isQueue);
+      dom.panelPlaylist.classList.toggle('hidden', !isPlaylist);
 
-      if (isQueue) {
-        dom.tabQueue.className =
-          'py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition';
-        dom.tabPlaylist.className =
-          'py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition';
+      const inactiveTabClass =
+        'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate';
+
+      dom.tabLyrics.className = isLyrics
+        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate'
+        : inactiveTabClass;
+
+      dom.tabQueue.className = isQueue
+        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate'
+        : inactiveTabClass;
+
+      dom.tabPlaylist.className = isPlaylist
+        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 transition truncate'
+        : inactiveTabClass;
+
+      if (isLyrics) {
+        dom.rightPanelBadge.textContent = 'LIVE LYRICS';
+        dom.rightPanelSubtitle.textContent = 'Kliknij dowolny wers, aby przewinąć utwór do tego momentu';
+        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+      } else if (isQueue) {
+        dom.rightPanelBadge.textContent = 'UP NEXT';
+        dom.rightPanelSubtitle.textContent = 'Kliknij dowolny utwór, aby od razu go włączyć na antenie';
       } else {
-        dom.tabPlaylist.className =
-          'py-2 px-3 rounded-xl text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 transition';
-        dom.tabQueue.className =
-          'py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition';
+        dom.rightPanelBadge.textContent = 'PLAYLIST';
+        dom.rightPanelSubtitle.textContent = 'Utwory z wybranej playlisty Spotify';
       }
     }
 
@@ -1827,36 +2658,112 @@
         }
       });
 
+      // Przyciski transportu (główna konsoleta + Cinema Mode)
       dom.btnPlayPause.addEventListener('click', togglePlayPause);
-      dom.btnNext.addEventListener('click', skipToNext);
-      dom.btnPrev.addEventListener('click', skipToPrevious);
-      dom.btnShuffle.addEventListener('click', toggleShuffle);
-      dom.btnRepeat.addEventListener('click', cycleRepeatMode);
+      dom.cinemaBtnPlayPause.addEventListener('click', togglePlayPause);
 
-      // Obsługa suwaka postępu (seek) zarówno dla myszy, jak i dotyku
-      dom.seekSlider.addEventListener('input', () => {
-        state.isSeeking = true;
-        const ratio = Number(dom.seekSlider.value) / 1000;
-        const previewMs = ratio * (state.durationMs || 0);
-        updateTimeDisplay(previewMs, state.durationMs);
+      dom.btnNext.addEventListener('click', skipToNext);
+      dom.cinemaBtnNext.addEventListener('click', skipToNext);
+
+      dom.btnPrev.addEventListener('click', skipToPrevious);
+      dom.cinemaBtnPrev.addEventListener('click', skipToPrevious);
+
+      dom.btnShuffle.addEventListener('click', toggleShuffle);
+      dom.cinemaBtnShuffle.addEventListener('click', toggleShuffle);
+
+      dom.btnRepeat.addEventListener('click', cycleRepeatMode);
+      dom.cinemaBtnRepeat.addEventListener('click', cycleRepeatMode);
+
+      // Otwieranie i zamykanie pełnoekranowego trybu Cinema Mode
+      dom.btnOpenCinema.addEventListener('click', openCinemaMode);
+      dom.btnOpenCinemaFromDeck.addEventListener('click', openCinemaMode);
+      dom.btnCloseCinema.addEventListener('click', closeCinemaMode);
+
+      // Skróty klawiszowe (F = pełny ekran tekstu, Esc = wyjście, Spacja = Play/Pause)
+      window.addEventListener('keydown', (e) => {
+        const tag = e.target?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+
+        if (e.key === 'Escape' && state.isCinemaOpen) {
+          e.preventDefault();
+          closeCinemaMode();
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          if (state.isCinemaOpen) closeCinemaMode();
+          else openCinemaMode();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayPause();
+        }
       });
 
-      const commitSeek = () => {
+      // Wykrywanie ręcznego przewijania tekstu przez użytkownika (panel boczny + Cinema Mode)
+      const pauseAutoScrollTemporarily = () => {
+        if (!state.lyrics.isSynced) return;
+        state.lyrics.userScrolling = true;
+        dom.btnResumeAutoscroll.classList.remove('hidden');
+        dom.cinemaBtnResume.classList.remove('hidden');
+
+        if (state.lyrics.userScrollTimeout) {
+          clearTimeout(state.lyrics.userScrollTimeout);
+        }
+        state.lyrics.userScrollTimeout = setTimeout(() => {
+          state.lyrics.userScrolling = false;
+          dom.btnResumeAutoscroll.classList.add('hidden');
+          dom.cinemaBtnResume.classList.add('hidden');
+          updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+        }, 4500);
+      };
+
+      dom.lyricsScrollContainer.addEventListener('wheel', pauseAutoScrollTemporarily, { passive: true });
+      dom.lyricsScrollContainer.addEventListener('touchstart', pauseAutoScrollTemporarily, { passive: true });
+      dom.cinemaLyricsContainer.addEventListener('wheel', pauseAutoScrollTemporarily, { passive: true });
+      dom.cinemaLyricsContainer.addEventListener('touchstart', pauseAutoScrollTemporarily, { passive: true });
+
+      const resumeAutoScrollNow = () => {
+        state.lyrics.userScrolling = false;
+        dom.btnResumeAutoscroll.classList.add('hidden');
+        dom.cinemaBtnResume.classList.add('hidden');
+        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+      };
+
+      dom.btnResumeAutoscroll.addEventListener('click', resumeAutoScrollNow);
+      dom.cinemaBtnResume.addEventListener('click', resumeAutoScrollNow);
+
+      // Obsługa suwaków postępu (seek) w obu widokach
+      const handleSeekPreview = (sliderEl) => {
+        state.isSeeking = true;
+        const ratio = Number(sliderEl.value) / 1000;
+        const previewMs = ratio * (state.durationMs || 0);
+        updateTimeDisplay(previewMs, state.durationMs);
+        updateAppleLyricsSync(previewMs, false);
+      };
+
+      const handleSeekCommit = (sliderEl) => {
         if (!state.isSeeking) return;
-        const ratio = Number(dom.seekSlider.value) / 1000;
+        const ratio = Number(sliderEl.value) / 1000;
         const targetMs = ratio * (state.durationMs || 0);
         state.isSeeking = false;
         seekToPosition(targetMs);
       };
 
-      dom.seekSlider.addEventListener('change', commitSeek);
-      dom.seekSlider.addEventListener('mouseup', commitSeek);
-      dom.seekSlider.addEventListener('touchend', commitSeek);
+      dom.seekSlider.addEventListener('input', () => handleSeekPreview(dom.seekSlider));
+      dom.seekSlider.addEventListener('change', () => handleSeekCommit(dom.seekSlider));
+      dom.seekSlider.addEventListener('mouseup', () => handleSeekCommit(dom.seekSlider));
+      dom.seekSlider.addEventListener('touchend', () => handleSeekCommit(dom.seekSlider));
 
-      // Głośność i wyciszenie
+      dom.cinemaSeekSlider.addEventListener('input', () => handleSeekPreview(dom.cinemaSeekSlider));
+      dom.cinemaSeekSlider.addEventListener('change', () => handleSeekCommit(dom.cinemaSeekSlider));
+      dom.cinemaSeekSlider.addEventListener('mouseup', () => handleSeekCommit(dom.cinemaSeekSlider));
+      dom.cinemaSeekSlider.addEventListener('touchend', () => handleSeekCommit(dom.cinemaSeekSlider));
+
+      // Głośność i wyciszenie (główna konsoleta + Cinema Mode)
       dom.volumeSlider.addEventListener('input', () => {
-        const percent = Number(dom.volumeSlider.value);
-        setPlayerVolume(percent / 100);
+        setPlayerVolume(Number(dom.volumeSlider.value) / 100);
+      });
+
+      dom.cinemaVolumeSlider.addEventListener('input', () => {
+        setPlayerVolume(Number(dom.cinemaVolumeSlider.value) / 100);
       });
 
       dom.btnMute.addEventListener('click', () => {
@@ -1868,21 +2775,27 @@
         }
       });
 
-      // Zakładki i odświeżanie kolejki / playlisty
+      // Zakładki i odświeżanie
+      dom.tabLyrics.addEventListener('click', () => switchRightTab('lyrics'));
       dom.tabQueue.addEventListener('click', () => switchRightTab('queue'));
       dom.tabPlaylist.addEventListener('click', () => switchRightTab('playlist'));
 
       dom.btnRefreshLists.addEventListener('click', async () => {
         if (!state.accessToken) {
-          showBanner('Zaloguj się przez Spotify, aby odświeżyć kolejkę i playlistę.', 'warning');
+          showBanner('Zaloguj się przez Spotify, aby odświeżyć dane.', 'warning');
           return;
+        }
+        if (state.currentTrack) {
+          state.lyrics.trackKey = '';
+          state.lyrics.cache.clear();
+          fetchLyricsForTrack(state.currentTrack);
         }
         await Promise.all([
           pollPlayerState(),
           loadPlaybackQueue(),
           resolveSelectedPlaylistUri() ? loadPlaylistTracks(resolveSelectedPlaylistUri()) : Promise.resolve()
         ]);
-        showBanner('Odświeżono kolejkę utworów i zawartość playlisty.', 'success');
+        showBanner('Odświeżono tekst piosenki, kolejkę oraz playlistę.', 'success');
       });
 
       dom.btnDismissBanner.addEventListener('click', () => {
@@ -1891,15 +2804,17 @@
     }
 
     function startLoops() {
-      // Płynna interpolacja paska czasu co 250 ms
       if (state.progressTimer) clearInterval(state.progressTimer);
       state.progressTimer = setInterval(() => {
         if (!state.isSeeking && state.durationMs > 0) {
-          updateTimeDisplay(getInterpolatedPositionMs(), state.durationMs);
+          const currentPos = getInterpolatedPositionMs();
+          updateTimeDisplay(currentPos, state.durationMs);
+          if (state.isPlaying) {
+            updateAppleLyricsSync(currentPos, false);
+          }
         }
-      }, 250);
+      }, 100);
 
-      // Synchronizacja stanu odtwarzacza i kolejki co 5 sekund
       if (state.pollTimer) clearInterval(state.pollTimer);
       state.pollTimer = setInterval(async () => {
         if (!state.accessToken) return;

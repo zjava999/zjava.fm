@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zjava.fm — TOP 1 RADIO • SAME BANGERY</title>
-  <!-- Czcionka Inter dla czytelnego interfejsu studyjnego -->
+  <title>zjava.fm — TOP 1 RADIO WORLDWIDE • SAME BANGERY</title>
+  <!-- Czcionka Inter dla dopracowanego interfejsu studyjnego -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -20,55 +20,89 @@
           },
           colors: {
             studio: {
-              bg: '#07080d',
-              surface: '#0e111a',
-              card: '#131724',
-              border: 'rgba(255, 255, 255, 0.08)',
-              emerald: '#10b981',
-              neon: '#22c55e',
-              violet: '#8b5cf6',
+              bg: '#06070c',
+              surface: '#0d1019',
+              card: '#121623',
+              border: 'rgba(255, 255, 255, 0.09)',
             }
           },
           keyframes: {
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
-              '50%': { opacity: '0.75', transform: 'scale(1.06)' },
+            cinemaOrbitA: {
+              '0%': { transform: 'translate3d(-4%, -3%, 0) scale(1.55) rotate(0deg)' },
+              '50%': { transform: 'translate3d(4%, 3%, 0) scale(1.7) rotate(180deg)' },
+              '100%': { transform: 'translate3d(-4%, -3%, 0) scale(1.55) rotate(360deg)' },
             },
-            cinemaSpin: {
-              '0%': { transform: 'scale(1.35) rotate(0deg)' },
-              '50%': { transform: 'scale(1.48) rotate(180deg)' },
-              '100%': { transform: 'scale(1.35) rotate(360deg)' },
+            cinemaOrbitB: {
+              '0%': { transform: 'translate3d(4%, -2%, 0) scale(1.5) rotate(360deg)' },
+              '50%': { transform: 'translate3d(-4%, 4%, 0) scale(1.65) rotate(180deg)' },
+              '100%': { transform: 'translate3d(4%, -2%, 0) scale(1.5) rotate(0deg)' },
             },
             eqBar: {
-              '0%, 100%': { transform: 'scaleY(0.3)' },
+              '0%, 100%': { transform: 'scaleY(0.28)' },
               '50%': { transform: 'scaleY(1)' },
             },
-            appleDotPulse: {
-              '0%, 100%': { opacity: '0.28', transform: 'scale(0.85)' },
-              '50%': { opacity: '1', transform: 'scale(1.2)' },
+            dotPulse: {
+              '0%, 100%': { opacity: '0.28', transform: 'translate3d(0,0,0) scale(0.85)' },
+              '50%': { opacity: '1', transform: 'translate3d(0,0,0) scale(1.22)' },
             }
           },
           animation: {
-            pulseGlow: 'pulseGlow 9s ease-in-out infinite',
-            cinemaSpin: 'cinemaSpin 38s linear infinite',
-            eq1: 'eqBar 0.9s ease-in-out infinite',
-            eq2: 'eqBar 0.65s ease-in-out 0.15s infinite',
-            eq3: 'eqBar 1.05s ease-in-out 0.3s infinite',
-            dot1: 'appleDotPulse 1.4s ease-in-out infinite',
-            dot2: 'appleDotPulse 1.4s ease-in-out 0.25s infinite',
-            dot3: 'appleDotPulse 1.4s ease-in-out 0.5s infinite',
+            cinemaOrbitA: 'cinemaOrbitA 44s linear infinite',
+            cinemaOrbitB: 'cinemaOrbitB 56s linear infinite',
+            eq1: 'eqBar 0.85s ease-in-out infinite',
+            eq2: 'eqBar 0.62s ease-in-out 0.14s infinite',
+            eq3: 'eqBar 1.02s ease-in-out 0.28s infinite',
+            dot1: 'dotPulse 1.35s ease-in-out infinite',
+            dot2: 'dotPulse 1.35s ease-in-out 0.22s infinite',
+            dot3: 'dotPulse 1.35s ease-in-out 0.44s infinite',
           }
         }
       }
     };
   </script>
   <style>
-    /* Niestandardowe style dla suwaków, poświaty i pasków przewijania */
-    body {
+    :root {
+      --album-primary: 16, 185, 129;
+      --album-accent: 139, 92, 246;
+      --album-deep: 6, 7, 12;
+      --album-hex: #10b981;
+      --album-accent-hex: #8b5cf6;
+      --beat-pulse: 0;
+    }
+
+    html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #07080d;
+      background-color: #06070c;
       color: #f8fafc;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtelna siatka studyjna w tle */
+    .studio-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Dynamiczna poświata reagująca na barwy okładki i puls utworu */
+    .adaptive-color-wash {
+      background:
+        radial-gradient(circle at 14% 14%, rgba(var(--album-primary), 0.26), transparent 46%),
+        radial-gradient(circle at 86% 20%, rgba(var(--album-accent), 0.25), transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(var(--album-primary), 0.14), transparent 58%),
+        linear-gradient(to bottom, rgba(var(--album-deep), 0.65), rgba(6, 7, 12, 0.96));
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-reactive-halo {
+      box-shadow:
+        0 0 calc(28px + var(--beat-pulse) * 26px) rgba(var(--album-primary), calc(0.28 + var(--beat-pulse) * 0.26)),
+        0 0 calc(56px + var(--beat-pulse) * 34px) rgba(var(--album-accent), 0.18),
+        0 24px 55px rgba(0, 0, 0, 0.75);
+      transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     input[type="range"].studio-slider {
@@ -81,7 +115,7 @@
     input[type="range"].studio-slider::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
     }
 
     input[type="range"].studio-slider::-webkit-slider-thumb {
@@ -91,30 +125,29 @@
       height: 16px;
       width: 16px;
       border-radius: 9999px;
-      background: #10b981;
+      background: rgb(var(--album-primary));
       border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 0 12px rgba(var(--album-primary), 0.85);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
     }
 
     input[type="range"].studio-slider:hover::-webkit-slider-thumb {
-      transform: scale(1.18);
-      background: #34d399;
+      transform: scale(1.2);
     }
 
     input[type="range"].studio-slider::-moz-range-track {
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
     }
 
     input[type="range"].studio-slider::-moz-range-thumb {
       height: 16px;
       width: 16px;
       border-radius: 9999px;
-      background: #10b981;
+      background: rgb(var(--album-primary));
       border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+      box-shadow: 0 0 12px rgba(var(--album-primary), 0.85);
     }
 
     .custom-scroll::-webkit-scrollbar {
@@ -126,159 +159,169 @@
       border-radius: 9999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 185, 129, 0.45);
+      background: rgba(var(--album-primary), 0.55);
     }
 
     /* =====================================================================
-       APPLE MUSIC LYRICS — STYLING & FIZYKA ANIMACJI 1:1
+       WARSTWY TŁA GPU (WYSOKA JAKOŚĆ KOLORU BEZ DŁAWIENIA GPU)
        ===================================================================== */
-    .apple-lyrics-viewport {
+    .gpu-ambient-layer {
+      transform: translate3d(0, 0, 0) scale(1.42);
+      filter: blur(36px) saturate(165%) contrast(106%);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    /* =====================================================================
+       LIVE LYRICS — 120 FPS ENGINE
+       Sprężyste przejścia transform + opacity + płynne wypełnianie wersu
+       ===================================================================== */
+    .live-lyrics-viewport {
       position: relative;
+      contain: layout style paint;
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.85) 12%,
-        #000000 24%,
-        #000000 76%,
-        rgba(0, 0, 0, 0.85) 88%,
+        rgba(0, 0, 0, 0.82) 11%,
+        #000000 23%,
+        #000000 77%,
+        rgba(0, 0, 0, 0.82) 89%,
         transparent 100%
       );
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.85) 12%,
-        #000000 24%,
-        #000000 76%,
-        rgba(0, 0, 0, 0.85) 88%,
+        rgba(0, 0, 0, 0.82) 11%,
+        #000000 23%,
+        #000000 77%,
+        rgba(0, 0, 0, 0.82) 89%,
         transparent 100%
       );
       scrollbar-width: none;
     }
 
-    .apple-lyrics-viewport::-webkit-scrollbar {
+    .live-lyrics-viewport::-webkit-scrollbar {
       display: none;
     }
 
-    .apple-lyric-line {
+    .live-lyric-line {
       transform-origin: left center;
-      font-weight: 800;
-      letter-spacing: -0.028em;
-      line-height: 1.22;
-      color: rgba(255, 255, 255, 0.30);
-      filter: blur(1.7px);
-      transform: scale(0.95) translateY(0px);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: #ffffff;
+      opacity: 0.22;
+      transform: translate3d(0, 0, 0) scale(0.945);
       transition:
-        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.45s ease,
-        text-shadow 0.45s ease;
-      will-change: transform, filter, color;
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
       user-select: none;
     }
 
-    .apple-lyric-line.is-near {
-      color: rgba(255, 255, 255, 0.48);
-      filter: blur(0.75px);
-      transform: scale(0.97);
+    .live-lyric-line.is-near {
+      opacity: 0.46;
+      transform: translate3d(0, 0, 0) scale(0.975);
     }
 
-    .apple-lyric-line.is-past {
-      color: rgba(255, 255, 255, 0.24);
-      filter: blur(1.45px);
-      transform: scale(0.95);
+    .live-lyric-line.is-past {
+      opacity: 0.18;
+      transform: translate3d(0, 0, 0) scale(0.945);
     }
 
-    .apple-lyrics-viewport:hover .apple-lyric-line {
-      filter: blur(0px);
+    .live-lyric-line:hover {
+      opacity: 0.9 !important;
+      transform: translate3d(2px, 0, 0) scale(0.992) !important;
     }
 
-    .apple-lyric-line:hover {
-      color: rgba(255, 255, 255, 0.88) !important;
-      transform: scale(0.99) !important;
-    }
-
-    .apple-lyric-line.is-active {
-      color: #ffffff !important;
-      filter: blur(0px) !important;
-      transform: scale(1.035) translateY(-1px) !important;
+    .live-lyric-line.is-active {
+      opacity: 1 !important;
+      transform: translate3d(0, -1px, 0) scale(1.04) !important;
       text-shadow:
-        0 0 32px rgba(255, 255, 255, 0.35),
-        0 4px 20px rgba(16, 185, 129, 0.28);
+        0 4px 28px rgba(255, 255, 255, 0.25),
+        0 0 42px rgba(var(--album-primary), 0.28);
     }
 
-    .apple-lyric-word-glow {
-      background: linear-gradient(
+    /* Wypełnienie śpiewanego wersu sterowane bezpośrednio przez --line-pct (0% - 100%) */
+    .live-lyric-fill {
+      background-image: linear-gradient(
         90deg,
         #ffffff 0%,
-        #ffffff var(--line-progress, 100%),
-        rgba(255, 255, 255, 0.52) var(--line-progress, 100%),
-        rgba(255, 255, 255, 0.52) 100%
+        #ffffff var(--line-pct, 0%),
+        rgba(255, 255, 255, 0.44) calc(var(--line-pct, 0%) + 0.1%),
+        rgba(255, 255, 255, 0.44) 100%
       );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Animacja otwierania trybu pełnoekranowego Cinema Mode */
+    /* Pełny ekran Cinema Mode */
     #cinema-lyrics-modal {
-      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
     #cinema-lyrics-modal.is-closed {
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.03);
+      transform: translate3d(0, 0, 0) scale(1.025);
     }
     #cinema-lyrics-modal.is-open {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
-  <!-- Dynamiczne tło ambientowe powiązane z okładką aktualnego utworu -->
+<body class="min-h-screen flex flex-col selection:bg-white/20 selection:text-white">
+  <!-- Dynamiczne tło ambientowe dopasowane do barw albumu + wizualizator tła -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
     <div
       id="ambient-cover-bg"
-      class="absolute -inset-24 bg-cover bg-center blur-[110px] opacity-25 scale-110 transition-all duration-1000 animate-pulseGlow"
+      class="gpu-ambient-layer absolute -inset-16 bg-cover bg-center opacity-30 transition-opacity duration-700"
     ></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(16,185,129,0.14),transparent_45%),radial-gradient(circle_at_85%_20%,rgba(139,92,246,0.16),transparent_45%),linear-gradient(to_bottom,rgba(7,8,13,0.72),rgba(7,8,13,0.96))]"></div>
+    <div class="adaptive-color-wash absolute inset-0"></div>
+    <canvas id="bg-visualizer-canvas" class="absolute inset-0 w-full h-full opacity-35"></canvas>
+    <div class="studio-grid-overlay absolute inset-0 opacity-65"></div>
   </div>
 
   <!-- =====================================================================
-       TRYB PEŁNOEKRANOWY: APPLE MUSIC SING / CINEMA MODE
+       TRYB PEŁNOEKRANOWY: ZJAVA.FM CINEMA MODE (120 FPS)
        ===================================================================== -->
   <div
     id="cinema-lyrics-modal"
     aria-hidden="true"
     class="is-closed fixed inset-0 z-50 bg-[#05060a] flex flex-col overflow-hidden"
   >
-    <!-- Żywe, obracające się tło z okładki albumu (identyczne jak w Apple Music) -->
+    <!-- Dwie niezależne chmury światła z okładki albumu -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       <div
         id="cinema-bg-layer-1"
-        class="absolute -inset-32 bg-cover bg-center blur-[120px] opacity-45 saturate-150 animate-cinemaSpin transition-all duration-1000"
+        class="gpu-ambient-layer absolute -inset-20 bg-cover bg-center opacity-50 animate-cinemaOrbitA"
       ></div>
       <div
         id="cinema-bg-layer-2"
-        class="absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(16,185,129,0.16),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(139,92,246,0.20),transparent_55%),linear-gradient(to_bottom,rgba(5,6,10,0.52),rgba(5,6,10,0.82))]"
+        class="gpu-ambient-layer absolute -inset-24 bg-cover bg-center opacity-35 mix-blend-screen animate-cinemaOrbitB"
+      ></div>
+      <div
+        class="adaptive-color-wash absolute inset-0 opacity-85"
       ></div>
     </div>
 
     <!-- Górny pasek nawigacji Cinema Mode -->
-    <div class="relative z-10 max-w-[1600px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="text-lg font-black tracking-tight text-white">zjava<span class="text-emerald-400">.fm</span></span>
-        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-white/90 border border-white/15 backdrop-blur-md">
-          APPLE MUSIC LIVE LYRICS
+    <div class="relative z-10 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="text-lg font-black tracking-tight text-white">zjava<span style="color: var(--album-hex);">.fm</span></span>
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-white/95 border border-white/15">
+          TOP 1 WORLDWIDE • CINEMA LYRICS
         </span>
-        <span id="cinema-sync-badge" class="hidden sm:inline-block text-xs font-semibold text-emerald-300">
-          ● LIVE SYNC
+        <span id="cinema-sync-badge" class="hidden sm:inline-block text-xs font-bold" style="color: var(--album-hex);">
+          ● 120 HZ LIVE SYNC
         </span>
       </div>
 
@@ -286,7 +329,7 @@
         <button
           id="cinema-btn-resume"
           type="button"
-          class="hidden px-3.5 py-2 rounded-full bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-bold text-xs backdrop-blur-md transition"
+          class="hidden px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs transition"
         >
           ↻ Wróć do bieżącego wersu
         </button>
@@ -295,7 +338,7 @@
           id="btn-close-cinema"
           type="button"
           title="Zamknij pełny ekran (Esc)"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition active:scale-95"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm transition active:scale-95"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
@@ -305,33 +348,30 @@
       </div>
     </div>
 
-    <!-- Główna siatka Cinema Mode: Lewa kolumna (Okładka + Sterowanie) | Prawa kolumna (Wielki tekst) -->
-    <div class="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
+    <!-- Główna siatka Cinema Mode -->
+    <div class="relative z-10 flex-1 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
       <!-- LEWA KOLUMNA: Okładka i pełne sterowanie -->
       <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full">
-        <!-- Duża okładka z efektem głębi -->
-        <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80 group">
-          <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-emerald-400/30 via-violet-500/25 to-white/10 blur-2xl opacity-80"></div>
+        <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80">
           <img
             id="cinema-cover"
             src="https://placehold.co/512x512/131724/10b981?text=zjava.fm"
             alt="Okładka utworu"
-            class="relative w-full h-full rounded-3xl object-cover shadow-[0_25px_70px_rgba(0,0,0,0.75)] border border-white/15"
+            crossorigin="anonymous"
+            class="cover-reactive-halo relative w-full h-full rounded-3xl object-cover border border-white/20"
             onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm'"
           />
         </div>
 
-        <!-- Tytuł i wykonawca -->
         <div class="w-full text-center lg:text-left space-y-1">
           <h2 id="cinema-title" class="text-xl sm:text-2xl xl:text-3xl font-black tracking-tight text-white truncate">
             Wybierz utwór
           </h2>
-          <p id="cinema-artist" class="text-sm sm:text-base xl:text-lg font-semibold text-white/70 truncate">
-            zjava.fm • TOP 1 RADIO
+          <p id="cinema-artist" class="text-sm sm:text-base xl:text-lg font-semibold text-white/75 truncate">
+            zjava.fm • TOP 1 RADIO WORLDWIDE
           </p>
         </div>
 
-        <!-- Pasek postępu w Cinema Mode -->
         <div class="w-full space-y-1.5">
           <input
             id="cinema-seek-slider"
@@ -343,19 +383,18 @@
             aria-label="Pozycja w utworze"
             class="w-full studio-slider"
           />
-          <div class="flex items-center justify-between text-xs font-mono font-semibold text-white/60">
+          <div class="flex items-center justify-between text-xs font-mono font-semibold text-white/65">
             <span id="cinema-time-elapsed" class="text-white">00:00</span>
             <span id="cinema-time-remaining">-00:00</span>
           </div>
         </div>
 
-        <!-- Kontrolki transportu w Cinema Mode -->
         <div class="w-full flex items-center justify-center lg:justify-between gap-3">
           <button
             id="cinema-btn-shuffle"
             type="button"
             title="Shuffle"
-            class="p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95"
+            class="p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
@@ -377,7 +416,7 @@
             id="cinema-btn-play-pause"
             type="button"
             title="Odtwarzaj / Pauza"
-            class="w-16 h-16 rounded-full bg-white text-slate-950 hover:scale-105 shadow-2xl shadow-white/20 flex items-center justify-center transition active:scale-95"
+            class="w-16 h-16 rounded-full bg-white text-slate-950 hover:scale-105 shadow-2xl flex items-center justify-center transition active:scale-95"
           >
             <svg id="cinema-icon-play" class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z"/>
@@ -402,22 +441,21 @@
             id="cinema-btn-repeat"
             type="button"
             title="Pętla"
-            class="relative p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95"
+            class="relative p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3"/>
             </svg>
-            <span id="cinema-repeat-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-[1px] rounded-full text-[9px] font-black bg-emerald-400 text-slate-950">
+            <span id="cinema-repeat-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-[1px] rounded-full text-[9px] font-black text-slate-950" style="background-color: var(--album-hex);">
               1
             </span>
           </button>
         </div>
 
-        <!-- Głośność w Cinema Mode -->
         <div class="w-full flex items-center gap-3 pt-1">
-          <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-white/65 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
           </svg>
           <input
@@ -429,17 +467,17 @@
             aria-label="Głośność"
             class="w-full studio-slider"
           />
-          <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-white/65 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
           </svg>
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: Ogromny, kinowy strumień tekstu Apple Music -->
+      <!-- PRAWA KOLUMNA: Kinowy strumień tekstu 120 FPS -->
       <div class="lg:col-span-7 h-[46vh] lg:h-[78vh] flex flex-col justify-center">
         <div
           id="cinema-lyrics-container"
-          class="apple-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-7 sm:space-y-9 scroll-smooth"
+          class="live-lyrics-viewport h-full overflow-y-auto px-2 sm:px-6 py-[34vh] space-y-7 sm:space-y-9"
         >
           <div class="text-center py-20 text-lg text-white/60 font-bold">
             Włącz utwór, aby wyświetlić zsynchronizowany tekst na pełnym ekranie.
@@ -450,26 +488,32 @@
   </div>
 
   <!-- GÓRNY PASEK STUDIA RADIOWEGO -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]/85 backdrop-blur-xl">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]/95">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Marka zjava.fm + odznaka TOP 1 RADIO + ON AIR -->
+        <!-- Marka zjava.fm + odznaka TOP 1 RADIO WORLDWIDE + ON AIR -->
         <div class="flex items-center gap-3 flex-wrap">
           <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-violet-600 p-[1px] shadow-lg shadow-emerald-500/20">
+            <div
+              class="w-10 h-10 rounded-xl p-[1px] shadow-lg transition-all duration-700"
+              style="background: linear-gradient(135deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
+            >
               <div class="w-full h-full rounded-[11px] bg-[#0c1018] flex items-center justify-center font-black text-lg tracking-tighter text-white">
-                Z<span class="text-emerald-400">.</span>
+                Z<span style="color: var(--album-hex);">.</span>
               </div>
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xl font-black tracking-tight text-white">zjava<span class="text-emerald-400">.fm</span></span>
-                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-gradient-to-r from-emerald-500/20 to-violet-500/20 text-emerald-300 border border-emerald-400/30">
-                  TOP 1 RADIO
+                <span class="text-xl font-black tracking-tight text-white">zjava<span style="color: var(--album-hex);">.fm</span></span>
+                <span
+                  class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md border text-white transition-colors duration-700"
+                  style="background-color: rgba(var(--album-primary), 0.18); border-color: rgba(var(--album-primary), 0.4);"
+                >
+                  TOP 1 WORLDWIDE
                 </span>
               </div>
               <p class="text-[11px] font-semibold tracking-widest uppercase text-slate-400">
-                SAME BANGERY • STUDIO STREAM DECK
+                SAME BANGERY • 120 HZ STUDIO STREAM DECK
               </p>
             </div>
           </div>
@@ -479,9 +523,9 @@
             <span id="on-air-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
             <span id="on-air-text">STANDBY</span>
             <span id="eq-bars" class="hidden items-end gap-[2px] h-3 ml-0.5">
-              <span class="w-[2.5px] h-full bg-emerald-400 rounded-full animate-eq1"></span>
-              <span class="w-[2.5px] h-full bg-emerald-400 rounded-full animate-eq2"></span>
-              <span class="w-[2.5px] h-full bg-emerald-400 rounded-full animate-eq3"></span>
+              <span class="w-[2.5px] h-full rounded-full animate-eq1" style="background-color: var(--album-hex);"></span>
+              <span class="w-[2.5px] h-full rounded-full animate-eq2" style="background-color: var(--album-hex);"></span>
+              <span class="w-[2.5px] h-full rounded-full animate-eq3" style="background-color: var(--album-hex);"></span>
             </span>
           </div>
         </div>
@@ -493,19 +537,20 @@
               id="user-avatar"
               src="https://placehold.co/32x32/131724/10b981?text=Z"
               alt="Awatar użytkownika Spotify"
-              class="w-6 h-6 rounded-full object-cover border border-emerald-400/40"
+              class="w-6 h-6 rounded-full object-cover border border-white/25"
               onerror="this.src='https://placehold.co/32x32/131724/10b981?text=Z'"
             />
             <div class="leading-tight">
               <div id="user-name" class="font-semibold text-white">Konto Spotify</div>
-              <div id="user-product" class="text-[10px] text-emerald-400 font-medium uppercase">Premium</div>
+              <div id="user-product" class="text-[10px] font-bold uppercase" style="color: var(--album-hex);">Premium</div>
             </div>
           </div>
 
           <button
             id="btn-login-spotify"
             type="button"
-            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition flex items-center gap-2"
+            class="px-4 py-2 rounded-xl hover:brightness-110 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+            style="background-color: var(--album-hex);"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
@@ -539,7 +584,7 @@
           <label for="playlist-select" class="sr-only">Wybierz playlistę z biblioteki Spotify</label>
           <select
             id="playlist-select"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-sm text-white transition"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white transition"
           >
             <option value="">-- Wybierz playlistę ze swojego konta Spotify --</option>
           </select>
@@ -551,7 +596,7 @@
             id="playlist-custom-input"
             type="text"
             placeholder="Lub wklej URL / URI / ID playlisty (np. https://open.spotify.com/playlist/...)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:border-violet-400/60 focus:outline-none text-sm text-white placeholder:text-slate-500 transition"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#121622] border border-white/10 focus:outline-none text-sm text-white placeholder:text-slate-500 transition"
           />
         </div>
 
@@ -559,12 +604,13 @@
           <button
             id="btn-tune-playlist"
             type="button"
-            class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 hover:brightness-105 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2"
+            class="w-full px-4 py-2.5 rounded-xl hover:brightness-105 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2"
+            style="background: linear-gradient(90deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 18v-2h4v2H4zm0-5v-2h10v2H4zm0-5V6h16v2H4zm12 12v-7l6 3.5-6 3.5z"/>
             </svg>
-            <span>Włącz playlistę / Start radia</span>
+            <span class="text-white drop-shadow">Włącz playlistę / Start radia</span>
           </button>
         </div>
       </div>
@@ -576,10 +622,10 @@
     <div
       id="status-banner"
       role="status"
-      class="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.08] px-4 py-3 text-xs sm:text-sm text-emerald-100 flex items-start sm:items-center justify-between gap-3 transition-all"
+      class="rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs sm:text-sm text-slate-100 flex items-start sm:items-center justify-between gap-3 transition-all"
     >
       <div class="flex items-start sm:items-center gap-2.5">
-        <span id="status-icon" class="mt-0.5 sm:mt-0 text-emerald-400 shrink-0">
+        <span id="status-icon" class="mt-0.5 sm:mt-0 shrink-0" style="color: var(--album-hex);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
@@ -602,11 +648,10 @@
   <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA: KONSOLETA (LEWO/ŚRODEK) + TEKST/KOLEJKA (PRAWO) -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
     <!-- LEWA / ŚRODKOWA KONSOLETA NADAWCZA (7 z 12 kolumn na XL) -->
-    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/85 backdrop-blur-xl p-5 sm:p-7 shadow-2xl shadow-black/50 relative overflow-hidden">
-      <!-- Dekoracyjny pasek częstotliwości na górze konsoli -->
+    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/92 p-5 sm:p-7 shadow-2xl shadow-black/50 relative overflow-hidden">
       <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400 mb-6 pb-3 border-b border-white/[0.06]">
         <div class="flex items-center gap-2">
-          <span class="text-emerald-400">●</span>
+          <span style="color: var(--album-hex);">●</span>
           <span>DECK 01 • WEB PLAYBACK ENGINE</span>
         </div>
         <div id="device-status-label" class="text-slate-400 truncate max-w-[220px] sm:max-w-xs">
@@ -615,41 +660,41 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <!-- OKŁADKA ALBUMU W RAMIE STUDYJNEJ -->
+        <!-- OKŁADKA ALBUMU W RAMIE STUDYJNEJ + POŚWIATA DOPASOWANA DO BARW -->
         <div class="md:col-span-5 flex justify-center">
           <div class="relative w-56 h-56 sm:w-64 sm:h-64 group">
-            <!-- Poświata za okładką -->
             <div
-              id="cover-glow"
-              class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-emerald-500/35 via-violet-500/25 to-cyan-400/20 blur-2xl opacity-70 group-hover:opacity-100 transition duration-500"
-            ></div>
-            <div class="relative w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-[#151a28] shadow-2xl">
+              class="cover-reactive-halo relative w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-[#151a28]"
+            >
               <img
                 id="track-cover"
                 src="https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO"
                 alt="Okładka aktualnego utworu"
+                crossorigin="anonymous"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 onerror="this.src='https://placehold.co/512x512/131724/10b981?text=zjava.fm%0ATOP+1+RADIO'"
               />
-              <!-- Nakładka z nazwą stacji -->
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-bold tracking-wider uppercase">
-                <span class="text-emerald-400">zjava.fm</span>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/75 border border-white/10 text-[10px] font-bold tracking-wider uppercase">
+                <span style="color: var(--album-hex);">zjava.fm</span>
                 <span id="active-playlist-badge" class="text-slate-300 truncate max-w-[145px]">Brak playlisty</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- METADANE UTWORU, WYKONAWCA, ALBUM I PASEK POSTĘPU -->
-        <div class="md:col-span-7 flex flex-col justify-between space-y-5">
+        <!-- METADANE UTWORU, WYKONAWCA, ALBUM, WIZUALIZATOR SPEKTRUM I PASEK POSTĘPU -->
+        <div class="md:col-span-7 flex flex-col justify-between space-y-4">
           <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-400/25 text-violet-300 text-[11px] font-bold uppercase tracking-wider mb-2.5">
+            <div
+              class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider mb-2.5 transition-colors duration-700"
+              style="background-color: rgba(var(--album-accent), 0.16); border-color: rgba(var(--album-accent), 0.35); color: #e2e8f0;"
+            >
               <span>AKTUALNIE NA ANTENIE</span>
             </div>
             <h1 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
               Wybierz playlistę i kliknij Start
             </h1>
-            <p id="track-artist" class="text-base sm:text-lg font-semibold text-emerald-400 mt-1 truncate">
+            <p id="track-artist" class="text-base sm:text-lg font-bold mt-1 truncate transition-colors duration-700" style="color: var(--album-hex);">
               zjava.fm • Gotowe do nadawania
             </p>
             <p id="track-album" class="text-xs sm:text-sm text-slate-400 mt-0.5 truncate">
@@ -657,8 +702,17 @@
             </p>
           </div>
 
+          <!-- WIZUALIZATOR AUDIO NA ŻYWO (120 HZ CANVAS) -->
+          <div class="rounded-2xl border border-white/[0.07] bg-[#090c14]/90 px-3 py-2 overflow-hidden">
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+              <span>LIVE SPECTRUM ANALYZER</span>
+              <span id="visualizer-mode-label" style="color: var(--album-hex);">120 HZ</span>
+            </div>
+            <canvas id="deck-visualizer-canvas" class="w-full h-11 block"></canvas>
+          </div>
+
           <!-- INTERAKTYWNY PASEK POSTĘPU UTWORU (SEEK + CZAS mm:ss) -->
-          <div class="space-y-2 pt-1">
+          <div class="space-y-2">
             <input
               id="seek-slider"
               type="range"
@@ -670,7 +724,7 @@
               class="w-full studio-slider"
             />
             <div class="flex items-center justify-between text-xs font-mono font-semibold text-slate-300">
-              <span id="time-elapsed" class="text-emerald-400">00:00</span>
+              <span id="time-elapsed" style="color: var(--album-hex);">00:00</span>
               <span id="time-remaining" class="text-slate-500">Pozostało: 00:00</span>
               <span id="time-duration">00:00</span>
             </div>
@@ -711,14 +765,13 @@
             type="button"
             title="Odtwarzaj / Zatrzymaj"
             aria-label="Odtwarzaj lub zatrzymaj"
-            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-400 hover:brightness-105 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center transition active:scale-95"
+            class="w-16 h-16 rounded-2xl hover:brightness-105 text-slate-950 shadow-xl flex items-center justify-center transition active:scale-95"
+            style="background: linear-gradient(135deg, rgb(var(--album-primary)), rgb(var(--album-accent)));"
           >
-            <!-- Ikona Play -->
-            <svg id="icon-play" class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24">
+            <svg id="icon-play" class="w-7 h-7 fill-current ml-0.5 text-white drop-shadow" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z"/>
             </svg>
-            <!-- Ikona Pause -->
-            <svg id="icon-pause" class="w-7 h-7 fill-current hidden" viewBox="0 0 24 24">
+            <svg id="icon-pause" class="w-7 h-7 fill-current hidden text-white drop-shadow" viewBox="0 0 24 24">
               <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
             </svg>
           </button>
@@ -747,7 +800,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3"/>
             </svg>
-            <span id="repeat-badge" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-[1px] rounded-full text-[9px] font-black bg-emerald-400 text-slate-950">
+            <span id="repeat-badge" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-[1px] rounded-full text-[9px] font-black text-slate-950" style="background-color: var(--album-hex);">
               1
             </span>
           </button>
@@ -758,9 +811,9 @@
           <button
             id="btn-open-cinema-from-deck"
             type="button"
-            title="Otwórz pełnoekranowy tekst piosenki (Apple Music Sing Mode • klawisz F)"
+            title="Otwórz pełnoekranowy tekst piosenki (Cinema Mode • klawisz F)"
             aria-label="Pełnoekranowy tekst piosenki"
-            class="p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95 shrink-0"
+            class="p-3 rounded-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-white shadow-md transition active:scale-95 shrink-0"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-5 8l-4 2v-4.5A8.38 8.38 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8-4.03 8-9 8a9.86 9.86 0 01-4-.83z"/>
@@ -773,7 +826,7 @@
               type="button"
               title="Wycisz / Włącz dźwięk"
               aria-label="Wycisz lub włącz dźwięk"
-              class="text-slate-300 hover:text-emerald-400 transition shrink-0"
+              class="text-slate-300 hover:text-white transition shrink-0"
             >
               <svg id="icon-volume-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
@@ -799,19 +852,22 @@
       </div>
     </section>
 
-    <!-- PRAWY PANEL: TEKST APPLE MUSIC, KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
-    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/85 backdrop-blur-xl p-5 shadow-2xl shadow-black/50 flex flex-col relative overflow-hidden">
-      <!-- Subtelna poświata z okładki wewnątrz panelu tekstu -->
+    <!-- PRAWY PANEL: TEKST NA ŻYWO, KOLEJKA I WYBRANA PLAYLISTA (5 z 12 kolumn na XL) -->
+    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/92 p-5 shadow-2xl shadow-black/50 flex flex-col relative overflow-hidden">
       <div
         id="lyrics-ambient-tint"
-        class="absolute inset-0 bg-cover bg-center blur-3xl opacity-15 pointer-events-none transition-all duration-1000"
+        class="gpu-ambient-layer absolute -inset-12 bg-cover bg-center opacity-20 pointer-events-none"
       ></div>
 
       <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
             <span>Studio Deck Panel</span>
-            <span id="right-panel-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 uppercase tracking-wider">
+            <span
+              id="right-panel-badge"
+              class="text-[10px] font-extrabold px-2 py-0.5 rounded-md border uppercase tracking-wider text-white transition-colors duration-700"
+              style="background-color: rgba(var(--album-primary), 0.2); border-color: rgba(var(--album-primary), 0.4);"
+            >
               LIVE LYRICS
             </span>
           </h2>
@@ -825,7 +881,7 @@
             id="btn-open-cinema"
             type="button"
             title="Otwórz tekst na pełnym ekranie (Cinema Mode)"
-            class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition flex items-center gap-1.5"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
@@ -847,11 +903,11 @@
       </div>
 
       <!-- Zakładki przełączania widoku w prawym panelu -->
-      <div class="relative z-10 grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#090c14]/90 border border-white/[0.06] my-4">
+      <div class="relative z-10 grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#090c14] border border-white/[0.06] my-4">
         <button
           id="tab-lyrics"
           type="button"
-          class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate"
+          class="py-2 px-2.5 rounded-xl text-xs font-bold bg-white/15 text-white border border-white/20 transition truncate"
         >
           Tekst piosenki
         </button>
@@ -871,7 +927,7 @@
         </button>
       </div>
 
-      <!-- Zawartość zakładki: TEKST PIOSENKI W STYLU APPLE MUSIC -->
+      <!-- Zawartość zakładki: TEKST PIOSENKI 120 HZ -->
       <div id="panel-lyrics" class="relative z-10 flex flex-col">
         <div class="flex items-center justify-between text-[11px] mb-2 px-1">
           <span id="lyrics-sync-status" class="text-slate-400 font-medium">
@@ -880,7 +936,7 @@
           <button
             id="btn-resume-autoscroll"
             type="button"
-            class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[11px] transition"
+            class="hidden px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-[11px] transition"
           >
             ↻ Wróć do bieżącego wersu
           </button>
@@ -888,10 +944,10 @@
 
         <div
           id="lyrics-scroll-container"
-          class="apple-lyrics-viewport h-[500px] overflow-y-auto px-3 sm:px-4 py-28 space-y-5 scroll-smooth"
+          class="live-lyrics-viewport h-[500px] overflow-y-auto px-3 sm:px-4 py-28 space-y-5"
         >
           <div class="text-center py-16 px-4 text-sm text-slate-400">
-            Włącz dowolny utwór na Spotify, a zsynchronizowany tekst w stylu <strong class="text-white">Apple Music</strong> pojawi się tutaj automatycznie.
+            Włącz dowolny utwór na Spotify, a zsynchronizowany tekst pojawi się tutaj automatycznie.
           </div>
         </div>
       </div>
@@ -913,11 +969,11 @@
   </main>
 
   <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05]">
-    <span>zjava.fm • TOP 1 RADIO • SAME BANGERY — lokalne studio Web Playback SDK + Apple Music Live Lyrics</span>
+    <span>zjava.fm • TOP 1 RADIO WORLDWIDE • SAME BANGERY — Adaptive Color Studio + 120 Hz Visualizer</span>
     <span>Skrót: <code class="text-slate-400">F</code> = pełny ekran tekstu • <code class="text-slate-400">Spacja</code> = Play/Pauza</span>
   </footer>
 
-  <!-- SKRYPT APLIKACJI: PKCE OAUTH + WEB PLAYBACK SDK + WEB API + APPLE MUSIC LYRICS -->
+  <!-- SKRYPT APLIKACJI: PKCE OAUTH + WEB PLAYBACK SDK + WEB API + ADAPTIVE PALETTE + 120 HZ ENGINE -->
   <script>
     /**
      * =========================================================================
@@ -980,12 +1036,23 @@
       activeRightTab: 'lyrics', // 'lyrics' | 'queue' | 'playlist'
       isCinemaOpen: false,
       pollTimer: null,
-      progressTimer: null,
+      rafId: null,
+      lastRafTime: 0,
+      lastFormattedSec: -1,
+      palette: {
+        currentUrl: '',
+        primaryRgb: [16, 185, 129],
+        accentRgb: [139, 92, 246],
+        cache: new Map()
+      },
       lyrics: {
         trackKey: '',
         isSynced: false,
         lines: [],
         activeIndex: -1,
+        activeSpan: null,
+        lastPctBucket: -1,
+        targetScrollTop: null,
         userScrolling: false,
         userScrollTimeout: null,
         cache: new Map()
@@ -1000,7 +1067,9 @@
     const dom = {
       ambientBg: document.getElementById('ambient-cover-bg'),
       lyricsAmbientTint: document.getElementById('lyrics-ambient-tint'),
-      coverGlow: document.getElementById('cover-glow'),
+      bgVisualizerCanvas: document.getElementById('bg-visualizer-canvas'),
+      deckVisualizerCanvas: document.getElementById('deck-visualizer-canvas'),
+      visualizerModeLabel: document.getElementById('visualizer-mode-label'),
       onAirBadge: document.getElementById('on-air-badge'),
       onAirDot: document.getElementById('on-air-dot'),
       onAirText: document.getElementById('on-air-text'),
@@ -1055,9 +1124,9 @@
       lyricsSyncStatus: document.getElementById('lyrics-sync-status'),
       btnResumeAutoscroll: document.getElementById('btn-resume-autoscroll'),
       lyricsScrollContainer: document.getElementById('lyrics-scroll-container'),
-      // Elementy trybu pełnoekranowego Cinema Mode
       cinemaModal: document.getElementById('cinema-lyrics-modal'),
       cinemaBgLayer1: document.getElementById('cinema-bg-layer-1'),
+      cinemaBgLayer2: document.getElementById('cinema-bg-layer-2'),
       cinemaSyncBadge: document.getElementById('cinema-sync-badge'),
       cinemaBtnResume: document.getElementById('cinema-btn-resume'),
       btnCloseCinema: document.getElementById('btn-close-cinema'),
@@ -1081,6 +1150,227 @@
 
     /**
      * =========================================================================
+     * ADAPTIVE ALBUM COLOR ENGINE (DYNAMICZNE BARWY Z OKŁADKI)
+     * =========================================================================
+     */
+    function rgbToHex([r, g, b]) {
+      return '#' + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+    }
+
+    function boostSaturation(r, g, b, minBoost = 1.25) {
+      const avg = (r + g + b) / 3;
+      const nr = Math.min(255, Math.max(24, avg + (r - avg) * minBoost));
+      const ng = Math.min(255, Math.max(24, avg + (g - avg) * minBoost));
+      const nb = Math.min(255, Math.max(24, avg + (b - avg) * minBoost));
+      return [Math.round(nr), Math.round(ng), Math.round(nb)];
+    }
+
+    function applyPaletteToRoot(primaryRgb, accentRgb) {
+      state.palette.primaryRgb = primaryRgb;
+      state.palette.accentRgb = accentRgb;
+
+      const root = document.documentElement.style;
+      root.setProperty('--album-primary', `${primaryRgb[0]}, ${primaryRgb[1]}, ${primaryRgb[2]}`);
+      root.setProperty('--album-accent', `${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}`);
+      root.setProperty('--album-hex', rgbToHex(primaryRgb));
+      root.setProperty('--album-accent-hex', rgbToHex(accentRgb));
+      root.setProperty(
+        '--album-deep',
+        `${Math.round(primaryRgb[0] * 0.08)}, ${Math.round(primaryRgb[1] * 0.08)}, ${Math.round(primaryRgb[2] * 0.12)}`
+      );
+    }
+
+    function extractPaletteFromCover(coverUrl) {
+      if (!coverUrl || coverUrl.includes('placehold.co')) {
+        applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
+        return;
+      }
+
+      if (state.palette.currentUrl === coverUrl) return;
+      state.palette.currentUrl = coverUrl;
+
+      if (state.palette.cache.has(coverUrl)) {
+        const cached = state.palette.cache.get(coverUrl);
+        applyPaletteToRoot(cached.primary, cached.accent);
+        return;
+      }
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const size = 24;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const { data } = ctx.getImageData(0, 0, size, size);
+
+          let bestPrimary = [16, 185, 129];
+          let bestPrimaryScore = -1;
+          let bestAccent = [139, 92, 246];
+          let bestAccentScore = -1;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const a = data[i + 3];
+            if (a < 128) continue;
+
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
+            const lum = (r + g + b) / 3;
+
+            // Unikamy skrajnej czerni i bieli, szukamy wyrazistych kolorów albumu
+            const score = sat * 120 + (lum > 35 && lum < 235 ? 35 : 0);
+            if (score > bestPrimaryScore) {
+              bestPrimaryScore = score;
+              bestPrimary = boostSaturation(r, g, b, 1.3);
+            }
+
+            const distFromPrimary = Math.hypot(r - bestPrimary[0], g - bestPrimary[1], b - bestPrimary[2]);
+            const accentScore = sat * 90 + distFromPrimary * 0.45;
+            if (accentScore > bestAccentScore && distFromPrimary > 45) {
+              bestAccentScore = accentScore;
+              bestAccent = boostSaturation(r, g, b, 1.35);
+            }
+          }
+
+          state.palette.cache.set(coverUrl, { primary: bestPrimary, accent: bestAccent });
+          if (state.palette.currentUrl === coverUrl) {
+            applyPaletteToRoot(bestPrimary, bestAccent);
+          }
+        } catch {
+          applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
+        }
+      };
+      img.onerror = () => {
+        applyPaletteToRoot([16, 185, 129], [139, 92, 246]);
+      };
+      img.src = coverUrl;
+    }
+
+    /**
+     * =========================================================================
+     * WIZUALIZATOR AUDIO NA ŻYWO (120 HZ CANVAS + PULS OKŁADKI)
+     * =========================================================================
+     */
+    const BAR_COUNT = 44;
+    const barSmoothed = new Float32Array(BAR_COUNT);
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const deckRect = dom.deckVisualizerCanvas.getBoundingClientRect();
+      if (deckRect.width > 0 && deckRect.height > 0) {
+        dom.deckVisualizerCanvas.width = Math.round(deckRect.width * dpr);
+        dom.deckVisualizerCanvas.height = Math.round(deckRect.height * dpr);
+      }
+
+      const bgRect = dom.bgVisualizerCanvas.getBoundingClientRect();
+      if (bgRect.width > 0 && bgRect.height > 0) {
+        dom.bgVisualizerCanvas.width = Math.round(bgRect.width * dpr);
+        dom.bgVisualizerCanvas.height = Math.round(bgRect.height * dpr);
+      }
+    }
+
+    function stepVisualizers(posMs, dtSec) {
+      const [pr, pg, pb] = state.palette.primaryRgb;
+      const [ar, ag, ab] = state.palette.accentRgb;
+      const t = posMs * 0.001;
+
+      // Subtelny puls w rytm muzyki (ok. 122 BPM / 2 Hz) gdy odtwarzanie trwa
+      const rawBeat = state.isPlaying
+        ? Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 4.06), 3)
+        : 0;
+      document.documentElement.style.setProperty('--beat-pulse', rawBeat.toFixed(3));
+
+      // 1. Wizualizator słupkowy na decku
+      const dCanvas = dom.deckVisualizerCanvas;
+      const dCtx = dCanvas.getContext('2d');
+      if (dCtx && dCanvas.width > 0 && dCanvas.height > 0) {
+        const w = dCanvas.width;
+        const h = dCanvas.height;
+        dCtx.clearRect(0, 0, w, h);
+
+        const gap = Math.max(2, Math.floor(w * 0.004));
+        const barW = Math.max(3, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+        const lerpRate = 1 - Math.exp(-16 * Math.min(dtSec, 0.05));
+
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const norm = i / (BAR_COUNT - 1);
+          const centerWeight = 1 - Math.abs(norm - 0.5) * 0.55;
+
+          let targetAmp = 0.08;
+          if (state.isPlaying) {
+            const waveA = Math.sin(t * 7.2 + i * 0.42);
+            const waveB = Math.cos(t * 11.5 - i * 0.27);
+            const bassBoost = (1 - norm) * rawBeat * 0.48;
+            targetAmp = Math.max(
+              0.12,
+              Math.min(1, (0.36 + 0.28 * waveA + 0.2 * waveB + bassBoost) * centerWeight)
+            );
+          }
+
+          barSmoothed[i] += (targetAmp - barSmoothed[i]) * lerpRate;
+          const barH = Math.max(4, barSmoothed[i] * (h - 6));
+          const x = i * (barW + gap);
+          const y = h - barH;
+
+          const grad = dCtx.createLinearGradient(0, y, 0, h);
+          grad.addColorStop(0, `rgba(${pr}, ${pg}, ${pb}, 0.95)`);
+          grad.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0.55)`);
+
+          dCtx.fillStyle = grad;
+          dCtx.beginPath();
+          if (dCtx.roundRect) {
+            dCtx.roundRect(x, y, barW, barH, 4);
+          } else {
+            dCtx.rect(x, y, barW, barH);
+          }
+          dCtx.fill();
+        }
+      }
+
+      // 2. Miękka fala świetlna w tle całego studia
+      const bCanvas = dom.bgVisualizerCanvas;
+      const bCtx = bCanvas.getContext('2d');
+      if (bCtx && bCanvas.width > 0 && bCanvas.height > 0) {
+        const bw = bCanvas.width;
+        const bh = bCanvas.height;
+        bCtx.clearRect(0, 0, bw, bh);
+
+        if (state.isPlaying) {
+          bCtx.beginPath();
+          const baseY = bh * 0.72;
+          bCtx.moveTo(0, bh);
+          for (let x = 0; x <= bw; x += 24) {
+            const nx = x / bw;
+            const amp = (28 + rawBeat * 34) * Math.sin(nx * Math.PI);
+            const y =
+              baseY -
+              Math.sin(nx * 7 + t * 2.4) * amp * 0.6 -
+              Math.cos(nx * 13 - t * 3.1) * amp * 0.4;
+            bCtx.lineTo(x, y);
+          }
+          bCtx.lineTo(bw, bh);
+          bCtx.closePath();
+
+          const bgGrad = bCtx.createLinearGradient(0, baseY - 80, 0, bh);
+          bgGrad.addColorStop(0, `rgba(${pr}, ${pg}, ${pb}, 0.22)`);
+          bgGrad.addColorStop(0.6, `rgba(${ar}, ${ag}, ${ab}, 0.12)`);
+          bgGrad.addColorStop(1, 'rgba(6, 7, 12, 0)');
+          bCtx.fillStyle = bgGrad;
+          bCtx.fill();
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
      * NARZĘDZIA POMOCNICZE (FORMATOWANIE CZASU, PARSOWANIE URI, KOMUNIKATY)
      * =========================================================================
      */
@@ -1099,11 +1389,11 @@
       if (type === 'error') {
         dom.statusBanner.className += 'border-rose-500/35 bg-rose-500/10 text-rose-200';
       } else if (type === 'success') {
-        dom.statusBanner.className += 'border-emerald-500/35 bg-emerald-500/10 text-emerald-100';
+        dom.statusBanner.className += 'border-white/25 bg-white/[0.08] text-white';
       } else if (type === 'warning') {
         dom.statusBanner.className += 'border-amber-500/35 bg-amber-500/10 text-amber-100';
       } else {
-        dom.statusBanner.className += 'border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-100';
+        dom.statusBanner.className += 'border-white/15 bg-white/[0.05] text-slate-100';
       }
 
       dom.statusMessage.innerHTML = htmlMessage;
@@ -1142,7 +1432,7 @@
 
     /**
      * =========================================================================
-     * TRYB PEŁNOEKRANOWY: APPLE MUSIC SING / CINEMA MODE
+     * TRYB PEŁNOEKRANOWY: ZJAVA.FM CINEMA MODE
      * =========================================================================
      */
     function openCinemaMode() {
@@ -1153,12 +1443,11 @@
       document.body.style.overflow = 'hidden';
 
       state.lyrics.userScrolling = false;
+      state.lyrics.targetScrollTop = null;
       dom.btnResumeAutoscroll.classList.add('hidden');
       dom.cinemaBtnResume.classList.add('hidden');
 
-      setTimeout(() => {
-        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
-      }, 60);
+      recomputeScrollTarget(state.lyrics.activeIndex);
     }
 
     function closeCinemaMode() {
@@ -1168,14 +1457,13 @@
       dom.cinemaModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
 
-      setTimeout(() => {
-        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
-      }, 60);
+      state.lyrics.targetScrollTop = null;
+      recomputeScrollTarget(state.lyrics.activeIndex);
     }
 
     /**
      * =========================================================================
-     * SILNIK TEKSTÓW PIOSENEK W STYLU APPLE MUSIC (LRCLIB + LRC PARSER + SYNC)
+     * SILNIK TEKSTÓW PIOSENEK (120 FPS READY)
      * =========================================================================
      */
     function cleanTrackQuery(str) {
@@ -1258,6 +1546,9 @@
 
       state.lyrics.trackKey = trackKey;
       state.lyrics.activeIndex = -1;
+      state.lyrics.activeSpan = null;
+      state.lyrics.lastPctBucket = -1;
+      state.lyrics.targetScrollTop = null;
       state.lyrics.userScrolling = false;
       dom.btnResumeAutoscroll.classList.add('hidden');
       dom.cinemaBtnResume.classList.add('hidden');
@@ -1266,7 +1557,7 @@
         const cached = state.lyrics.cache.get(trackKey);
         state.lyrics.isSynced = cached.isSynced;
         state.lyrics.lines = cached.lines;
-        renderAppleLyrics();
+        renderLyrics();
         return;
       }
 
@@ -1276,9 +1567,9 @@
       const loadingHtml = `
         <div class="flex flex-col items-center justify-center py-20 gap-3 text-slate-400">
           <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot1"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot2"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-dot3"></span>
+            <span class="w-2.5 h-2.5 rounded-full animate-dot1" style="background-color: var(--album-hex);"></span>
+            <span class="w-2.5 h-2.5 rounded-full animate-dot2" style="background-color: var(--album-hex);"></span>
+            <span class="w-2.5 h-2.5 rounded-full animate-dot3" style="background-color: var(--album-hex);"></span>
           </div>
           <span class="text-xs font-semibold tracking-wide">Synchronizowanie tekstu utworu...</span>
         </div>
@@ -1339,13 +1630,13 @@
           state.lyrics.lines = [];
         }
 
-        renderAppleLyrics();
+        renderLyrics();
       } catch (err) {
         console.warn('Błąd pobierania tekstu piosenki:', err);
         if (state.lyrics.trackKey === trackKey) {
           state.lyrics.isSynced = false;
           state.lyrics.lines = [];
-          renderAppleLyrics();
+          renderLyrics();
         }
       }
     }
@@ -1364,7 +1655,7 @@
       }
 
       const syncedTextSize = isCinema
-        ? 'text-2xl sm:text-4xl xl:text-[2.75rem]'
+        ? 'text-2xl sm:text-4xl xl:text-[2.85rem]'
         : 'text-xl sm:text-2xl';
       const plainTextSize = isCinema
         ? 'text-xl sm:text-3xl font-bold text-white/90 leading-snug py-1'
@@ -1375,7 +1666,7 @@
         lineEl.dataset.lyricIndex = String(idx);
 
         if (line.isInstrumental) {
-          lineEl.className = 'apple-lyric-line py-2 cursor-pointer flex items-center gap-2.5';
+          lineEl.className = 'live-lyric-line py-2 cursor-pointer flex items-center gap-2.5';
           const dotSize = isCinema ? 'w-3.5 h-3.5' : 'w-2.5 h-2.5';
           lineEl.innerHTML = `
             <span class="${dotSize} rounded-full bg-white/85 animate-dot1"></span>
@@ -1384,7 +1675,7 @@
           `;
         } else {
           lineEl.className = state.lyrics.isSynced
-            ? `apple-lyric-line ${syncedTextSize} cursor-pointer py-0.5`
+            ? `live-lyric-line ${syncedTextSize} cursor-pointer py-0.5`
             : plainTextSize;
 
           const textSpan = document.createElement('span');
@@ -1399,7 +1690,7 @@
             dom.btnResumeAutoscroll.classList.add('hidden');
             dom.cinemaBtnResume.classList.add('hidden');
             seekToPosition(line.timeMs);
-            updateAppleLyricsSync(line.timeMs, true);
+            stepLyricsEngine(line.timeMs, 0.016, true);
           });
         }
 
@@ -1407,56 +1698,58 @@
       });
     }
 
-    function renderAppleLyrics() {
+    function renderLyrics() {
       if (!state.lyrics.lines || state.lyrics.lines.length === 0) {
         dom.lyricsSyncStatus.textContent = 'Brak tekstu w bazie dla tego utworu';
         dom.cinemaSyncBadge.textContent = 'Brak tekstu';
       } else if (state.lyrics.isSynced) {
-        dom.lyricsSyncStatus.innerHTML = `<span class="text-emerald-400 font-bold">● LIVE SYNC</span> • Kliknij wers, aby przeskoczyć`;
-        dom.cinemaSyncBadge.textContent = '● LIVE SYNC';
+        dom.lyricsSyncStatus.innerHTML = `<span class="font-bold" style="color: var(--album-hex);">● 120 HZ LIVE SYNC</span> • Kliknij wers, aby przeskoczyć`;
+        dom.cinemaSyncBadge.textContent = '● 120 HZ LIVE SYNC';
       } else {
-        dom.lyricsSyncStatus.innerHTML = `<span class="text-violet-300 font-bold">● TEKST STATYCZNY</span> • Brak znaczników czasu`;
+        dom.lyricsSyncStatus.innerHTML = `<span class="font-bold text-white/85">● TEKST STATYCZNY</span> • Brak znaczników czasu`;
         dom.cinemaSyncBadge.textContent = '● TEKST STATYCZNY';
       }
 
       buildLyricsElementsIntoContainer(dom.lyricsScrollContainer, false);
       buildLyricsElementsIntoContainer(dom.cinemaLyricsContainer, true);
 
-      if (state.lyrics.isSynced) {
-        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
-      }
+      state.lyrics.activeIndex = -1;
+      state.lyrics.activeSpan = null;
+      state.lyrics.lastPctBucket = -1;
+      stepLyricsEngine(getInterpolatedPositionMs(), 0.016, true);
     }
 
-    function syncSingleLyricsContainer(container, foundIdx, effectiveMs, forceScroll) {
+    function recomputeScrollTarget(foundIdx) {
+      if (foundIdx < 0 || state.lyrics.userScrolling) return;
+      const container = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
       const children = container.children;
-      if (!children || children.length === 0) return;
+      if (!children || !children[foundIdx]) return;
 
-      const lines = state.lyrics.lines;
+      const activeEl = children[foundIdx];
+      state.lyrics.targetScrollTop = Math.max(
+        0,
+        activeEl.offsetTop - container.clientHeight * 0.42 + activeEl.clientHeight / 2
+      );
+    }
 
-      if (foundIdx >= 0 && children[foundIdx]) {
-        const currentStart = lines[foundIdx].timeMs;
-        const nextStart = lines[foundIdx + 1]?.timeMs ?? (state.durationMs || currentStart + 3500);
-        const lineDur = Math.max(400, nextStart - currentStart);
-        const pct = Math.max(0, Math.min(100, ((effectiveMs - currentStart) / lineDur) * 100));
-        const span = children[foundIdx].querySelector('span');
-        if (span && !lines[foundIdx].isInstrumental) {
-          span.classList.add('apple-lyric-word-glow');
-          span.style.setProperty('--line-progress', `${pct.toFixed(1)}%`);
-        }
-      }
+    function applyActiveClassesToContainer(container, foundIdx, prevIdx) {
+      const children = container.children;
+      if (!children || children.length === 0) return null;
 
-      for (let i = 0; i < children.length; i++) {
+      const start = Math.max(0, Math.min(prevIdx, foundIdx) - 2);
+      const end = Math.min(children.length - 1, Math.max(prevIdx, foundIdx) + 2);
+
+      for (let i = start; i <= end; i++) {
         const el = children[i];
         const span = el.querySelector('span');
-
         el.classList.remove('is-active', 'is-near', 'is-past');
 
         if (i === foundIdx) {
           el.classList.add('is-active');
         } else {
-          if (span && !lines[i]?.isInstrumental) {
-            span.classList.remove('apple-lyric-word-glow');
-            span.style.removeProperty('--line-progress');
+          if (span && !state.lyrics.lines[i]?.isInstrumental) {
+            span.classList.remove('live-lyric-fill');
+            span.style.removeProperty('--line-pct');
           }
           if (Math.abs(i - foundIdx) === 1) {
             el.classList.add('is-near');
@@ -1466,22 +1759,13 @@
         }
       }
 
-      if (foundIdx >= 0 && children[foundIdx] && (!state.lyrics.userScrolling || forceScroll)) {
-        const activeEl = children[foundIdx];
-        const targetScrollTop =
-          activeEl.offsetTop - container.clientHeight * 0.42 + activeEl.clientHeight / 2;
-
-        container.scrollTo({
-          top: Math.max(0, targetScrollTop),
-          behavior: 'smooth'
-        });
-      }
+      return children[foundIdx]?.querySelector('span') || null;
     }
 
-    function updateAppleLyricsSync(currentPosMs, forceScroll = false) {
+    function stepLyricsEngine(currentPosMs, dtSec, forceScroll = false) {
       if (!state.lyrics.isSynced || !state.lyrics.lines.length) return;
 
-      const effectiveMs = currentPosMs + 180;
+      const effectiveMs = currentPosMs + 160;
       const lines = state.lyrics.lines;
 
       let foundIdx = -1;
@@ -1493,13 +1777,45 @@
         }
       }
 
-      const lineChanged = foundIdx !== state.lyrics.activeIndex;
-      state.lyrics.activeIndex = foundIdx;
+      const prevIdx = state.lyrics.activeIndex;
+      if (foundIdx !== prevIdx) {
+        state.lyrics.activeIndex = foundIdx;
+        state.lyrics.lastPctBucket = -1;
 
-      if (state.isCinemaOpen) {
-        syncSingleLyricsContainer(dom.cinemaLyricsContainer, foundIdx, effectiveMs, forceScroll && lineChanged || forceScroll);
-      } else {
-        syncSingleLyricsContainer(dom.lyricsScrollContainer, foundIdx, effectiveMs, forceScroll && lineChanged || forceScroll);
+        const panelSpan = applyActiveClassesToContainer(dom.lyricsScrollContainer, foundIdx, prevIdx);
+        const cinemaSpan = applyActiveClassesToContainer(dom.cinemaLyricsContainer, foundIdx, prevIdx);
+        state.lyrics.activeSpan = state.isCinemaOpen ? cinemaSpan : panelSpan;
+
+        recomputeScrollTarget(foundIdx);
+      } else if (forceScroll) {
+        recomputeScrollTarget(foundIdx);
+      }
+
+      if (foundIdx >= 0 && !lines[foundIdx].isInstrumental) {
+        const currentStart = lines[foundIdx].timeMs;
+        const nextStart = lines[foundIdx + 1]?.timeMs ?? (state.durationMs || currentStart + 3500);
+        const lineDur = Math.max(400, nextStart - currentStart);
+        const pct = Math.max(0, Math.min(100, ((effectiveMs - currentStart) / lineDur) * 100));
+        const pctBucket = Math.round(pct * 2) / 2;
+
+        if (pctBucket !== state.lyrics.lastPctBucket) {
+          state.lyrics.lastPctBucket = pctBucket;
+          const activeContainer = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
+          const span = activeContainer.children[foundIdx]?.querySelector('span');
+          if (span) {
+            span.classList.add('live-lyric-fill');
+            span.style.setProperty('--line-pct', `${pctBucket}%`);
+          }
+        }
+      }
+
+      if (!state.lyrics.userScrolling && typeof state.lyrics.targetScrollTop === 'number') {
+        const container = state.isCinemaOpen ? dom.cinemaLyricsContainer : dom.lyricsScrollContainer;
+        const diff = state.lyrics.targetScrollTop - container.scrollTop;
+        if (Math.abs(diff) > 0.5) {
+          const factor = 1 - Math.exp(-9.5 * Math.min(dtSec, 0.05));
+          container.scrollTop += diff * factor;
+        }
       }
     }
 
@@ -2241,12 +2557,13 @@
     async function seekToPosition(newPositionMs) {
       try {
         const clamped = Math.max(0, Math.min(Math.round(newPositionMs), state.durationMs || Number.MAX_SAFE_INTEGER));
-        const queryDevice = state.deviceId ? `&device_id=${encodeURIComponent(state.deviceId)}` : '';
+        const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
         await spotifyApi(`/me/player/seek?position_ms=${clamped}${queryDevice}`, { method: 'PUT' });
         state.positionMs = clamped;
         state.lastPositionUpdatePerf = performance.now();
-        updateTimeDisplay(clamped, state.durationMs);
-        updateAppleLyricsSync(clamped, true);
+        state.lastFormattedSec = -1;
+        updateTimeDisplay(clamped, state.durationMs, true);
+        stepLyricsEngine(clamped, 0.016, true);
       } catch (err) {
         console.error('Błąd seek:', err);
         showBanner(`Nie udało się przewinąć utworu: <strong>${err.message}</strong>`, 'error');
@@ -2341,13 +2658,13 @@
       dom.ambientBg.style.backgroundImage = `url("${coverUrl}")`;
       dom.lyricsAmbientTint.style.backgroundImage = `url("${coverUrl}")`;
 
-      // Synchronizacja danych w trybie pełnoekranowym Cinema Mode
       dom.cinemaTitle.textContent = title;
       dom.cinemaArtist.textContent = artists;
       dom.cinemaCover.src = coverUrl;
       dom.cinemaBgLayer1.style.backgroundImage = `url("${coverUrl}")`;
+      dom.cinemaBgLayer2.style.backgroundImage = `url("${coverUrl}")`;
 
-      // Pobierz zsynchronizowany tekst Apple Music
+      extractPaletteFromCover(coverUrl);
       fetchLyricsForTrack(track);
     }
 
@@ -2360,30 +2677,36 @@
       return state.durationMs > 0 ? Math.min(current, state.durationMs) : current;
     }
 
-    function updateTimeDisplay(posMs, durMs) {
+    function updateTimeDisplay(posMs, durMs, forceText = false) {
       const safeDur = Math.max(0, durMs || 0);
       const safePos = Math.max(0, Math.min(posMs || 0, safeDur || Number.MAX_SAFE_INTEGER));
       const remMs = Math.max(0, safeDur - safePos);
 
-      dom.timeElapsed.textContent = formatMs(safePos);
-      dom.timeRemaining.textContent = `Pozostało: ${formatMs(remMs)}`;
-      dom.timeDuration.textContent = formatMs(safeDur);
+      const curSec = Math.floor(safePos / 1000);
+      if (forceText || curSec !== state.lastFormattedSec) {
+        state.lastFormattedSec = curSec;
+        dom.timeElapsed.textContent = formatMs(safePos);
+        dom.timeRemaining.textContent = `Pozostało: ${formatMs(remMs)}`;
+        dom.timeDuration.textContent = formatMs(safeDur);
 
-      dom.cinemaTimeElapsed.textContent = formatMs(safePos);
-      dom.cinemaTimeRemaining.textContent = `-${formatMs(remMs)}`;
+        dom.cinemaTimeElapsed.textContent = formatMs(safePos);
+        dom.cinemaTimeRemaining.textContent = `-${formatMs(remMs)}`;
+      }
 
       if (!state.isSeeking) {
         const ratio = safeDur > 0 ? Math.round((safePos / safeDur) * 1000) : 0;
-        dom.seekSlider.value = String(ratio);
-        dom.cinemaSeekSlider.value = String(ratio);
+        const ratioStr = String(ratio);
+        if (dom.seekSlider.value !== ratioStr) dom.seekSlider.value = ratioStr;
+        if (dom.cinemaSeekSlider.value !== ratioStr) dom.cinemaSeekSlider.value = ratioStr;
       }
     }
 
     function updatePlaybackUi() {
       if (state.isPlaying) {
         dom.onAirBadge.className =
-          'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-xs font-extrabold tracking-wider text-emerald-300 shadow-lg shadow-emerald-500/15 transition-all';
-        dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping';
+          'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/25 bg-white/10 text-xs font-extrabold tracking-wider text-white transition-all';
+        dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full animate-ping';
+        dom.onAirDot.style.backgroundColor = 'var(--album-hex)';
         dom.onAirText.textContent = 'ON AIR • LIVE';
         dom.eqBars.classList.remove('hidden');
         dom.eqBars.classList.add('inline-flex');
@@ -2391,10 +2714,12 @@
         dom.iconPause.classList.remove('hidden');
         dom.cinemaIconPlay.classList.add('hidden');
         dom.cinemaIconPause.classList.remove('hidden');
+        dom.visualizerModeLabel.textContent = 'LIVE • 120 HZ';
       } else {
         dom.onAirBadge.className =
           'inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-slate-300 transition-all';
         dom.onAirDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        dom.onAirDot.style.backgroundColor = '';
         dom.onAirText.textContent = state.accessToken ? 'PAUZA / STANDBY' : 'STANDBY';
         dom.eqBars.classList.add('hidden');
         dom.eqBars.classList.remove('inline-flex');
@@ -2402,18 +2727,19 @@
         dom.iconPause.classList.add('hidden');
         dom.cinemaIconPlay.classList.remove('hidden');
         dom.cinemaIconPause.classList.add('hidden');
+        dom.visualizerModeLabel.textContent = 'STANDBY';
       }
 
       if (state.shuffle) {
         dom.btnShuffle.className =
-          'p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95';
+          'p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
         dom.cinemaBtnShuffle.className =
-          'p-2.5 rounded-full bg-emerald-500/25 text-emerald-300 transition active:scale-95';
+          'p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
       } else {
         dom.btnShuffle.className =
           'p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 transition active:scale-95';
         dom.cinemaBtnShuffle.className =
-          'p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95';
+          'p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
       }
 
       if (state.repeatMode === 'off') {
@@ -2423,25 +2749,25 @@
         dom.btnRepeat.title = 'Tryb pętli: wyłączony';
 
         dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full hover:bg-white/10 text-white/70 transition active:scale-95';
+          'relative p-2.5 rounded-full hover:bg-white/10 text-white/75 transition active:scale-95';
         dom.cinemaRepeatBadge.classList.add('hidden');
       } else if (state.repeatMode === 'context') {
         dom.btnRepeat.className =
-          'relative p-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-md shadow-emerald-500/15 transition active:scale-95';
+          'relative p-3 rounded-2xl border border-white/35 bg-white/15 text-white transition active:scale-95';
         dom.repeatBadge.classList.add('hidden');
         dom.btnRepeat.title = 'Tryb pętli: cała playlista';
 
         dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full bg-emerald-500/25 text-emerald-300 transition active:scale-95';
+          'relative p-2.5 rounded-full bg-white/20 text-white transition active:scale-95';
         dom.cinemaRepeatBadge.classList.add('hidden');
       } else {
         dom.btnRepeat.className =
-          'relative p-3 rounded-2xl border border-violet-400/60 bg-violet-500/25 text-violet-200 shadow-md shadow-violet-500/20 transition active:scale-95';
+          'relative p-3 rounded-2xl border border-white/40 bg-white/20 text-white transition active:scale-95';
         dom.repeatBadge.classList.remove('hidden');
         dom.btnRepeat.title = 'Tryb pętli: bieżący utwór (1)';
 
         dom.cinemaBtnRepeat.className =
-          'relative p-2.5 rounded-full bg-violet-500/30 text-violet-200 transition active:scale-95';
+          'relative p-2.5 rounded-full bg-white/25 text-white transition active:scale-95';
         dom.cinemaRepeatBadge.classList.remove('hidden');
       }
 
@@ -2451,8 +2777,8 @@
 
       updateVolumeUi();
       const currentPos = getInterpolatedPositionMs();
-      updateTimeDisplay(currentPos, state.durationMs);
-      updateAppleLyricsSync(currentPos, false);
+      updateTimeDisplay(currentPos, state.durationMs, true);
+      stepLyricsEngine(currentPos, 0.016, false);
     }
 
     function updateVolumeUi() {
@@ -2476,7 +2802,7 @@
       btn.className =
         `w-full text-left flex items-center gap-3 p-2.5 rounded-2xl border transition group ` +
         (isCurrentTrack
-          ? 'border-emerald-400/45 bg-emerald-500/15'
+          ? 'border-white/30 bg-white/10'
           : 'border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.07] hover:border-white/15');
 
       const thumb =
@@ -2491,7 +2817,7 @@
 
       const indexSpan = document.createElement('span');
       indexSpan.className = `w-5 text-center text-xs font-mono font-bold shrink-0 ${
-        isCurrentTrack ? 'text-emerald-400' : 'text-slate-500 group-hover:text-slate-300'
+        isCurrentTrack ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'
       }`;
       indexSpan.textContent = isCurrentTrack ? '▶' : indexLabel;
 
@@ -2508,7 +2834,7 @@
 
       const titleDiv = document.createElement('div');
       titleDiv.className = `text-sm font-bold truncate ${
-        isCurrentTrack ? 'text-emerald-300' : 'text-white group-hover:text-emerald-200'
+        isCurrentTrack ? 'text-white' : 'text-white group-hover:text-slate-200'
       }`;
       titleDiv.textContent = track.name || 'Nieznany utwór';
 
@@ -2584,23 +2910,18 @@
 
       const inactiveTabClass =
         'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition truncate';
+      const activeTabClass =
+        'py-2 px-2.5 rounded-xl text-xs font-bold bg-white/15 text-white border border-white/20 transition truncate';
 
-      dom.tabLyrics.className = isLyrics
-        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate'
-        : inactiveTabClass;
-
-      dom.tabQueue.className = isQueue
-        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition truncate'
-        : inactiveTabClass;
-
-      dom.tabPlaylist.className = isPlaylist
-        ? 'py-2 px-2.5 rounded-xl text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 transition truncate'
-        : inactiveTabClass;
+      dom.tabLyrics.className = isLyrics ? activeTabClass : inactiveTabClass;
+      dom.tabQueue.className = isQueue ? activeTabClass : inactiveTabClass;
+      dom.tabPlaylist.className = isPlaylist ? activeTabClass : inactiveTabClass;
 
       if (isLyrics) {
         dom.rightPanelBadge.textContent = 'LIVE LYRICS';
         dom.rightPanelSubtitle.textContent = 'Kliknij dowolny wers, aby przewinąć utwór do tego momentu';
-        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+        recomputeScrollTarget(state.lyrics.activeIndex);
+        stepLyricsEngine(getInterpolatedPositionMs(), 0.016, true);
       } else if (isQueue) {
         dom.rightPanelBadge.textContent = 'UP NEXT';
         dom.rightPanelSubtitle.textContent = 'Kliknij dowolny utwór, aby od razu go włączyć na antenie';
@@ -2612,10 +2933,11 @@
 
     /**
      * =========================================================================
-     * PODPIĘCIE ZDARZEŃ UI I PĘTLE CZASU
+     * PODPIĘCIE ZDARZEŃ UI I PĘTLE 120 FPS (REQUESTANIMATIONFRAME)
      * =========================================================================
      */
     function bindEvents() {
+      window.addEventListener('resize', resizeCanvases, { passive: true });
       dom.btnLogin.addEventListener('click', startPkceLogin);
 
       dom.btnRefreshToken.addEventListener('click', async () => {
@@ -2658,7 +2980,6 @@
         }
       });
 
-      // Przyciski transportu (główna konsoleta + Cinema Mode)
       dom.btnPlayPause.addEventListener('click', togglePlayPause);
       dom.cinemaBtnPlayPause.addEventListener('click', togglePlayPause);
 
@@ -2674,12 +2995,10 @@
       dom.btnRepeat.addEventListener('click', cycleRepeatMode);
       dom.cinemaBtnRepeat.addEventListener('click', cycleRepeatMode);
 
-      // Otwieranie i zamykanie pełnoekranowego trybu Cinema Mode
       dom.btnOpenCinema.addEventListener('click', openCinemaMode);
       dom.btnOpenCinemaFromDeck.addEventListener('click', openCinemaMode);
       dom.btnCloseCinema.addEventListener('click', closeCinemaMode);
 
-      // Skróty klawiszowe (F = pełny ekran tekstu, Esc = wyjście, Spacja = Play/Pause)
       window.addEventListener('keydown', (e) => {
         const tag = e.target?.tagName?.toLowerCase();
         if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
@@ -2697,7 +3016,6 @@
         }
       });
 
-      // Wykrywanie ręcznego przewijania tekstu przez użytkownika (panel boczny + Cinema Mode)
       const pauseAutoScrollTemporarily = () => {
         if (!state.lyrics.isSynced) return;
         state.lyrics.userScrolling = true;
@@ -2711,7 +3029,7 @@
           state.lyrics.userScrolling = false;
           dom.btnResumeAutoscroll.classList.add('hidden');
           dom.cinemaBtnResume.classList.add('hidden');
-          updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+          recomputeScrollTarget(state.lyrics.activeIndex);
         }, 4500);
       };
 
@@ -2724,19 +3042,18 @@
         state.lyrics.userScrolling = false;
         dom.btnResumeAutoscroll.classList.add('hidden');
         dom.cinemaBtnResume.classList.add('hidden');
-        updateAppleLyricsSync(getInterpolatedPositionMs(), true);
+        recomputeScrollTarget(state.lyrics.activeIndex);
       };
 
       dom.btnResumeAutoscroll.addEventListener('click', resumeAutoScrollNow);
       dom.cinemaBtnResume.addEventListener('click', resumeAutoScrollNow);
 
-      // Obsługa suwaków postępu (seek) w obu widokach
       const handleSeekPreview = (sliderEl) => {
         state.isSeeking = true;
         const ratio = Number(sliderEl.value) / 1000;
         const previewMs = ratio * (state.durationMs || 0);
-        updateTimeDisplay(previewMs, state.durationMs);
-        updateAppleLyricsSync(previewMs, false);
+        updateTimeDisplay(previewMs, state.durationMs, true);
+        stepLyricsEngine(previewMs, 0.016, false);
       };
 
       const handleSeekCommit = (sliderEl) => {
@@ -2757,7 +3074,6 @@
       dom.cinemaSeekSlider.addEventListener('mouseup', () => handleSeekCommit(dom.cinemaSeekSlider));
       dom.cinemaSeekSlider.addEventListener('touchend', () => handleSeekCommit(dom.cinemaSeekSlider));
 
-      // Głośność i wyciszenie (główna konsoleta + Cinema Mode)
       dom.volumeSlider.addEventListener('input', () => {
         setPlayerVolume(Number(dom.volumeSlider.value) / 100);
       });
@@ -2775,7 +3091,6 @@
         }
       });
 
-      // Zakładki i odświeżanie
       dom.tabLyrics.addEventListener('click', () => switchRightTab('lyrics'));
       dom.tabQueue.addEventListener('click', () => switchRightTab('queue'));
       dom.tabPlaylist.addEventListener('click', () => switchRightTab('playlist'));
@@ -2803,17 +3118,31 @@
       });
     }
 
-    function startLoops() {
-      if (state.progressTimer) clearInterval(state.progressTimer);
-      state.progressTimer = setInterval(() => {
-        if (!state.isSeeking && state.durationMs > 0) {
-          const currentPos = getInterpolatedPositionMs();
-          updateTimeDisplay(currentPos, state.durationMs);
-          if (state.isPlaying) {
-            updateAppleLyricsSync(currentPos, false);
-          }
+    /**
+     * Główna pętla 120 FPS (requestAnimationFrame)
+     */
+    function rafTick(nowPerf) {
+      const dtSec = state.lastRafTime ? (nowPerf - state.lastRafTime) / 1000 : 0.008;
+      state.lastRafTime = nowPerf;
+      const currentPos = getInterpolatedPositionMs();
+
+      stepVisualizers(currentPos, dtSec);
+
+      if (!state.isSeeking && state.durationMs > 0) {
+        updateTimeDisplay(currentPos, state.durationMs, false);
+        if (state.isPlaying || state.isCinemaOpen || state.activeRightTab === 'lyrics') {
+          stepLyricsEngine(currentPos, dtSec, false);
         }
-      }, 100);
+      }
+
+      state.rafId = requestAnimationFrame(rafTick);
+    }
+
+    function startLoops() {
+      resizeCanvases();
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      state.lastRafTime = performance.now();
+      state.rafId = requestAnimationFrame(rafTick);
 
       if (state.pollTimer) clearInterval(state.pollTimer);
       state.pollTimer = setInterval(async () => {

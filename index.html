@@ -39,6 +39,11 @@
     };
   </script>
   <style>
+    :root {
+      --album-accent-1: 59, 130, 246;
+      --album-accent-2: 168, 85, 247;
+    }
+
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #07090f;
@@ -46,6 +51,25 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Dynamiczne tło reagujące na kolory okładki albumu */
+    .album-ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(var(--album-accent-1), 0.22), transparent 48%),
+        radial-gradient(circle at 82% 25%, rgba(var(--album-accent-2), 0.18), transparent 52%),
+        radial-gradient(circle at 50% 90%, rgba(var(--album-accent-1), 0.12), transparent 55%),
+        #07090f;
+      transition: background 0.7s ease;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
     }
 
     /* Płynne przenikanie okładki (crossfade) bez kosztownych filtrów */
@@ -105,8 +129,9 @@
       height: 16px;
       width: 16px;
       border-radius: 9999px;
-      background: #e2e8f0;
-      border: 2px solid #0f172a;
+      background: rgb(var(--album-accent-1));
+      border: 2px solid #ffffff;
+      transition: background-color 0.4s ease;
     }
 
     input[type="range"].studio-slider::-moz-range-track {
@@ -119,8 +144,9 @@
       height: 16px;
       width: 16px;
       border-radius: 9999px;
-      background: #e2e8f0;
-      border: 2px solid #0f172a;
+      background: rgb(var(--album-accent-1));
+      border: 2px solid #ffffff;
+      transition: background-color 0.4s ease;
     }
 
     .custom-scroll::-webkit-scrollbar {
@@ -136,7 +162,7 @@
       border-radius: 9999px;
     }
 
-    /* Tekst piosenki w stylu Apple Music (płynne wypełnianie + lekkie powiększenie aktywnego wersu) */
+    /* Tekst piosenki — proste, czytelne podświetlenie śpiewanego wersu bez animacji liter */
     .live-lyrics-viewport {
       position: relative;
       scrollbar-width: none;
@@ -149,22 +175,18 @@
     }
 
     .live-lyric-line {
-      --lyric-progress: 0%;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.24;
-      color: rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.34);
       opacity: 0.34;
-      transform: scale(0.985);
-      transform-origin: left center;
-      transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
+      transition: opacity 0.18s ease, color 0.18s ease;
       user-select: none;
-      will-change: transform, opacity;
     }
 
     .live-lyric-line.is-near {
-      opacity: 0.56;
-      color: rgba(255, 255, 255, 0.52);
+      opacity: 0.58;
+      color: rgba(255, 255, 255, 0.62);
     }
 
     .live-lyric-line.is-past {
@@ -179,22 +201,17 @@
 
     .live-lyric-line.is-active {
       opacity: 1 !important;
-      transform: scale(1.02);
-      color: transparent;
-      background-image: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        #ffffff calc(var(--lyric-progress) - 8%),
-        rgba(255, 255, 255, 0.42) calc(var(--lyric-progress) + 12%),
-        rgba(255, 255, 255, 0.28) 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
+      color: #ffffff;
     }
 
     /* Pełny ekran bez animacji transform/blur, aby działał maksymalnie płynnie */
     #cinema-lyrics-modal {
       display: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(var(--album-accent-1), 0.24), transparent 50%),
+        radial-gradient(circle at 80% 35%, rgba(var(--album-accent-2), 0.2), transparent 52%),
+        #07090f;
+      transition: background 0.7s ease;
     }
     #cinema-lyrics-modal.is-open {
       display: flex;
@@ -210,16 +227,18 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#07090f] text-slate-100 selection:bg-white/20 selection:text-white">
+  <div id="album-ambient-backdrop" class="album-ambient-backdrop" aria-hidden="true"></div>
+
   <!-- =====================================================================
        TRYB PEŁNOEKRANOWY: ZJAVA.FM CINEMA MODE
        ===================================================================== -->
   <div
     id="cinema-lyrics-modal"
     aria-hidden="true"
-    class="fixed inset-0 z-50 bg-[#07090f] flex-col overflow-hidden"
+    class="fixed inset-0 z-50 flex-col overflow-hidden"
   >
     <!-- Górny pasek nawigacji Cinema Mode -->
-    <div class="max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4 border-b border-white/[0.06] shrink-0">
+    <div class="max-w-[1640px] w-full mx-auto px-5 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-4 border-b border-white/[0.08] shrink-0">
       <div class="flex items-center gap-3 flex-wrap">
         <span class="text-lg font-black tracking-tight text-white">zjava<span class="text-slate-300">.fm</span></span>
         <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-slate-200 border border-white/15">
@@ -250,9 +269,9 @@
       </div>
     </div>
 
-    <!-- Główna siatka Cinema Mode (oddzielne kolumny, zero nachodzenia na sterowanie i głośność) -->
+    <!-- Główna siatka Cinema Mode -->
     <div class="flex-1 min-h-0 max-w-[1640px] w-full mx-auto px-5 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch overflow-hidden">
-      <!-- LEWA KOLUMNA: Okładka z płynnym przejściem (crossfade), sterowanie i głośność -->
+      <!-- LEWA KOLUMNA: Okładka, sterowanie i głośność -->
       <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center space-y-5 max-w-md mx-auto lg:mx-0 w-full z-10 shrink-0">
         <div class="relative w-44 h-44 sm:w-64 sm:h-64 xl:w-80 xl:h-80 rounded-3xl overflow-hidden border border-white/15 bg-[#121622] shadow-2xl">
           <img
@@ -382,7 +401,7 @@
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: Tekst piosenki na pełnym ekranie (kończy się ~5 mm pod suwakiem głośności) -->
+      <!-- PRAWA KOLUMNA: Tekst piosenki na pełnym ekranie -->
       <div class="lg:col-span-7 min-h-0 flex flex-col justify-center overflow-hidden">
         <div class="cinema-lyrics-frame flex flex-col justify-center">
           <div
@@ -399,7 +418,7 @@
   </div>
 
   <!-- GÓRNY PASEK STUDIA RADIOWEGO -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]">
+  <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]/90">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marka zjava.fm + odznaka TOP 1 RADIO WORLDWIDE + ON AIR -->
@@ -513,13 +532,13 @@
   </header>
 
   <!-- CHOWANY BANER KOMUNIKATÓW / DIAGNOSTYKI -->
-  <div class="banner-wrapper max-w-[1440px] w-full mx-auto px-4 sm:px-6 collapsible-listening-drawer">
+  <div class="app-layer banner-wrapper max-w-[1440px] w-full mx-auto px-4 sm:px-6 collapsible-listening-drawer">
     <div>
       <div class="pt-4">
         <div
           id="status-banner"
           role="status"
-          class="rounded-2xl border border-white/10 bg-[#0e121d] px-4 py-3 text-xs sm:text-sm text-slate-200 flex items-start sm:items-center justify-between gap-3"
+          class="rounded-2xl border border-white/10 bg-[#0e121d]/90 px-4 py-3 text-xs sm:text-sm text-slate-200 flex items-start sm:items-center justify-between gap-3"
         >
           <div class="flex items-start sm:items-center gap-2.5">
             <span id="status-icon" class="mt-0.5 sm:mt-0 shrink-0 text-slate-400">
@@ -545,8 +564,8 @@
   </div>
 
   <!-- WYSZUKIWARKA DOWOLNEJ PIOSENKI -->
-  <section class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
-    <div class="rounded-2xl border border-white/10 bg-[#0e121d] p-3.5 sm:p-4 shadow-lg">
+  <section class="app-layer max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-2xl border border-white/10 bg-[#0e121d]/90 p-3.5 sm:p-4 shadow-lg">
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -589,9 +608,9 @@
   </section>
 
   <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA STUDIA -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <main class="app-layer flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
     <!-- LEWA / ŚRODKOWA KONSOLETA NADAWCZA (7 z 12 kolumn na XL) -->
-    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d] p-5 sm:p-7 shadow-xl">
+    <section class="xl:col-span-7 rounded-3xl border border-white/10 bg-[#0e121d]/90 p-5 sm:p-7 shadow-xl">
       <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400 mb-6 pb-3 border-b border-white/[0.06]">
         <div class="flex items-center gap-2">
           <span class="text-slate-400">●</span>
@@ -784,7 +803,7 @@
     </section>
 
     <!-- PRAWY PANEL: TEKST PIOSENKI ORAZ KOLEJKA (5 z 12 kolumn na XL) -->
-    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d] p-5 shadow-xl flex flex-col">
+    <aside class="xl:col-span-5 rounded-3xl border border-white/10 bg-[#0e121d]/90 p-5 shadow-xl flex flex-col">
       <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
@@ -879,7 +898,7 @@
     </aside>
   </main>
 
-  <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05]">
+  <footer class="app-layer max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05]">
     <span>zjava.fm • TOP 1 RADIO WORLDWIDE • SAME BANGERY</span>
     <span>Skrót: <code class="text-slate-400">F</code> = pełny ekran tekstu • <code class="text-slate-400">Spacja</code> = Play/Pauza</span>
   </footer>
@@ -1041,9 +1060,55 @@
 
     /**
      * =========================================================================
-     * PŁYNNE PRZEJŚCIE OKŁADKI (CROSSFADE)
+     * DYNAMICZNE TŁO Z KOLORÓW OKŁADKI + PŁYNNE PRZEJŚCIE OKŁADKI
      * =========================================================================
      */
+    function setDynamicBackdropFromUrl(coverUrl) {
+      if (!coverUrl || coverUrl.includes('placehold.co')) return;
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 24;
+          canvas.height = 24;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.drawImage(probe, 0, 0, 24, 24);
+          const data = ctx.getImageData(0, 0, 24, 24).data;
+
+          let r1 = 59, g1 = 130, b1 = 246;
+          let r2 = 168, g2 = 85, b2 = 247;
+          let bestSat1 = -1;
+          let bestSat2 = -1;
+
+          for (let i = 0; i < data.length; i += 16) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const sat = max === 0 ? 0 : (max - min) / max;
+            const lum = (r + g + b) / 3;
+
+            if (lum > 28 && lum < 235 && sat > bestSat1) {
+              bestSat2 = bestSat1;
+              r2 = r1; g2 = g1; b2 = b1;
+              bestSat1 = sat;
+              r1 = r; g1 = g; b1 = b;
+            } else if (lum > 28 && lum < 235 && sat > bestSat2) {
+              bestSat2 = sat;
+              r2 = r; g2 = g; b2 = b;
+            }
+          }
+
+          document.documentElement.style.setProperty('--album-accent-1', `${r1}, ${g1}, ${b1}`);
+          document.documentElement.style.setProperty('--album-accent-2', `${r2}, ${g2}, ${b2}`);
+        } catch {}
+      };
+      probe.src = coverUrl;
+    }
+
     function crossfadeCoverPair(imgA, imgB, slotKey, newUrl) {
       if (!newUrl) return;
       const useA = slotKey === 'a';
@@ -1066,6 +1131,7 @@
     function applyCoverCrossfade(coverUrl) {
       if (!coverUrl || coverUrl === state.coverCrossfade.lastDeckUrl) return;
       state.coverCrossfade.lastDeckUrl = coverUrl;
+      setDynamicBackdropFromUrl(coverUrl);
 
       crossfadeCoverPair(
         dom.trackCoverA,
@@ -1113,7 +1179,7 @@
       } else if (type === 'warning') {
         dom.statusBanner.className += 'border-amber-500/35 bg-amber-500/10 text-amber-100';
       } else {
-        dom.statusBanner.className += 'border-white/10 bg-[#0e121d] text-slate-200';
+        dom.statusBanner.className += 'border-white/10 bg-[#0e121d]/90 text-slate-200';
       }
 
       dom.statusMessage.innerHTML = htmlMessage;
@@ -1178,7 +1244,7 @@
 
     /**
      * =========================================================================
-     * SILNIK TEKSTÓW PIOSENEK (APPLE MUSIC STYLE)
+     * SILNIK TEKSTÓW PIOSENEK (PODŚWIETLENIE AKTYWNEGO WERSU + SEEK PO KLIKNIĘCIU)
      * =========================================================================
      */
     function cleanTrackQuery(str) {
@@ -1383,11 +1449,15 @@
 
         if (state.lyrics.isSynced && line.timeMs >= 0) {
           lineEl.title = `Przewiń do ${formatMs(line.timeMs)}`;
-          lineEl.addEventListener('click', () => {
+          lineEl.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (state.lyrics.userScrollTimeout) clearTimeout(state.lyrics.userScrollTimeout);
             state.lyrics.userScrolling = false;
             dom.btnResumeAutoscroll.classList.add('hidden');
             dom.cinemaBtnResume.classList.add('hidden');
             seekToPosition(line.timeMs);
+            state.lyrics.activeIndex = -1;
             stepLyricsEngine(line.timeMs, true);
           });
         }
@@ -1429,36 +1499,9 @@
       });
     }
 
-    function updateActiveLyricFillProgress(foundIdx, effectiveMs) {
-      if (foundIdx < 0 || !state.lyrics.isSynced) return;
-      const lines = state.lyrics.lines;
-      const currentLine = lines[foundIdx];
-      if (!currentLine || currentLine.isInstrumental) return;
-
-      const nextLine = lines[foundIdx + 1];
-      const endMs = nextLine
-        ? Math.max(currentLine.timeMs + 800, nextLine.timeMs)
-        : Math.max(currentLine.timeMs + 2500, state.durationMs || currentLine.timeMs + 4000);
-
-      const span = Math.max(500, endMs - currentLine.timeMs);
-      const rawPct = ((effectiveMs - currentLine.timeMs) / span) * 100;
-      const clampedPct = Math.max(0, Math.min(100, Math.round(rawPct)));
-      const propVal = `${clampedPct}%`;
-
-      const panelActiveEl = dom.lyricsScrollContainer.children?.[foundIdx];
-      if (panelActiveEl) panelActiveEl.style.setProperty('--lyric-progress', propVal);
-
-      const cinemaActiveEl = dom.cinemaLyricsContainer.children?.[foundIdx];
-      if (cinemaActiveEl) cinemaActiveEl.style.setProperty('--lyric-progress', propVal);
-    }
-
     function applyActiveClassesToContainer(container, foundIdx, prevIdx) {
       const children = container.children;
       if (!children || children.length === 0) return;
-
-      if (prevIdx >= 0 && children[prevIdx]) {
-        children[prevIdx].style.setProperty('--lyric-progress', '100%');
-      }
 
       const start = Math.max(0, Math.min(prevIdx, foundIdx) - 2);
       const end = Math.min(children.length - 1, Math.max(prevIdx, foundIdx) + 2);
@@ -1500,8 +1543,6 @@
       } else if (forceScroll) {
         scrollActiveLyricIntoView(foundIdx, true);
       }
-
-      updateActiveLyricFillProgress(foundIdx, effectiveMs);
     }
 
     /**
@@ -2196,15 +2237,21 @@
     }
 
     async function seekToPosition(newPositionMs) {
+      const maxDur = state.durationMs || state.currentTrack?.duration_ms || 0;
+      const clamped = Math.max(0, maxDur > 0 ? Math.min(Math.round(newPositionMs), maxDur) : Math.round(newPositionMs));
+
+      state.positionMs = clamped;
+      state.lastPositionUpdatePerf = performance.now();
+      state.lastFormattedSec = -1;
+      updateTimeDisplay(clamped, maxDur, true);
+
       try {
-        const clamped = Math.max(0, Math.min(Math.round(newPositionMs), state.durationMs || Number.MAX_SAFE_INTEGER));
-        const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
-        await spotifyApi(`/me/player/seek?position_ms=${clamped}${queryDevice}`, { method: 'PUT' });
-        state.positionMs = clamped;
-        state.lastPositionUpdatePerf = performance.now();
-        state.lastFormattedSec = -1;
-        updateTimeDisplay(clamped, state.durationMs, true);
-        stepLyricsEngine(clamped, true);
+        if (state.player && state.deviceId) {
+          await state.player.seek(clamped);
+        } else if (state.accessToken) {
+          const queryDevice = state.deviceId ? `?device_id=${encodeURIComponent(state.deviceId)}` : '';
+          await spotifyApi(`/me/player/seek?position_ms=${clamped}${queryDevice}`, { method: 'PUT' });
+        }
       } catch (err) {
         showBanner(`Nie udało się przewinąć utworu: <strong>${err.message}</strong>`, 'error');
       }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zjava.fm — TOP 1 RADIO WORLDWIDE • SAME BANGERY</title>
   <meta name="theme-color" content="#06080e" />
-  <meta name="description" content="zjava.fm — radio na Spotify z tekstami na żywo, playlistami i statystykami słuchacza." />
+  <meta name="description" content="zjava.fm — radio na Spotify z tekstami na żywo, tłumaczeniem, playlistami i statystykami słuchacza." />
   <link rel="preconnect" href="https://api.spotify.com" crossorigin />
   <link rel="preconnect" href="https://sdk.scdn.co" crossorigin />
   <link rel="dns-prefetch" href="https://i.scdn.co" />
@@ -63,18 +63,6 @@
             lyricPulse: {
               '0%, 100%': { transform: 'translateX(8px) scale(1.03)' },
               '50%': { transform: 'translateX(12px) scale(1.06)' },
-            },
-            ledBreathingSlow: {
-              '0%, 100%': {
-                opacity: '0.16',
-                transform: 'scale(0.76)',
-                filter: 'brightness(0.55) saturate(0.85)'
-              },
-              '50%': {
-                opacity: '1',
-                transform: 'scale(1.34)',
-                filter: 'brightness(1.6) saturate(1.35)'
-              }
             }
           },
           animation: {
@@ -88,8 +76,7 @@
             btnBounce: 'btnBounce 0.36s cubic-bezier(.22,1,.36,1)',
             btnNudgeLeft: 'btnNudgeLeft 0.34s cubic-bezier(.22,1,.36,1)',
             ambientOrbFloat: 'ambientOrbFloat 16s ease-in-out infinite',
-            lyricPulse: 'lyricPulse 2.4s ease-in-out infinite',
-            ledBreathingSlow: 'ledBreathingSlow 3.8s ease-in-out infinite'
+            lyricPulse: 'lyricPulse 2.4s ease-in-out infinite'
           }
         }
       }
@@ -177,31 +164,26 @@
       z-index: 5;
     }
 
-    /* Zakręcony łańcuch świąteczny oplatający pasek górny (1-31 grudnia) */
-    #xmas-coiled-wrap {
+    /* Puszysty świąteczny łańcuch iglasty oplatający górny pasek (1-31 grudnia) */
+    #xmas-tinsel-overlay {
       display: none;
-      position: relative;
-      width: 100%;
-      height: 42px;
-      margin-top: -12px;
-      margin-bottom: -4px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 76px;
       pointer-events: none;
       overflow: visible;
+      z-index: 25;
     }
-    body.is-christmas #xmas-coiled-wrap {
+    body.is-christmas #xmas-tinsel-overlay {
       display: block;
     }
 
-    #xmas-coiled-svg {
+    #xmas-tinsel-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-    }
-
-    .xmas-led-dot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: ledBreathingSlow 3.8s ease-in-out infinite;
     }
 
     .deck-surface {
@@ -369,19 +351,32 @@
       letter-spacing: -0.02em;
       line-height: 1.28;
       color: rgba(255, 255, 255, 0.35);
-      opacity: 0.4;
+      opacity: 0.44;
       transition: opacity 0.25s ease, color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
       user-select: none;
     }
 
+    .live-lyric-line .lyric-tr {
+      display: block;
+      margin-top: 0.24rem;
+      font-size: 0.74em;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: rgba(248, 250, 252, 0.62);
+    }
+
+    body.hide-translations .live-lyric-line .lyric-tr {
+      display: none;
+    }
+
     .live-lyric-line.is-near {
-      opacity: 0.68;
-      color: rgba(255, 255, 255, 0.74);
+      opacity: 0.72;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .live-lyric-line.is-past {
-      opacity: 0.3;
-      color: rgba(255, 255, 255, 0.42);
+      opacity: 0.32;
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .live-lyric-line:hover {
@@ -398,10 +393,19 @@
         0 0 54px rgba(var(--album-accent-2), 0.45);
     }
 
+    .live-lyric-line.is-active .lyric-tr {
+      color: rgb(var(--album-accent-2));
+      text-shadow: none;
+    }
+
     #cinema-lyrics-container .live-lyric-line {
-      font-size: clamp(1.55rem, 3.2vw, 2.85rem);
-      line-height: 1.24;
+      font-size: clamp(1.55rem, 3.1vw, 2.75rem);
+      line-height: 1.22;
       font-weight: 900;
+    }
+    #cinema-lyrics-container .live-lyric-line .lyric-tr {
+      font-size: clamp(0.95rem, 1.55vw, 1.35rem);
+      margin-top: 0.35rem;
     }
     #cinema-lyrics-container .live-lyric-line.is-active {
       animation: lyricPulse 2.4s ease-in-out infinite;
@@ -507,7 +511,7 @@
       <div class="flex items-center gap-3">
         <span class="text-lg font-black tracking-tight text-white">zjava<span style="color: rgb(var(--album-accent-2));">.fm</span></span>
         <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-white/10 text-slate-100 border border-white/15">
-          PEŁNY EKRAN • TEKST
+          PEŁNY EKRAN • TEKST + TŁUMACZENIE
         </span>
       </div>
       <div class="flex items-center gap-2.5">
@@ -573,11 +577,16 @@
     </div>
   </div>
 
-  <!-- GÓRNY PASEK NAWIGACJI + ZAKRĘCONY ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
+  <!-- GÓRNY PASEK NAWIGACJI + PUSZYSTY ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
   <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/90 backdrop-blur-md">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- Graficzny puszysty łańcuch choinkowy z lampkami LED oplatający górny pasek -->
+    <div id="xmas-tinsel-overlay" aria-hidden="true">
+      <svg id="xmas-tinsel-svg" viewBox="0 0 1440 84" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 flex-wrap">
-        <button id="btn-top-activity" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1.5 anim-btn">
+        <button id="btn-top-activity" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1.5 anim-btn">
           <span>•</span>
           <span>Aktywność</span>
         </button>
@@ -599,7 +608,7 @@
           </div>
         </div>
 
-        <div id="on-air-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-500/35 bg-rose-950/35 text-xs font-bold text-rose-200">
+        <div id="on-air-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-500/35 bg-rose-950/45 text-xs font-bold text-rose-200">
           <span id="on-air-dot" class="w-2 h-2 rounded-full bg-rose-400"></span>
           <span id="on-air-text">ON AIR • LIVE</span>
           <span id="eq-bars" class="hidden items-end gap-[2px] h-3 ml-0.5">
@@ -611,7 +620,7 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <div id="user-info-pill" class="hidden items-center gap-2 px-3 py-1 rounded-xl bg-[#111522] border border-white/15 text-xs">
+        <div id="user-info-pill" class="hidden items-center gap-2 px-3 py-1 rounded-xl bg-[#111522]/90 border border-white/15 text-xs">
           <img id="user-avatar" src="https://placehold.co/32x32/131724/cbd5e1?text=K" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20" />
           <div class="leading-tight">
             <div id="user-name" class="font-bold text-white uppercase">KRIS</div>
@@ -619,7 +628,7 @@
           </div>
         </div>
 
-        <div id="streak-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs font-extrabold text-amber-200 select-none anim-btn">
+        <div id="streak-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs font-extrabold text-amber-200 select-none anim-btn">
           <span class="text-sm leading-none animate-tiktokFlame" aria-hidden="true">🔥</span>
           <span id="streak-days-count" class="tabular-nums text-white">1</span>
           <span class="text-[10px] uppercase tracking-wider text-amber-300">STREAK</span>
@@ -634,15 +643,10 @@
         </button>
       </div>
     </div>
-
-    <!-- Zakręcony łańcuch świąteczny z lampkami LED o powolnym efekcie oddychania (1-31 grudnia) -->
-    <div id="xmas-coiled-wrap" aria-hidden="true">
-      <svg id="xmas-coiled-svg" viewBox="0 0 1400 48" preserveAspectRatio="none"></svg>
-    </div>
   </header>
 
   <!-- PASEK WYSZUKIWANIA -->
-  <section class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3.5">
+  <section class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-4">
     <div class="deck-surface rounded-2xl p-2.5 sm:p-3">
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1">
@@ -838,7 +842,7 @@
             <span id="skip-count" class="font-extrabold text-rose-300 tabular-nums">0</span>
           </div>
 
-          <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn">
+          <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
             Tłumaczenie: <span id="translation-state-label">wł.</span>
           </button>
 
@@ -853,11 +857,11 @@
       </div>
     </section>
 
-    <!-- 2. PRAWY GÓRNY: TEKST PIOSENKI — BEZ PUDEŁKA TŁA -->
+    <!-- 2. PRAWY GÓRNY: TEKST PIOSENKI + TŁUMACZENIE -->
     <section class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[410px]">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS + PL</span>
           <h2 class="text-lg font-black tracking-tight text-white">TEKST PIOSENKI</h2>
         </div>
         <button id="btn-resume-autoscroll" type="button" class="hidden px-3 py-1 rounded-xl accent-pill-btn text-xs font-bold anim-btn">
@@ -867,7 +871,7 @@
 
       <div id="lyrics-scroll-container" class="live-lyrics-viewport flex-1 max-h-[340px] py-20 px-1 space-y-4 text-center">
         <div class="py-12 text-sm text-slate-300/80 font-medium">
-          Włącz dowolny utwór na Spotify, aby wyświetlić tekst na żywo.
+          Włącz dowolny utwór na Spotify, aby wyświetlić tekst i tłumaczenie na żywo.
         </div>
       </div>
     </section>
@@ -981,7 +985,8 @@
         expiresAt: 'zjava_fm_expires_at',
         verifier: 'zjava_fm_pkce_verifier',
         authState: 'zjava_fm_pkce_state',
-        stats: 'zjava_fm_stats_v2'
+        stats: 'zjava_fm_stats_v2',
+        trCache: 'zjava_fm_tr_cache_v1'
       }
     };
 
@@ -1004,6 +1009,7 @@
       lastPosPerf: performance.now(),
       isSeeking: false,
       currentTrack: null,
+      releaseCache: {},
       activePlaylistUri: '',
       activePlaylistName: '',
       userPlaylists: [],
@@ -1041,84 +1047,150 @@
       return new Date().getMonth() === 11; // 1.12 - 31.12
     }
 
+    // Graficzny puszysty łańcuch choinkowy z igiełkami + wielokolorowymi diodami LED oddychającymi powoli
     function initChristmasGarlandAndSnow() {
       const active = isDecemberPeriod();
       document.body.classList.toggle('is-christmas', active);
       if (!active) return;
 
-      const svg = document.getElementById('xmas-coiled-svg');
+      const svg = document.getElementById('xmas-tinsel-svg');
       const ns = 'http://www.w3.org/2000/svg';
       svg.innerHTML = '';
 
-      // Zakręcony, falujący przewód girlandy oplatający pasek górny
-      const wirePath = document.createElementNS(ns, 'path');
-      const dStr = [
-        'M 0 18',
-        'C 95 2, 165 40, 260 16',
-        'S 430 0, 520 26',
-        'S 690 4, 785 20',
-        'S 965 38, 1065 14',
-        'S 1245 2, 1400 22'
-      ].join(' ');
-      wirePath.setAttribute('d', dStr);
-      wirePath.setAttribute('fill', 'none');
-      wirePath.setAttribute('stroke', 'rgba(34, 197, 94, 0.52)');
-      wirePath.setAttribute('stroke-width', '2.5');
-      wirePath.setAttribute('stroke-dasharray', '7 4');
-      svg.appendChild(wirePath);
+      // Definicje filtrów poświaty (glow) dla lampek jak na zdjęciu
+      const defs = document.createElementNS(ns, 'defs');
+      defs.innerHTML = `
+        <filter id="ledGlowFilter" x="-150%" y="-150%" width="400%" height="400%">
+          <feGaussianBlur stdDeviation="4.5" result="blur1"/>
+          <feGaussianBlur stdDeviation="9" result="blur2"/>
+          <feMerge>
+            <feMergeNode in="blur2"/>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      `;
+      svg.appendChild(defs);
 
-      // Druga krzyżująca się pętla łańcucha ("owinięcie")
-      const coilPath = document.createElementNS(ns, 'path');
-      const coilStr = [
-        'M 30 28',
-        'C 120 42, 190 4, 290 26',
-        'S 460 38, 560 12',
-        'S 730 34, 835 12',
-        'S 1015 4, 1115 28',
-        'S 1290 36, 1390 12'
-      ].join(' ');
-      coilPath.setAttribute('d', coilStr);
-      coilPath.setAttribute('fill', 'none');
-      coilPath.setAttribute('stroke', 'rgba(250, 204, 21, 0.25)');
-      coilPath.setAttribute('stroke-width', '1.6');
-      svg.appendChild(coilPath);
+      // Puszysta girlanda choinkowa biegnąca zakręconą falą wokół górnego paska
+      const tinselGroup = document.createElementNS(ns, 'g');
+      const bulbsGroup = document.createElementNS(ns, 'g');
+      svg.appendChild(tinselGroup);
+      svg.appendChild(bulbsGroup);
 
-      const ledPalette = ['#ff3b5c', '#22e584', '#38bdf8', '#facc15', '#f472b6'];
-      const totalBulbs = 44;
+      // Dwa przeplatające się pasma girlandy (główne i drugie zawinięcie)
+      const strands = [
+        { amp: 18, freq: 6.5, baseY: 36, phase: 0, needles: 230 },
+        { amp: 14, freq: 8.5, baseY: 42, phase: 1.8, needles: 160 }
+      ];
 
-      for (let i = 0; i < totalBulbs; i++) {
-        const t = i / (totalBulbs - 1);
-        const x = 16 + t * 1368;
-        // Zakręcona fala z efektem oplatającej spirali
-        const primaryWave = Math.sin(t * Math.PI * 11) * 11;
-        const secondaryCoil = Math.cos(t * Math.PI * 22) * 4.5;
-        const y = 21 + primaryWave + secondaryCoil;
+      strands.forEach((st, sIdx) => {
+        let d = '';
+        for (let i = 0; i <= 140; i++) {
+          const t = i / 140;
+          const x = t * 1440;
+          const y = st.baseY + Math.sin(t * Math.PI * st.freq + st.phase) * st.amp;
+          d += (i === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
 
-        const color = ledPalette[i % ledPalette.length];
+        // Rdzeń łańcucha
+        const core = document.createElementNS(ns, 'path');
+        core.setAttribute('d', d);
+        core.setAttribute('fill', 'none');
+        core.setAttribute('stroke', sIdx === 0 ? '#064e3b' : '#065f46');
+        core.setAttribute('stroke-width', sIdx === 0 ? '7' : '5');
+        core.setAttribute('stroke-linecap', 'round');
+        core.setAttribute('opacity', '0.92');
+        tinselGroup.appendChild(core);
 
-        // Oprawka żarówki na przewodzie
-        const cap = document.createElementNS(ns, 'rect');
-        cap.setAttribute('x', String(x - 2));
-        cap.setAttribute('y', String(y - 6));
-        cap.setAttribute('width', '4');
-        cap.setAttribute('height', '3');
-        cap.setAttribute('rx', '1');
-        cap.setAttribute('fill', '#334155');
-        svg.appendChild(cap);
+        // Puszyste igiełki łańcucha choinkowego
+        for (let n = 0; n < st.needles; n++) {
+          const t = n / st.needles;
+          const x = t * 1440;
+          const y = st.baseY + Math.sin(t * Math.PI * st.freq + st.phase) * st.amp;
+          const angle = (n * 47) % 360;
+          const len = sIdx === 0 ? 11 : 8.5;
+          const rad = (angle * Math.PI) / 180;
+          const x2 = x + Math.cos(rad) * len;
+          const y2 = y + Math.sin(rad) * len;
 
-        // Dioda LED z powolnym efektem oddychania (breathing effect)
+          const needle = document.createElementNS(ns, 'line');
+          needle.setAttribute('x1', x.toFixed(1));
+          needle.setAttribute('y1', y.toFixed(1));
+          needle.setAttribute('x2', x2.toFixed(1));
+          needle.setAttribute('y2', y2.toFixed(1));
+          needle.setAttribute('stroke', n % 3 === 0 ? '#10b981' : (n % 2 === 0 ? '#059669' : '#34d399'));
+          needle.setAttribute('stroke-width', '1.8');
+          needle.setAttribute('stroke-linecap', 'round');
+          needle.setAttribute('opacity', '0.88');
+          tinselGroup.appendChild(needle);
+        }
+      });
+
+      // Kolorowe lampki LED jak na zdjęciu: czerwony, zielony, niebieski, żółty
+      const ledColors = [
+        { core: '#ff4d6d', halo: '#ef4444' },
+        { core: '#4ade80', halo: '#22c55e' },
+        { core: '#60a5fa', halo: '#3b82f6' },
+        { core: '#fde047', halo: '#eab308' }
+      ];
+
+      const ledElements = [];
+      const ledCount = 38;
+      for (let i = 0; i < ledCount; i++) {
+        const t = (i + 0.5) / ledCount;
+        const x = t * 1440;
+        const strand = i % 3 === 0 ? strands[1] : strands[0];
+        const y = strand.baseY + Math.sin(t * Math.PI * strand.freq + strand.phase) * strand.amp + (i % 2 === 0 ? 4 : -4);
+        const col = ledColors[i % ledColors.length];
+
+        // Zewnętrzna poświata (halo)
+        const halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('cx', x.toFixed(1));
+        halo.setAttribute('cy', y.toFixed(1));
+        halo.setAttribute('r', '10');
+        halo.setAttribute('fill', col.halo);
+        halo.setAttribute('filter', 'url(#ledGlowFilter)');
+        bulbsGroup.appendChild(halo);
+
+        // Rdzeń diody LED
         const bulb = document.createElementNS(ns, 'circle');
-        bulb.setAttribute('cx', String(x));
-        bulb.setAttribute('cy', String(y));
-        bulb.setAttribute('r', i % 3 === 0 ? '4.8' : '3.9');
-        bulb.setAttribute('fill', color);
-        bulb.classList.add('xmas-led-dot');
-        // Powolny breathing effect z przesunięciem fazowym
-        bulb.style.animationDuration = `${3.6 + (i % 5) * 0.45}s`;
-        bulb.style.animationDelay = `${-((i % 6) * 0.65)}s`;
-        bulb.style.filter = `drop-shadow(0 0 7px ${color})`;
-        svg.appendChild(bulb);
+        bulb.setAttribute('cx', x.toFixed(1));
+        bulb.setAttribute('cy', y.toFixed(1));
+        bulb.setAttribute('r', '4.2');
+        bulb.setAttribute('fill', col.core);
+        bulb.setAttribute('stroke', '#ffffff');
+        bulb.setAttribute('stroke-width', '0.8');
+        bulbsGroup.appendChild(bulb);
+
+        ledElements.push({
+          halo,
+          bulb,
+          phase: (i % 4) * (Math.PI / 2), // 4 grupy oddychające na zmianę
+          speed: 0.0017 // powolny efekt oddychania (~3.7s pełny cykl)
+        });
       }
+
+      // Płynna pętla requestAnimationFrame gwarantująca powolne oddychanie LED-ów
+      function animateLeds(now) {
+        for (const item of ledElements) {
+          // Fala sinusoidalna od 0 do 1
+          const breath = 0.5 + 0.5 * Math.sin(now * item.speed + item.phase);
+          const eased = breath * breath * (3 - 2 * breath); // smoothstep
+
+          const bulbOpacity = 0.18 + eased * 0.82;
+          const haloOpacity = 0.06 + eased * 0.78;
+          const radius = 3.1 + eased * 2.1;
+          const haloRadius = 6 + eased * 8.5;
+
+          item.bulb.setAttribute('opacity', bulbOpacity.toFixed(3));
+          item.bulb.setAttribute('r', radius.toFixed(2));
+          item.halo.setAttribute('opacity', haloOpacity.toFixed(3));
+          item.halo.setAttribute('r', haloRadius.toFixed(2));
+        }
+        requestAnimationFrame(animateLeds);
+      }
+      requestAnimationFrame(animateLeds);
 
       // Lekki spadający śnieg z góry strony na dół
       const canvas = document.getElementById('snow-canvas');
@@ -1298,9 +1370,39 @@
 
     function formatReleasePolish(dateStr) {
       if (!dateStr) return 'Wydano: —';
-      const parts = dateStr.split('-');
+      const parts = String(dateStr).split('-');
       if (parts.length === 3) return `Wydano: ${parts[2]}.${parts[1]}.${parts[0]}`;
+      if (parts.length === 2) return `Wydano: ${parts[1]}.${parts[0]}`;
       return `Wydano: ${dateStr}`;
+    }
+
+    // Dociąganie daty wydania utworu z REST API (bo Web Playback SDK jej nie wysyła)
+    async function resolveReleaseDateForTrack(track) {
+      if (!track) return;
+      const directDate = track.album?.release_date;
+      if (directDate) {
+        document.getElementById('track-release-pill').textContent = formatReleasePolish(directDate);
+        return;
+      }
+
+      const trackId = track.id || (track.uri && track.uri.split(':').pop());
+      if (!trackId) return;
+
+      if (state.releaseCache[trackId]) {
+        document.getElementById('track-release-pill').textContent = formatReleasePolish(state.releaseCache[trackId]);
+        return;
+      }
+
+      try {
+        const fullTrack = await spotifyApi(`/tracks/${encodeURIComponent(trackId)}`);
+        const rel = fullTrack?.album?.release_date;
+        if (rel) {
+          state.releaseCache[trackId] = rel;
+          if (state.currentTrack?.id === track.id || state.currentTrack?.uri === track.uri) {
+            document.getElementById('track-release-pill').textContent = formatReleasePolish(rel);
+          }
+        }
+      } catch {}
     }
 
     function renderTrackUI(track) {
@@ -1310,18 +1412,18 @@
       const artists = (track.artists || []).map(a => a.name).join(', ') || 'Nieznany wykonawca';
       const albumName = track.album?.name || '—';
       const cover = track.album?.images?.[0]?.url || 'https://placehold.co/512x512/131724/cbd5e1?text=zjava.fm';
-      const releaseText = formatReleasePolish(track.album?.release_date);
 
       document.getElementById('track-title').textContent = track.name || 'Nieznany utwór';
       document.getElementById('track-artist').textContent = artists;
       document.getElementById('track-album').textContent = `Album: ${albumName}`;
-      document.getElementById('track-release-pill').textContent = releaseText;
+      document.getElementById('track-release-pill').textContent = formatReleasePolish(track.album?.release_date);
 
       document.getElementById('cinema-title').textContent = track.name || 'Nieznany utwór';
       document.getElementById('cinema-artist').textContent = artists;
 
       document.getElementById('active-playlist-badge').textContent = state.activePlaylistName || 'Spotify';
       setCover(cover);
+      resolveReleaseDateForTrack(track);
       tryLoadAnimatedCanvas(track);
 
       const tStats = state.stats.perTrack[track.id] || { banger: 0, skip: 0 };
@@ -1457,6 +1559,14 @@
       }).join('');
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function parseLrc(lrc) {
       const lines = [];
       for (const raw of (lrc || '').split('\n')) {
@@ -1466,10 +1576,80 @@
           const sec = Number(match[2]);
           const ms = Number((match[3] || '0').padEnd(3, '0'));
           const text = match[4].trim();
-          if (text) lines.push({ timeMs: min * 60000 + sec * 1000 + ms, text });
+          if (text) lines.push({ timeMs: min * 60000 + sec * 1000 + ms, text, tr: '' });
         }
       }
       return lines;
+    }
+
+    function loadTrCache() {
+      try {
+        return JSON.parse(localStorage.getItem(CONFIG.keys.trCache) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTrCache(cache) {
+      try {
+        localStorage.setItem(CONFIG.keys.trCache, JSON.stringify(cache));
+      } catch {}
+    }
+
+    // Automatyczne tłumaczenie tekstu utworu na język polski
+    async function translateLyricsLinesToPolish(lines, trackKey) {
+      if (!lines || !lines.length) return;
+      const cache = loadTrCache();
+
+      if (Array.isArray(cache[trackKey]) && cache[trackKey].length === lines.length) {
+        lines.forEach((l, i) => { l.tr = cache[trackKey][i] || ''; });
+        updateRenderedTranslations();
+        return;
+      }
+
+      // Grupujemy wersy w paczki po ~15 linii oddzielone separatorem, aby przetłumaczyć szybko i płynnie
+      const chunkSize = 15;
+      for (let start = 0; start < lines.length; start += chunkSize) {
+        if (state.lyrics.key !== trackKey) return; // użytkownik zmienił utwór
+        const slice = lines.slice(start, start + chunkSize);
+        const joined = slice.map(x => x.text).join('\n');
+
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pl&dt=t&q=${encodeURIComponent(joined)}`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const fullTranslated = (data?.[0] || []).map(part => part?.[0] || '').join('');
+          const splitTr = fullTranslated.split('\n');
+
+          slice.forEach((lineObj, idx) => {
+            const candidate = (splitTr[idx] || '').trim();
+            if (candidate && candidate.toLowerCase() !== lineObj.text.toLowerCase()) {
+              lineObj.tr = candidate;
+            }
+          });
+          updateRenderedTranslations();
+        } catch {}
+      }
+
+      if (state.lyrics.key === trackKey) {
+        cache[trackKey] = lines.map(l => l.tr || '');
+        saveTrCache(cache);
+      }
+    }
+
+    function updateRenderedTranslations() {
+      [document.getElementById('lyrics-scroll-container'), document.getElementById('cinema-lyrics-container')].forEach(container => {
+        if (!container) return;
+        container.querySelectorAll('.live-lyric-line').forEach(el => {
+          const idx = Number(el.dataset.idx);
+          const line = state.lyrics.lines[idx];
+          const trSpan = el.querySelector('.lyric-tr');
+          if (line && trSpan) {
+            trSpan.textContent = line.tr || '';
+          }
+        });
+      });
     }
 
     async function loadLyricsForTrack(title, artist) {
@@ -1482,8 +1662,8 @@
 
       const box = document.getElementById('lyrics-scroll-container');
       const cinBox = document.getElementById('cinema-lyrics-container');
-      box.innerHTML = `<div class="py-12 text-xs text-slate-300">Ładowanie tekstu dla <strong>${title}</strong>...</div>`;
-      cinBox.innerHTML = `<div class="py-20 text-center text-2xl text-slate-300 font-bold">Ładowanie tekstu dla <strong>${title}</strong>...</div>`;
+      box.innerHTML = `<div class="py-12 text-xs text-slate-300">Ładowanie tekstu i tłumaczenia dla <strong>${escapeHtml(title)}</strong>...</div>`;
+      cinBox.innerHTML = `<div class="py-20 text-center text-2xl text-slate-300 font-bold">Ładowanie tekstu i tłumaczenia dla <strong>${escapeHtml(title)}</strong>...</div>`;
 
       try {
         const firstArtist = artist.split(',')[0].trim();
@@ -1498,13 +1678,17 @@
         } else if (data.plainLyrics) {
           state.lyrics.lines = data.plainLyrics.split('\n').map(t => t.trim()).filter(Boolean).map((text, idx) => ({
             timeMs: idx * 4500,
-            text
+            text,
+            tr: ''
           }));
           state.lyrics.synced = false;
         }
       } catch {}
 
       renderLyricsContainers();
+      if (state.lyrics.lines.length > 0) {
+        translateLyricsLinesToPolish(state.lyrics.lines, key);
+      }
     }
 
     function renderLyricsContainers() {
@@ -1524,7 +1708,8 @@
           data-ms="${line.timeMs}"
           class="live-lyric-line cursor-pointer text-base sm:text-xl px-2"
         >
-          ${line.text}
+          <span>${escapeHtml(line.text)}</span>
+          <span class="lyric-tr">${escapeHtml(line.tr || '')}</span>
         </div>
       `).join('');
 
@@ -1877,8 +2062,8 @@
           >
             <img src="${img}" alt="" class="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-extrabold text-white truncate">${pl.name || 'Playlista'}</div>
-              <div class="text-[11px] text-slate-400 truncate">${count !== '' ? `${count} utworów` : (pl.owner?.display_name || '')}</div>
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(pl.name || 'Playlista')}</div>
+              <div class="text-[11px] text-slate-400 truncate">${count !== '' ? `${count} utworów` : escapeHtml(pl.owner?.display_name || '')}</div>
             </div>
           </button>
         `;
@@ -1929,8 +2114,8 @@
                 <span class="text-[11px] font-mono text-slate-400 w-5 text-right shrink-0">${idx + 1}</span>
                 <img src="${img}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
                 <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">${t.name}</div>
-                  <div class="text-[11px] text-slate-400 truncate">${artists}</div>
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(artists)}</div>
                 </div>
               </div>
               <span class="text-[11px] font-mono text-slate-400 shrink-0">${fmtTime(t.duration_ms)}</span>
@@ -1948,7 +2133,7 @@
         document.getElementById('opened-playlist-meta').textContent = 'Błąd pobierania';
         container.innerHTML = `
           <div class="py-8 px-4 text-center space-y-3">
-            <div class="text-xs text-rose-300 font-semibold">Nie udało się pobrać piosenek: ${e.message}</div>
+            <div class="text-xs text-rose-300 font-semibold">Nie udało się pobrać piosenek: ${escapeHtml(e.message)}</div>
             <button id="btn-retry-open-pl" type="button" class="px-4 py-1.5 rounded-xl accent-pill-btn text-xs font-bold">
               ▶ Odtwórz playlistę bezpośrednio
             </button>
@@ -2063,8 +2248,12 @@
       toast(`▶ ${tracks[index]?.name || 'Utwór'}`);
     }
 
-    async function playSingleTrackUri(uri, name) {
+    async function playSingleTrackUri(uri, name, trackObj = null) {
       if (!(await ensurePlaybackReady())) return;
+      if (trackObj?.album?.release_date) {
+        const id = trackObj.id || uri.split(':').pop();
+        if (id) state.releaseCache[id] = trackObj.album.release_date;
+      }
       await spotifyApi(`/me/player/play?device_id=${encodeURIComponent(state.deviceId)}`, {
         method: 'PUT',
         body: JSON.stringify({ uris: [uri] })
@@ -2078,7 +2267,7 @@
       const box = document.getElementById('search-results-box');
       const list = document.getElementById('search-results-list');
       box.classList.remove('hidden');
-      list.innerHTML = `<div class="text-xs text-slate-400 py-2">Szukam „${q}”...</div>`;
+      list.innerHTML = `<div class="text-xs text-slate-400 py-2">Szukam „${escapeHtml(q)}”...</div>`;
 
       try {
         const data = await spotifyApi(`/search?q=${encodeURIComponent(q)}&type=track&limit=10`);
@@ -2090,21 +2279,20 @@
           return;
         }
 
-        list.innerHTML = tracks.map(t => {
+        list.innerHTML = tracks.map((t, idx) => {
           const artists = (t.artists || []).map(a => a.name).join(', ');
           const img = t.album?.images?.[2]?.url || t.album?.images?.[0]?.url || 'https://placehold.co/40x40/131724/cbd5e1?text=♪';
           return `
             <button
               type="button"
-              data-uri="${t.uri}"
-              data-name="${t.name}"
+              data-s-idx="${idx}"
               class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-left transition"
             >
               <div class="flex items-center gap-2.5 min-w-0">
                 <img src="${img}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
                 <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">${t.name}</div>
-                  <div class="text-[11px] text-slate-400 truncate">${artists}</div>
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(artists)}</div>
                 </div>
               </div>
               <span class="text-xs font-bold text-rose-300 shrink-0">▶ Puść</span>
@@ -2112,13 +2300,14 @@
           `;
         }).join('');
 
-        list.querySelectorAll('button[data-uri]').forEach(btn => {
+        list.querySelectorAll('button[data-s-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
-            playSingleTrackUri(btn.dataset.uri, btn.dataset.name);
+            const tr = tracks[Number(btn.dataset.sIdx)];
+            if (tr) playSingleTrackUri(tr.uri, tr.name, tr);
           });
         });
       } catch (e) {
-        list.innerHTML = `<div class="text-xs text-rose-300 py-2">Błąd wyszukiwania: ${e.message}</div>`;
+        list.innerHTML = `<div class="text-xs text-rose-300 py-2">Błąd wyszukiwania: ${escapeHtml(e.message)}</div>`;
       }
     }
 
@@ -2282,6 +2471,8 @@
         state.translationEnabled = !state.translationEnabled;
         document.getElementById('translation-state-label').textContent = state.translationEnabled ? 'wł.' : 'wył.';
         e.currentTarget.classList.toggle('is-active-mode', state.translationEnabled);
+        document.body.classList.toggle('hide-translations', !state.translationEnabled);
+        toast(state.translationEnabled ? 'Tłumaczenie na polski: włączone' : 'Tłumaczenie na polski: wyłączone');
       });
       document.getElementById('btn-toggle-infinite').addEventListener('click', e => {
         triggerButtonAnim(e.currentTarget, 'animate-btnSpin');

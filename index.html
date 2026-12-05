@@ -344,6 +344,12 @@
       display: none;
     }
 
+    /* Płynne zanikanie na górze i dole tekstu na stronie głównej, żeby nie ucinało wersów pod nagłówkiem */
+    #lyrics-scroll-container {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%);
+    }
+
     .live-lyric-line {
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -579,11 +585,6 @@
   <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/92 backdrop-blur-md">
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 flex-wrap">
-        <button id="btn-top-activity" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1.5 anim-btn">
-          <span>•</span>
-          <span>Aktywność</span>
-        </button>
-
         <div class="flex items-center gap-2.5 pl-1">
           <div class="w-9 h-9 rounded-xl accent-pill-btn flex items-center justify-center font-black text-base text-white">
             z<span style="color: rgb(var(--album-accent-2));">.</span>
@@ -754,9 +755,13 @@
               Album: —
             </p>
 
-            <div class="pt-0.5">
+            <div class="pt-0.5 flex flex-wrap items-center gap-2">
               <span id="track-release-pill" class="inline-flex items-center px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-slate-200">
                 Wydano: —
+              </span>
+              <span id="upcoming-track-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-[11px] font-bold text-amber-200 truncate max-w-full">
+                <span>⏭ Następnie:</span>
+                <span id="upcoming-track-text" class="truncate text-white"></span>
               </span>
             </div>
           </div>
@@ -844,11 +849,7 @@
             Tłumaczenie: <span id="translation-state-label">wł.</span>
           </button>
 
-          <button id="btn-toggle-infinite" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn">
-            ∞ Infinite Radio
-          </button>
-
-          <button id="btn-toggle-smart" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn">
+          <button id="btn-toggle-smart" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
             ✦ Smart Transitions
           </button>
         </div>
@@ -1010,11 +1011,15 @@
       releaseCache: {},
       activePlaylistUri: '',
       activePlaylistName: '',
+      playedFromSearch: false,
+      upcomingTrack: null,
+      upcomingFetchedForTrackId: null,
+      smartFadeActive: false,
+      smartRestoredForTrackId: null,
       userPlaylists: [],
       openedPlaylist: null,
       openedPlaylistTracks: [],
       translationEnabled: true,
-      infiniteRadio: true,
       smartTransitions: true,
       trackSession: {
         trackId: null,
@@ -1045,7 +1050,6 @@
       return new Date().getMonth() === 11; // 1.12 - 31.12
     }
 
-    // Cienki, estetyczny pasek z łańcuchem choinkowym i lampkami LED oddychającymi powoli
     function initChristmasGarlandAndSnow() {
       const active = isDecemberPeriod();
       document.body.classList.toggle('is-christmas', active);
@@ -1072,7 +1076,6 @@
       svg.appendChild(garlandGroup);
       svg.appendChild(bulbsGroup);
 
-      // Cienka, lekko falująca girlanda iglasta w cienkim pasku (wysokość 28px)
       let d = '';
       for (let i = 0; i <= 144; i++) {
         const t = i / 144;
@@ -1162,7 +1165,6 @@
       }
       requestAnimationFrame(animateLeds);
 
-      // Lekki spadający śnieg z góry strony na dół
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
       let w = (canvas.width = window.innerWidth);
@@ -1338,12 +1340,43 @@
       } catch {}
     }
 
+    function formatTimeAgoFromRelease(dateStr) {
+      if (!dateStr) return '';
+      const parts = String(dateStr).split('-').map(Number);
+      const year = parts[0];
+      if (!year) return '';
+      const month = (parts[1] || 1) - 1;
+      const day = parts[2] || 1;
+      const relDate = new Date(year, month, day);
+      const now = new Date();
+
+      let diffMonths = (now.getFullYear() - relDate.getFullYear()) * 12 + (now.getMonth() - relDate.getMonth());
+      if (now.getDate() < relDate.getDate()) diffMonths -= 1;
+
+      if (diffMonths < 0) diffMonths = 0;
+      if (diffMonths >= 24) {
+        const yrs = Math.floor(diffMonths / 12);
+        const mod = yrs % 10;
+        const word = (yrs >= 11 && yrs <= 14) ? 'lat' : (mod >= 2 && mod <= 4) ? 'lata' : 'lat';
+        return `${yrs} ${word} temu`;
+      }
+      if (diffMonths >= 12) return '1 rok temu';
+      if (diffMonths >= 1) return `${diffMonths} mies. temu`;
+
+      const days = Math.max(0, Math.floor((now - relDate) / (1000 * 60 * 60 * 24)));
+      if (days === 0) return 'dzisiaj';
+      if (days === 1) return 'wczoraj';
+      return `${days} dni temu`;
+    }
+
     function formatReleasePolish(dateStr) {
       if (!dateStr) return 'Wydano: —';
       const parts = String(dateStr).split('-');
-      if (parts.length === 3) return `Wydano: ${parts[2]}.${parts[1]}.${parts[0]}`;
-      if (parts.length === 2) return `Wydano: ${parts[1]}.${parts[0]}`;
-      return `Wydano: ${dateStr}`;
+      let formatted = dateStr;
+      if (parts.length === 3) formatted = `${parts[2]}.${parts[1]}.${parts[0]}`;
+      else if (parts.length === 2) formatted = `${parts[1]}.${parts[0]}`;
+      const ago = formatTimeAgoFromRelease(dateStr);
+      return ago ? `Wydano: ${formatted} • ${ago}` : `Wydano: ${formatted}`;
     }
 
     async function resolveReleaseDateForTrack(track) {
@@ -1374,9 +1407,107 @@
       } catch {}
     }
 
+    // Szukanie podobnego utworu jak w Spotify Radio (po wykonawcy / tytule)
+    async function findSimilarTrackForCurrent() {
+      const curr = state.currentTrack;
+      if (!curr || !state.accessToken) return null;
+
+      try {
+        // Najpierw sprawdzamy kolejkę Spotify
+        const qData = await spotifyApi('/me/player/queue');
+        const nextInQueue = (qData?.queue || []).find(item => item && item.uri && item.uri !== curr.uri);
+        if (nextInQueue) return nextInQueue;
+      } catch {}
+
+      try {
+        const artistName = curr.artists?.[0]?.name || '';
+        const query = artistName ? `artist:"${artistName}"` : (curr.name || 'pop');
+        const res = await spotifyApi(`/search?q=${encodeURIComponent(query)}&type=track&limit=25`);
+        const candidates = (res?.tracks?.items || []).filter(t => t && t.uri && t.id !== curr.id);
+        if (candidates.length > 0) {
+          return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+      } catch {}
+
+      return null;
+    }
+
+    async function prefetchUpcomingTrackIfNeeded(remMs) {
+      if (!state.currentTrack || !state.accessToken) return;
+      const trackId = state.currentTrack.id || state.currentTrack.uri;
+      if (remMs > 15000 || remMs <= 0) {
+        document.getElementById('upcoming-track-pill').classList.add('hidden');
+        document.getElementById('upcoming-track-pill').classList.remove('inline-flex');
+        return;
+      }
+
+      if (state.upcomingFetchedForTrackId !== trackId) {
+        state.upcomingFetchedForTrackId = trackId;
+        state.upcomingTrack = null;
+
+        try {
+          const qData = await spotifyApi('/me/player/queue');
+          const nextInQueue = (qData?.queue || []).find(item => item && item.uri && item.uri !== state.currentTrack.uri);
+          if (nextInQueue) {
+            state.upcomingTrack = nextInQueue;
+          } else if (state.playedFromSearch) {
+            state.upcomingTrack = await findSimilarTrackForCurrent();
+          }
+        } catch {}
+      }
+
+      if (state.upcomingTrack) {
+        const artists = (state.upcomingTrack.artists || []).map(a => a.name).join(', ');
+        document.getElementById('upcoming-track-text').textContent = `${state.upcomingTrack.name} — ${artists}`;
+        const pill = document.getElementById('upcoming-track-pill');
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
+      }
+    }
+
+    // Płynne przejście głośności (Smart Transitions) przed końcem i na starcie utworu
+    async function handleSmartTransitions(remMs, posMs) {
+      if (!state.smartTransitions || !state.isPlaying || !state.player) return;
+      const trackId = state.currentTrack?.id || state.currentTrack?.uri || 'track';
+
+      // Przywrócenie głośności po zmianie utworu
+      if (state.smartFadeActive && posMs < 3500 && state.smartRestoredForTrackId !== trackId) {
+        state.smartRestoredForTrackId = trackId;
+        state.smartFadeActive = false;
+        try {
+          await state.player.setVolume(state.volume);
+        } catch {}
+        return;
+      }
+
+      // Wyciszenie na ostatnie 4 sekundy utworu
+      if (remMs > 0 && remMs <= 4000 && !state.smartFadeActive) {
+        state.smartFadeActive = true;
+        const ratio = Math.max(0.08, remMs / 4000);
+        try {
+          await state.player.setVolume(Number((state.volume * ratio).toFixed(3)));
+        } catch {}
+      } else if (state.smartFadeActive && remMs > 0 && remMs <= 4000) {
+        const ratio = Math.max(0.08, remMs / 4000);
+        try {
+          await state.player.setVolume(Number((state.volume * ratio).toFixed(3)));
+        } catch {}
+      }
+    }
+
     function renderTrackUI(track) {
+      const prevId = state.currentTrack?.id || state.currentTrack?.uri;
+      const nextId = track?.id || track?.uri;
       state.currentTrack = track;
       if (!track) return;
+
+      if (prevId !== nextId) {
+        state.upcomingTrack = null;
+        state.upcomingFetchedForTrackId = null;
+        state.smartFadeActive = false;
+        document.getElementById('upcoming-track-pill').classList.add('hidden');
+        document.getElementById('upcoming-track-pill').classList.remove('inline-flex');
+      }
 
       const artists = (track.artists || []).map(a => a.name).join(', ') || 'Nieznany wykonawca';
       const albumName = track.album?.name || '—';
@@ -1435,6 +1566,11 @@
 
       document.getElementById('cinema-time-elapsed').textContent = fmtTime(pos);
       document.getElementById('cinema-time-remaining').textContent = `-${fmtTime(rem)}`;
+
+      if (dur > 0 && state.currentTrack) {
+        prefetchUpcomingTrackIfNeeded(rem);
+        handleSmartTransitions(rem, pos);
+      }
 
       const now = performance.now();
       const dt = Math.min(2000, Math.max(0, now - state.trackSession.lastTickPerf));
@@ -2181,6 +2317,7 @@
 
     async function playContextUri(contextUri, name, offsetIndex = 0) {
       if (!(await ensurePlaybackReady())) return;
+      state.playedFromSearch = false;
       state.activePlaylistUri = contextUri;
       state.activePlaylistName = name || 'Playlista';
       document.getElementById('active-playlist-badge').textContent = state.activePlaylistName;
@@ -2199,6 +2336,7 @@
 
     async function playPlaylistAtIndex(pl, tracks, index) {
       if (!(await ensurePlaybackReady())) return;
+      state.playedFromSearch = false;
       state.activePlaylistUri = pl.uri;
       state.activePlaylistName = pl.name || 'Playlista';
       document.getElementById('active-playlist-badge').textContent = state.activePlaylistName;
@@ -2216,6 +2354,10 @@
 
     async function playSingleTrackUri(uri, name, trackObj = null) {
       if (!(await ensurePlaybackReady())) return;
+      state.playedFromSearch = true;
+      state.activePlaylistName = 'Wyszukiwarka';
+      document.getElementById('active-playlist-badge').textContent = state.activePlaylistName;
+
       if (trackObj?.album?.release_date) {
         const id = trackObj.id || uri.split(':').pop();
         if (id) state.releaseCache[id] = trackObj.album.release_date;
@@ -2303,8 +2445,23 @@
       const btn = document.getElementById('btn-next');
       triggerButtonAnim(btn, 'animate-skipSweep');
       registerSkipIfNeeded();
+
+      // Jeśli utwór pochodzi z wyszukiwarki, dobieramy i puszczamy podobny utwór jak w Spotify
+      if (state.playedFromSearch && state.deviceId) {
+        const similar = state.upcomingTrack || await findSimilarTrackForCurrent();
+        if (similar?.uri) {
+          await playSingleTrackUri(similar.uri, similar.name, similar);
+          return;
+        }
+      }
+
       if (state.player) {
-        await state.player.nextTrack();
+        try {
+          await state.player.nextTrack();
+        } catch {
+          const similar = await findSimilarTrackForCurrent();
+          if (similar?.uri) await playSingleTrackUri(similar.uri, similar.name, similar);
+        }
       }
     }
 
@@ -2354,6 +2511,7 @@
     async function setVolumePercent(pct) {
       const clamped = Math.max(0, Math.min(100, Number(pct)));
       state.volume = clamped / 100;
+      state.smartFadeActive = false;
       if (clamped > 0) state.lastVolume = state.volume;
       document.getElementById('volume-value').textContent = `${clamped}%`;
       document.getElementById('volume-slider').value = String(clamped);
@@ -2381,9 +2539,6 @@
     function bindEvents() {
       document.getElementById('btn-login-spotify').addEventListener('click', startLogin);
       document.getElementById('btn-logout-spotify').addEventListener('click', logoutSpotify);
-      document.getElementById('btn-top-activity').addEventListener('click', () => {
-        toast(`Aktywność dziś: ${document.getElementById('stat-minutes-today').textContent} min • ${document.getElementById('stat-completed-today').textContent} wysłuchanych`);
-      });
 
       document.getElementById('btn-search-tracks').addEventListener('click', () => {
         searchTracks(document.getElementById('track-search-input').value);
@@ -2440,16 +2595,14 @@
         document.body.classList.toggle('hide-translations', !state.translationEnabled);
         toast(state.translationEnabled ? 'Tłumaczenie na polski: włączone' : 'Tłumaczenie na polski: wyłączone');
       });
-      document.getElementById('btn-toggle-infinite').addEventListener('click', e => {
-        triggerButtonAnim(e.currentTarget, 'animate-btnSpin');
-        state.infiniteRadio = !state.infiniteRadio;
-        e.currentTarget.classList.toggle('is-active-mode', state.infiniteRadio);
-        toast(state.infiniteRadio ? '∞ Infinite Radio włączone' : '∞ Infinite Radio wyłączone');
-      });
       document.getElementById('btn-toggle-smart').addEventListener('click', e => {
         triggerButtonAnim(e.currentTarget, 'animate-btnBounce');
         state.smartTransitions = !state.smartTransitions;
         e.currentTarget.classList.toggle('is-active-mode', state.smartTransitions);
+        if (!state.smartTransitions && state.player) {
+          state.smartFadeActive = false;
+          state.player.setVolume(state.volume).catch(() => {});
+        }
         toast(state.smartTransitions ? '✦ Smart Transitions włączone' : '✦ Smart Transitions wyłączone');
       });
 

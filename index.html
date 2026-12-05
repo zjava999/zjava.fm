@@ -64,16 +64,16 @@
               '0%, 100%': { transform: 'translateX(8px) scale(1.03)' },
               '50%': { transform: 'translateX(12px) scale(1.06)' },
             },
-            ledBreath: {
+            ledBreathingSlow: {
               '0%, 100%': {
-                opacity: '0.28',
-                transform: 'translateY(0px) scale(0.86)',
-                filter: 'brightness(0.75)'
+                opacity: '0.16',
+                transform: 'scale(0.76)',
+                filter: 'brightness(0.55) saturate(0.85)'
               },
               '50%': {
                 opacity: '1',
-                transform: 'translateY(1px) scale(1.22)',
-                filter: 'brightness(1.45)'
+                transform: 'scale(1.34)',
+                filter: 'brightness(1.6) saturate(1.35)'
               }
             }
           },
@@ -89,7 +89,7 @@
             btnNudgeLeft: 'btnNudgeLeft 0.34s cubic-bezier(.22,1,.36,1)',
             ambientOrbFloat: 'ambientOrbFloat 16s ease-in-out infinite',
             lyricPulse: 'lyricPulse 2.4s ease-in-out infinite',
-            ledBreath: 'ledBreath 2.2s ease-in-out infinite'
+            ledBreathingSlow: 'ledBreathingSlow 3.8s ease-in-out infinite'
           }
         }
       }
@@ -110,7 +110,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Dynamiczne tło + ruchome poświaty */
     .album-ambient-backdrop {
       position: fixed;
       inset: 0;
@@ -178,41 +177,31 @@
       z-index: 5;
     }
 
-    /* Świąteczny łańcuch LED na pasku górnym (1 grudnia - 31 grudnia) */
-    #xmas-garland {
+    /* Zakręcony łańcuch świąteczny oplatający pasek górny (1-31 grudnia) */
+    #xmas-coiled-wrap {
       display: none;
       position: relative;
       width: 100%;
-      height: 18px;
-      overflow: visible;
+      height: 42px;
+      margin-top: -12px;
+      margin-bottom: -4px;
       pointer-events: none;
-      border-top: 1.5px dashed rgba(34, 197, 94, 0.45);
-      background: linear-gradient(180deg, rgba(6, 20, 12, 0.45), transparent);
+      overflow: visible;
     }
-    body.is-christmas #xmas-garland {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 12px;
+    body.is-christmas #xmas-coiled-wrap {
+      display: block;
     }
 
-    .xmas-bulb {
-      position: relative;
-      width: 8px;
-      height: 11px;
-      border-radius: 9999px;
-      top: 3px;
-      animation: ledBreath 2.2s ease-in-out infinite;
+    #xmas-coiled-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
-    .xmas-bulb::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 2px;
-      width: 4px;
-      height: 3px;
-      background: #1e293b;
-      border-radius: 1px;
+
+    .xmas-led-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ledBreathingSlow 3.8s ease-in-out infinite;
     }
 
     .deck-surface {
@@ -409,7 +398,6 @@
         0 0 54px rgba(var(--album-accent-2), 0.45);
     }
 
-    /* Większa czcionka i mocniejsza animacja aktywnego wersu w trybie pełnoekranowym */
     #cinema-lyrics-container .live-lyric-line {
       font-size: clamp(1.55rem, 3.2vw, 2.85rem);
       line-height: 1.24;
@@ -585,7 +573,7 @@
     </div>
   </div>
 
-  <!-- GÓRNY PASEK NAWIGACJI + ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
+  <!-- GÓRNY PASEK NAWIGACJI + ZAKRĘCONY ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
   <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/90 backdrop-blur-md">
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 flex-wrap">
@@ -647,8 +635,10 @@
       </div>
     </div>
 
-    <!-- Łańcuch świąteczny z lampkami LED oddychającymi na zmianę (1 grudnia - 31 grudnia) -->
-    <div id="xmas-garland" aria-hidden="true"></div>
+    <!-- Zakręcony łańcuch świąteczny z lampkami LED o powolnym efekcie oddychania (1-31 grudnia) -->
+    <div id="xmas-coiled-wrap" aria-hidden="true">
+      <svg id="xmas-coiled-svg" viewBox="0 0 1400 48" preserveAspectRatio="none"></svg>
+    </div>
   </header>
 
   <!-- PASEK WYSZUKIWANIA -->
@@ -1048,8 +1038,7 @@
     }
 
     function isDecemberPeriod() {
-      const month = new Date().getMonth(); // 11 = Grudzień (1.12 - 31.12)
-      return month === 11;
+      return new Date().getMonth() === 11; // 1.12 - 31.12
     }
 
     function initChristmasGarlandAndSnow() {
@@ -1057,25 +1046,78 @@
       document.body.classList.toggle('is-christmas', active);
       if (!active) return;
 
-      const garland = document.getElementById('xmas-garland');
-      const colors = [
-        { bg: '#ef4444', shadow: 'rgba(239, 68, 68, 0.95)' },
-        { bg: '#22c55e', shadow: 'rgba(34, 197, 94, 0.95)' },
-        { bg: '#3b82f6', shadow: 'rgba(59, 130, 246, 0.95)' },
-        { bg: '#facc15', shadow: 'rgba(250, 204, 21, 0.95)' },
-        { bg: '#ec4899', shadow: 'rgba(236, 72, 153, 0.95)' }
-      ];
+      const svg = document.getElementById('xmas-coiled-svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
 
-      const bulbCount = 34;
-      garland.innerHTML = '';
-      for (let i = 0; i < bulbCount; i++) {
-        const c = colors[i % colors.length];
-        const bulb = document.createElement('span');
-        bulb.className = 'xmas-bulb';
-        bulb.style.backgroundColor = c.bg;
-        bulb.style.boxShadow = `0 0 10px 2px ${c.shadow}`;
-        bulb.style.animationDelay = `${(i % 4) * 0.55}s`;
-        garland.appendChild(bulb);
+      // Zakręcony, falujący przewód girlandy oplatający pasek górny
+      const wirePath = document.createElementNS(ns, 'path');
+      const dStr = [
+        'M 0 18',
+        'C 95 2, 165 40, 260 16',
+        'S 430 0, 520 26',
+        'S 690 4, 785 20',
+        'S 965 38, 1065 14',
+        'S 1245 2, 1400 22'
+      ].join(' ');
+      wirePath.setAttribute('d', dStr);
+      wirePath.setAttribute('fill', 'none');
+      wirePath.setAttribute('stroke', 'rgba(34, 197, 94, 0.52)');
+      wirePath.setAttribute('stroke-width', '2.5');
+      wirePath.setAttribute('stroke-dasharray', '7 4');
+      svg.appendChild(wirePath);
+
+      // Druga krzyżująca się pętla łańcucha ("owinięcie")
+      const coilPath = document.createElementNS(ns, 'path');
+      const coilStr = [
+        'M 30 28',
+        'C 120 42, 190 4, 290 26',
+        'S 460 38, 560 12',
+        'S 730 34, 835 12',
+        'S 1015 4, 1115 28',
+        'S 1290 36, 1390 12'
+      ].join(' ');
+      coilPath.setAttribute('d', coilStr);
+      coilPath.setAttribute('fill', 'none');
+      coilPath.setAttribute('stroke', 'rgba(250, 204, 21, 0.25)');
+      coilPath.setAttribute('stroke-width', '1.6');
+      svg.appendChild(coilPath);
+
+      const ledPalette = ['#ff3b5c', '#22e584', '#38bdf8', '#facc15', '#f472b6'];
+      const totalBulbs = 44;
+
+      for (let i = 0; i < totalBulbs; i++) {
+        const t = i / (totalBulbs - 1);
+        const x = 16 + t * 1368;
+        // Zakręcona fala z efektem oplatającej spirali
+        const primaryWave = Math.sin(t * Math.PI * 11) * 11;
+        const secondaryCoil = Math.cos(t * Math.PI * 22) * 4.5;
+        const y = 21 + primaryWave + secondaryCoil;
+
+        const color = ledPalette[i % ledPalette.length];
+
+        // Oprawka żarówki na przewodzie
+        const cap = document.createElementNS(ns, 'rect');
+        cap.setAttribute('x', String(x - 2));
+        cap.setAttribute('y', String(y - 6));
+        cap.setAttribute('width', '4');
+        cap.setAttribute('height', '3');
+        cap.setAttribute('rx', '1');
+        cap.setAttribute('fill', '#334155');
+        svg.appendChild(cap);
+
+        // Dioda LED z powolnym efektem oddychania (breathing effect)
+        const bulb = document.createElementNS(ns, 'circle');
+        bulb.setAttribute('cx', String(x));
+        bulb.setAttribute('cy', String(y));
+        bulb.setAttribute('r', i % 3 === 0 ? '4.8' : '3.9');
+        bulb.setAttribute('fill', color);
+        bulb.classList.add('xmas-led-dot');
+        // Powolny breathing effect z przesunięciem fazowym
+        bulb.style.animationDuration = `${3.6 + (i % 5) * 0.45}s`;
+        bulb.style.animationDelay = `${-((i % 6) * 0.65)}s`;
+        bulb.style.filter = `drop-shadow(0 0 7px ${color})`;
+        svg.appendChild(bulb);
       }
 
       // Lekki spadający śnieg z góry strony na dół
@@ -1089,11 +1131,11 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const flakes = Array.from({ length: 42 }, () => ({
+      const flakes = Array.from({ length: 44 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         r: 1.2 + Math.random() * 2.2,
-        vy: 0.45 + Math.random() * 0.85,
+        vy: 0.45 + Math.random() * 0.8,
         vx: -0.25 + Math.random() * 0.5,
         alpha: 0.25 + Math.random() * 0.45
       }));
@@ -1221,7 +1263,6 @@
       applyColorFromImageUrl(url);
     }
 
-    // Obsługa animowanej okładki / canvas wideo dla utworu
     async function tryLoadAnimatedCanvas(track) {
       const vidMain = document.getElementById('track-canvas-video');
       const vidCinema = document.getElementById('cinema-canvas-video');
@@ -1233,7 +1274,6 @@
 
       if (!track || !track.uri) return;
 
-      // Próba pobrania canvas URL z publicznego API canvas
       try {
         const res = await fetch(`https://canvas.api.spotify.com/canvases?uris=${encodeURIComponent(track.uri)}`);
         if (!res.ok) return;
@@ -1253,9 +1293,7 @@
             if (state.isPlaying) vidCinema.play().catch(() => {});
           };
         }
-      } catch {
-        // Brak canvasu lub brak dostępu — zostaje statyczna okładka
-      }
+      } catch {}
     }
 
     function formatReleasePolish(dateStr) {

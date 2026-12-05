@@ -164,23 +164,21 @@
       z-index: 5;
     }
 
-    /* Puszysty świąteczny łańcuch iglasty oplatający górny pasek (1-31 grudnia) */
-    #xmas-tinsel-overlay {
+    /* Cienki, zgrabny pasek łańcucha choinkowego z igiełkami i oddychającymi LED-ami (1-31 grudnia) */
+    #xmas-slim-bar {
       display: none;
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 76px;
+      width: 100%;
+      height: 26px;
       pointer-events: none;
       overflow: visible;
-      z-index: 25;
+      background: rgba(5, 16, 10, 0.35);
+      border-top: 1px solid rgba(16, 185, 129, 0.18);
     }
-    body.is-christmas #xmas-tinsel-overlay {
+    body.is-christmas #xmas-slim-bar {
       display: block;
     }
 
-    #xmas-tinsel-svg {
+    #xmas-slim-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
@@ -577,14 +575,9 @@
     </div>
   </div>
 
-  <!-- GÓRNY PASEK NAWIGACJI + PUSZYSTY ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
-  <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/90 backdrop-blur-md">
-    <!-- Graficzny puszysty łańcuch choinkowy z lampkami LED oplatający górny pasek -->
-    <div id="xmas-tinsel-overlay" aria-hidden="true">
-      <svg id="xmas-tinsel-svg" viewBox="0 0 1440 84" preserveAspectRatio="none"></svg>
-    </div>
-
-    <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- GÓRNY PASEK NAWIGACJI + CIENKI ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
+  <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/92 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 flex-wrap">
         <button id="btn-top-activity" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1.5 anim-btn">
           <span>•</span>
@@ -643,10 +636,15 @@
         </button>
       </div>
     </div>
+
+    <!-- Cienki pasek z łańcuchem choinkowym i oddychającymi LED-ami (1-31 grudnia) -->
+    <div id="xmas-slim-bar" aria-hidden="true">
+      <svg id="xmas-slim-svg" viewBox="0 0 1440 28" preserveAspectRatio="none"></svg>
+    </div>
   </header>
 
   <!-- PASEK WYSZUKIWANIA -->
-  <section class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-4">
+  <section class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3.5">
     <div class="deck-surface rounded-2xl p-2.5 sm:p-3">
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1">
@@ -1047,87 +1045,69 @@
       return new Date().getMonth() === 11; // 1.12 - 31.12
     }
 
-    // Graficzny puszysty łańcuch choinkowy z igiełkami + wielokolorowymi diodami LED oddychającymi powoli
+    // Cienki, estetyczny pasek z łańcuchem choinkowym i lampkami LED oddychającymi powoli
     function initChristmasGarlandAndSnow() {
       const active = isDecemberPeriod();
       document.body.classList.toggle('is-christmas', active);
       if (!active) return;
 
-      const svg = document.getElementById('xmas-tinsel-svg');
+      const svg = document.getElementById('xmas-slim-svg');
       const ns = 'http://www.w3.org/2000/svg';
       svg.innerHTML = '';
 
-      // Definicje filtrów poświaty (glow) dla lampek jak na zdjęciu
       const defs = document.createElementNS(ns, 'defs');
       defs.innerHTML = `
-        <filter id="ledGlowFilter" x="-150%" y="-150%" width="400%" height="400%">
-          <feGaussianBlur stdDeviation="4.5" result="blur1"/>
-          <feGaussianBlur stdDeviation="9" result="blur2"/>
+        <filter id="slimLedGlow" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
           <feMerge>
-            <feMergeNode in="blur2"/>
-            <feMergeNode in="blur1"/>
+            <feMergeNode in="blur"/>
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
       `;
       svg.appendChild(defs);
 
-      // Puszysta girlanda choinkowa biegnąca zakręconą falą wokół górnego paska
-      const tinselGroup = document.createElementNS(ns, 'g');
+      const garlandGroup = document.createElementNS(ns, 'g');
       const bulbsGroup = document.createElementNS(ns, 'g');
-      svg.appendChild(tinselGroup);
+      svg.appendChild(garlandGroup);
       svg.appendChild(bulbsGroup);
 
-      // Dwa przeplatające się pasma girlandy (główne i drugie zawinięcie)
-      const strands = [
-        { amp: 18, freq: 6.5, baseY: 36, phase: 0, needles: 230 },
-        { amp: 14, freq: 8.5, baseY: 42, phase: 1.8, needles: 160 }
-      ];
+      // Cienka, lekko falująca girlanda iglasta w cienkim pasku (wysokość 28px)
+      let d = '';
+      for (let i = 0; i <= 144; i++) {
+        const t = i / 144;
+        const x = t * 1440;
+        const y = 14 + Math.sin(t * Math.PI * 10) * 5.5;
+        d += (i === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
 
-      strands.forEach((st, sIdx) => {
-        let d = '';
-        for (let i = 0; i <= 140; i++) {
-          const t = i / 140;
-          const x = t * 1440;
-          const y = st.baseY + Math.sin(t * Math.PI * st.freq + st.phase) * st.amp;
-          d += (i === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`);
-        }
+      const wire = document.createElementNS(ns, 'path');
+      wire.setAttribute('d', d);
+      wire.setAttribute('fill', 'none');
+      wire.setAttribute('stroke', '#065f46');
+      wire.setAttribute('stroke-width', '3.5');
+      wire.setAttribute('stroke-linecap', 'round');
+      garlandGroup.appendChild(wire);
 
-        // Rdzeń łańcucha
-        const core = document.createElementNS(ns, 'path');
-        core.setAttribute('d', d);
-        core.setAttribute('fill', 'none');
-        core.setAttribute('stroke', sIdx === 0 ? '#064e3b' : '#065f46');
-        core.setAttribute('stroke-width', sIdx === 0 ? '7' : '5');
-        core.setAttribute('stroke-linecap', 'round');
-        core.setAttribute('opacity', '0.92');
-        tinselGroup.appendChild(core);
+      for (let n = 0; n < 240; n++) {
+        const t = n / 240;
+        const x = t * 1440;
+        const y = 14 + Math.sin(t * Math.PI * 10) * 5.5;
+        const angle = ((n * 65) % 160) - 80;
+        const len = 5.5;
+        const rad = (angle * Math.PI) / 180;
+        const needle = document.createElementNS(ns, 'line');
+        needle.setAttribute('x1', x.toFixed(1));
+        needle.setAttribute('y1', y.toFixed(1));
+        needle.setAttribute('x2', (x + Math.cos(rad) * len).toFixed(1));
+        needle.setAttribute('y2', (y + Math.sin(rad) * len).toFixed(1));
+        needle.setAttribute('stroke', n % 2 === 0 ? '#10b981' : '#34d399');
+        needle.setAttribute('stroke-width', '1.35');
+        needle.setAttribute('stroke-linecap', 'round');
+        needle.setAttribute('opacity', '0.85');
+        garlandGroup.appendChild(needle);
+      }
 
-        // Puszyste igiełki łańcucha choinkowego
-        for (let n = 0; n < st.needles; n++) {
-          const t = n / st.needles;
-          const x = t * 1440;
-          const y = st.baseY + Math.sin(t * Math.PI * st.freq + st.phase) * st.amp;
-          const angle = (n * 47) % 360;
-          const len = sIdx === 0 ? 11 : 8.5;
-          const rad = (angle * Math.PI) / 180;
-          const x2 = x + Math.cos(rad) * len;
-          const y2 = y + Math.sin(rad) * len;
-
-          const needle = document.createElementNS(ns, 'line');
-          needle.setAttribute('x1', x.toFixed(1));
-          needle.setAttribute('y1', y.toFixed(1));
-          needle.setAttribute('x2', x2.toFixed(1));
-          needle.setAttribute('y2', y2.toFixed(1));
-          needle.setAttribute('stroke', n % 3 === 0 ? '#10b981' : (n % 2 === 0 ? '#059669' : '#34d399'));
-          needle.setAttribute('stroke-width', '1.8');
-          needle.setAttribute('stroke-linecap', 'round');
-          needle.setAttribute('opacity', '0.88');
-          tinselGroup.appendChild(needle);
-        }
-      });
-
-      // Kolorowe lampki LED jak na zdjęciu: czerwony, zielony, niebieski, żółty
       const ledColors = [
         { core: '#ff4d6d', halo: '#ef4444' },
         { core: '#4ade80', halo: '#22c55e' },
@@ -1136,57 +1116,47 @@
       ];
 
       const ledElements = [];
-      const ledCount = 38;
+      const ledCount = 46;
       for (let i = 0; i < ledCount; i++) {
         const t = (i + 0.5) / ledCount;
         const x = t * 1440;
-        const strand = i % 3 === 0 ? strands[1] : strands[0];
-        const y = strand.baseY + Math.sin(t * Math.PI * strand.freq + strand.phase) * strand.amp + (i % 2 === 0 ? 4 : -4);
+        const y = 14 + Math.sin(t * Math.PI * 10) * 5.5 + (i % 2 === 0 ? 2.5 : -2.5);
         const col = ledColors[i % ledColors.length];
 
-        // Zewnętrzna poświata (halo)
         const halo = document.createElementNS(ns, 'circle');
         halo.setAttribute('cx', x.toFixed(1));
         halo.setAttribute('cy', y.toFixed(1));
-        halo.setAttribute('r', '10');
+        halo.setAttribute('r', '7');
         halo.setAttribute('fill', col.halo);
-        halo.setAttribute('filter', 'url(#ledGlowFilter)');
+        halo.setAttribute('filter', 'url(#slimLedGlow)');
         bulbsGroup.appendChild(halo);
 
-        // Rdzeń diody LED
         const bulb = document.createElementNS(ns, 'circle');
         bulb.setAttribute('cx', x.toFixed(1));
         bulb.setAttribute('cy', y.toFixed(1));
-        bulb.setAttribute('r', '4.2');
+        bulb.setAttribute('r', '3.3');
         bulb.setAttribute('fill', col.core);
         bulb.setAttribute('stroke', '#ffffff');
-        bulb.setAttribute('stroke-width', '0.8');
+        bulb.setAttribute('stroke-width', '0.65');
         bulbsGroup.appendChild(bulb);
 
         ledElements.push({
           halo,
           bulb,
-          phase: (i % 4) * (Math.PI / 2), // 4 grupy oddychające na zmianę
-          speed: 0.0017 // powolny efekt oddychania (~3.7s pełny cykl)
+          phase: (i % 4) * (Math.PI / 2),
+          speed: 0.0017
         });
       }
 
-      // Płynna pętla requestAnimationFrame gwarantująca powolne oddychanie LED-ów
       function animateLeds(now) {
         for (const item of ledElements) {
-          // Fala sinusoidalna od 0 do 1
           const breath = 0.5 + 0.5 * Math.sin(now * item.speed + item.phase);
-          const eased = breath * breath * (3 - 2 * breath); // smoothstep
+          const eased = breath * breath * (3 - 2 * breath);
 
-          const bulbOpacity = 0.18 + eased * 0.82;
-          const haloOpacity = 0.06 + eased * 0.78;
-          const radius = 3.1 + eased * 2.1;
-          const haloRadius = 6 + eased * 8.5;
-
-          item.bulb.setAttribute('opacity', bulbOpacity.toFixed(3));
-          item.bulb.setAttribute('r', radius.toFixed(2));
-          item.halo.setAttribute('opacity', haloOpacity.toFixed(3));
-          item.halo.setAttribute('r', haloRadius.toFixed(2));
+          item.bulb.setAttribute('opacity', (0.18 + eased * 0.82).toFixed(3));
+          item.bulb.setAttribute('r', (2.5 + eased * 1.6).toFixed(2));
+          item.halo.setAttribute('opacity', (0.08 + eased * 0.75).toFixed(3));
+          item.halo.setAttribute('r', (4.5 + eased * 5.5).toFixed(2));
         }
         requestAnimationFrame(animateLeds);
       }
@@ -1376,7 +1346,6 @@
       return `Wydano: ${dateStr}`;
     }
 
-    // Dociąganie daty wydania utworu z REST API (bo Web Playback SDK jej nie wysyła)
     async function resolveReleaseDateForTrack(track) {
       if (!track) return;
       const directDate = track.album?.release_date;
@@ -1596,7 +1565,6 @@
       } catch {}
     }
 
-    // Automatyczne tłumaczenie tekstu utworu na język polski
     async function translateLyricsLinesToPolish(lines, trackKey) {
       if (!lines || !lines.length) return;
       const cache = loadTrCache();
@@ -1607,10 +1575,9 @@
         return;
       }
 
-      // Grupujemy wersy w paczki po ~15 linii oddzielone separatorem, aby przetłumaczyć szybko i płynnie
       const chunkSize = 15;
       for (let start = 0; start < lines.length; start += chunkSize) {
-        if (state.lyrics.key !== trackKey) return; // użytkownik zmienił utwór
+        if (state.lyrics.key !== trackKey) return;
         const slice = lines.slice(start, start + chunkSize);
         const joined = slice.map(x => x.text).join('\n');
 
@@ -1753,7 +1720,6 @@
       });
     }
 
-    // Spotify PKCE Auth
     function base64Url(bytes) {
       let str = '';
       bytes.forEach(b => str += String.fromCharCode(b));

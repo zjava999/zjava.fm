@@ -1799,9 +1799,9 @@
       const cinBox = document.getElementById('cinema-lyrics-container');
 
       if (!state.lyrics.lines.length) {
-        const emptyHtml = `<div class="py-12 text-sm text-slate-300/80">Brak tekstu w bazie dla tego utworu.</div>`;
+        const emptyHtml = `<div class="py-12 text-sm text-slate-300/80">.</div>`;
         box.innerHTML = emptyHtml;
-        cinBox.innerHTML = `<div class="py-20 text-center text-2xl text-slate-300 font-bold">Brak tekstu w bazie dla tego utworu.</div>`;
+        cinBox.innerHTML = `<div class="py-20 text-center text-2xl text-slate-300 font-bold">Musisz Śpiewać Z Pamięci!</div>`;
         return;
       }
 

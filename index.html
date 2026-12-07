@@ -91,7 +91,7 @@
 
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #06080e;
+      background-color: var(--phase-base, #06080e);
       color: #f8fafc;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -106,7 +106,7 @@
         radial-gradient(ellipse 75% 58% at 18% 15%, rgba(var(--album-accent-1), 0.36), transparent 65%),
         radial-gradient(ellipse 68% 55% at 82% 28%, rgba(var(--album-accent-2), 0.26), transparent 70%),
         radial-gradient(ellipse 80% 62% at 55% 88%, rgba(var(--album-accent-3), 0.28), transparent 72%),
-        #07060b;
+        var(--phase-base, #07060b);
       transition: background 0.85s cubic-bezier(.22,1,.36,1);
     }
 
@@ -499,6 +499,43 @@
     .x-t.err {
       border-color: rgba(244, 63, 94, 0.75);
     }
+      /* ===== zjava.fm v2: pora dnia (Europa/Warszawa), tekst jak w Spotify, płynne okładki ===== */
+    :root { --phase-base:#06080e; --card-a:rgba(16,18,28,.9); --card-b:rgba(9,10,17,.94); --head:rgba(7,8,13,.92); }
+    body[data-phase="morning"]   { --phase-base:#1b2335; --card-a:rgba(40,49,74,.88); --card-b:rgba(29,36,57,.92); --head:rgba(25,32,50,.92); }
+    body[data-phase="afternoon"] { --phase-base:#2f3a5c; --card-a:rgba(62,74,108,.86); --card-b:rgba(47,57,90,.9); --head:rgba(43,53,84,.92); }
+    body[data-phase="evening"]   { --phase-base:#0b0d16; --card-a:rgba(15,17,27,.92); --card-b:rgba(8,9,16,.95); --head:rgba(7,8,14,.92); }
+    body[data-phase="night"]     { --phase-base:#020307; --card-a:rgba(7,8,13,.95); --card-b:rgba(2,3,6,.98); --head:rgba(2,3,6,.95); }
+    html, body { background-color: var(--phase-base) !important; transition: background-color 2s ease; }
+    header.app-layer { background: var(--head) !important; transition: background 2s ease; }
+    .deck-surface { background: linear-gradient(165deg, var(--card-a) 0%, var(--card-b) 100%); }
+    .album-ambient-backdrop, .ambient-orb { transition: filter 2s ease, opacity 2s ease, background .85s ease; }
+    body[data-phase="afternoon"] .album-ambient-backdrop { filter: brightness(1.4) saturate(1.1); }
+    body[data-phase="night"] .album-ambient-backdrop { filter: brightness(.45); }
+    body[data-phase="night"] .ambient-orb { opacity: .35; }
+
+    /* okładki: tylko WAAPI (transform/opacity), bez konfliktujących transition */
+    .cover-crossfade-img { transition: none !important; will-change: transform, opacity; backface-visibility: hidden; }
+    body.is-playing .cover-crossfade-img.opacity-100 { transform: none !important; }
+
+    /* tekst jak w Spotify: lewa strona, bez blur/wipe/skali, przewijany tylko w swoim polu */
+    #lyrics-scroll-container, #cinema-lyrics-container { position: relative; text-align: left; }
+    #lyrics-scroll-container { max-height: min(460px, 60vh); }
+    .live-lyric-line { opacity: 1; color: rgba(255,255,255,.4); transition: color .2s ease; font-size: 1.25rem; }
+    .live-lyric-line.is-near, .live-lyric-line.is-past { opacity: 1; color: rgba(255,255,255,.4); }
+    .live-lyric-line:hover { opacity: 1 !important; color: rgba(255,255,255,.8); transform: none; }
+    .live-lyric-line.is-active { color: #fff; text-shadow: none; transform: none; }
+    #cinema-lyrics-container .live-lyric-line.is-active { animation: none; }
+    .live-lyric-line .lyric-tr { color: rgba(255,255,255,.34); }
+    .live-lyric-line.is-active .lyric-tr { color: rgb(var(--album-accent-2)); }
+
+    /* zakładki */
+    .tab-off { display: none !important; }
+    #tab-nav button { padding: .45rem 1rem; border-radius: 9999px; font-size: .8rem; font-weight: 700; color: #cbd5e1; border: 1px solid transparent; white-space: nowrap; transition: background .2s, color .2s; }
+    #tab-nav button:hover { background: rgba(255,255,255,.08); color: #fff; }
+    #tab-nav button.is-on { background: rgba(var(--album-accent-1), .28); border-color: rgba(var(--album-accent-2), .5); color: #fff; }
+    .q-item { display:block; width:100%; text-align:left; padding:.4rem .6rem; border-radius:.75rem; background:rgba(255,255,255,.04); }
+    .q-item:hover { background: rgba(255,255,255,.1); }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-white/20 selection:text-white">
@@ -848,10 +885,6 @@
           <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
             Tłumaczenie: <span id="translation-state-label">wł.</span>
           </button>
-
-          <button id="btn-toggle-smart" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
-            ✦ Smart Transitions
-          </button>
         </div>
       </div>
     </section>
@@ -1014,13 +1047,10 @@
       playedFromSearch: false,
       upcomingTrack: null,
       upcomingFetchedForTrackId: null,
-      smartFadeActive: false,
-      smartRestoredForTrackId: null,
       userPlaylists: [],
       openedPlaylist: null,
       openedPlaylistTracks: [],
       translationEnabled: true,
-      smartTransitions: true,
       trackSession: {
         trackId: null,
         countedSkip: false,
@@ -1291,20 +1321,55 @@
     }
 
     let deckSlot = 'a';
+    let coverUrl = '', lastCoverAnim = '';
+    const E = 'cubic-bezier(.22,1,.36,1)';
+    const COVER_ANIMS = {
+      fade:   { d: 420, e: 'ease-out', o: [{opacity:1},{opacity:0}], i: [{opacity:0},{opacity:1}] },
+      slide:  { d: 520, e: E, o: [{transform:'translate3d(0,0,0)'},{transform:'translate3d(-100%,0,0)'}], i: [{transform:'translate3d(100%,0,0)'},{transform:'translate3d(0,0,0)'}] },
+      rise:   { d: 520, e: E, o: [{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-100%,0)'}], i: [{transform:'translate3d(0,100%,0)'},{transform:'translate3d(0,0,0)'}] },
+      zoom:   { d: 520, e: E, o: [{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.18)'}], i: [{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}] },
+      flip:   { d: 620, e: E, o: [{opacity:1,transform:'perspective(900px) rotateY(0)'},{opacity:0,transform:'perspective(900px) rotateY(80deg)'}], i: [{opacity:0,transform:'perspective(900px) rotateY(-80deg)'},{opacity:1,transform:'perspective(900px) rotateY(0)'}] },
+      spin:   { d: 600, e: E, o: [{opacity:1,transform:'rotate(0) scale(1)'},{opacity:0,transform:'rotate(16deg) scale(.8)'}], i: [{opacity:0,transform:'rotate(-16deg) scale(.8)'},{opacity:1,transform:'rotate(0) scale(1)'}] },
+      swipe:  { d: 560, e: E, o: [{opacity:1,transform:'translate3d(0,0,0) rotate(0)'},{opacity:0,transform:'translate3d(110%,0,0) rotate(14deg)'}], i: [{opacity:.5,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}] },
+      spring: { d: 640, e: 'cubic-bezier(.34,1.56,.64,1)', o: [{opacity:1},{opacity:0}], i: [{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}] },
+      tilt:   { d: 600, e: E, o: [{opacity:1,transform:'perspective(900px) rotateX(0)'},{opacity:0,transform:'perspective(900px) rotateX(55deg)'}], i: [{opacity:0,transform:'perspective(900px) rotateX(-55deg)'},{opacity:1,transform:'perspective(900px) rotateX(0)'}] }
+    };
+    const COVER_NAMES = Object.keys(COVER_ANIMS);
+    function pickCoverAnim() {
+      let n; do { n = COVER_NAMES[Math.floor(Math.random() * COVER_NAMES.length)]; } while (n === lastCoverAnim);
+      lastCoverAnim = n; return COVER_ANIMS[n];
+    }
+    function warmTrack(t) {
+      try {
+        const u = t?.album?.images?.[0]?.url; if (u) { const im = new Image(); im.src = u; im.decode?.().catch(() => {}); }
+        const a = (t.artists || []).map(x => x.name).join(', ');
+        fetch(`https://lrclib.net/api/get?track_name=${encodeURIComponent(t.name)}&artist_name=${encodeURIComponent((t.artists||[])[0]?.name || a)}`).catch(() => {});
+      } catch {}
+    }
     function setCover(url) {
-      if (!url) return;
-      const incoming = deckSlot === 'a' ? document.getElementById('track-cover-b') : document.getElementById('track-cover-a');
-      const outgoing = deckSlot === 'a' ? document.getElementById('track-cover-a') : document.getElementById('track-cover-b');
-      incoming.src = url;
-      incoming.onload = () => {
-        incoming.classList.remove('opacity-0');
-        incoming.classList.add('opacity-100');
-        outgoing.classList.remove('opacity-100');
-        outgoing.classList.add('opacity-0');
-        deckSlot = deckSlot === 'a' ? 'b' : 'a';
-      };
+      if (!url || url === coverUrl) return;   // ta sama okładka (pauza, seek) = bez animacji
+      coverUrl = url;
       document.getElementById('cinema-cover-a').src = url;
       applyColorFromImageUrl(url);
+      const A = document.getElementById('track-cover-a'), B = document.getElementById('track-cover-b');
+      const inc = deckSlot === 'a' ? B : A, out = deckSlot === 'a' ? A : B;
+      const pre = new Image(); pre.src = url;
+      const go = () => {
+        if (coverUrl !== url) return;
+        inc.src = url;
+        (inc.decode ? inc.decode() : Promise.resolve()).catch(() => {}).then(() => {
+          if (coverUrl !== url) return;
+          [inc, out].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+          const c = pickCoverAnim(), opt = { duration: c.d, easing: c.e, fill: 'both' };
+          inc.classList.replace('opacity-0', 'opacity-100');
+          out.classList.replace('opacity-100', 'opacity-0');
+          inc.style.zIndex = 2; out.style.zIndex = 1;
+          const finish = a => a.finished.then(() => a.cancel()).catch(() => {});
+          finish(out.animate(c.o, opt)); finish(inc.animate(c.i, opt));
+          deckSlot = deckSlot === 'a' ? 'b' : 'a';
+        });
+      };
+      pre.decode ? pre.decode().then(go, go) : (pre.onload = go);
     }
 
     async function tryLoadAnimatedCanvas(track) {
@@ -1434,64 +1499,28 @@
 
     async function prefetchUpcomingTrackIfNeeded(remMs) {
       if (!state.currentTrack || !state.accessToken) return;
+      const pill = document.getElementById('upcoming-track-pill');
       const trackId = state.currentTrack.id || state.currentTrack.uri;
-      if (remMs > 15000 || remMs <= 0) {
-        document.getElementById('upcoming-track-pill').classList.add('hidden');
-        document.getElementById('upcoming-track-pill').classList.remove('inline-flex');
-        return;
-      }
-
-      if (state.upcomingFetchedForTrackId !== trackId) {
+      if (state.upcomingFetchedForTrackId !== trackId && (state.durationMs - remMs) > 1500) {
         state.upcomingFetchedForTrackId = trackId;
         state.upcomingTrack = null;
-
         try {
           const qData = await spotifyApi('/me/player/queue');
-          const nextInQueue = (qData?.queue || []).find(item => item && item.uri && item.uri !== state.currentTrack.uri);
-          if (nextInQueue) {
-            state.upcomingTrack = nextInQueue;
-          } else if (state.playedFromSearch) {
-            state.upcomingTrack = await findSimilarTrackForCurrent();
-          }
+          if ((state.currentTrack?.id || state.currentTrack?.uri) !== trackId) return;
+          state.queueCache = qData?.queue || [];
+          const nextInQueue = state.queueCache.find(item => item && item.uri && item.uri !== state.currentTrack.uri);
+          if (nextInQueue) state.upcomingTrack = nextInQueue;
+          else if (state.playedFromSearch) state.upcomingTrack = await findSimilarTrackForCurrent();
         } catch {}
+        if (state.upcomingTrack) warmTrack(state.upcomingTrack);
+        window.dispatchEvent(new Event('zjava-queue'));
       }
-
-      if (state.upcomingTrack) {
+      if (state.upcomingTrack && remMs > 0 && remMs <= 15000) {
         const artists = (state.upcomingTrack.artists || []).map(a => a.name).join(', ');
         document.getElementById('upcoming-track-text').textContent = `${state.upcomingTrack.name} — ${artists}`;
-        const pill = document.getElementById('upcoming-track-pill');
-        pill.classList.remove('hidden');
-        pill.classList.add('inline-flex');
-      }
-    }
-
-    // Płynne przejście głośności (Smart Transitions) przed końcem i na starcie utworu
-    async function handleSmartTransitions(remMs, posMs) {
-      if (!state.smartTransitions || !state.isPlaying || !state.player) return;
-      const trackId = state.currentTrack?.id || state.currentTrack?.uri || 'track';
-
-      // Przywrócenie głośności po zmianie utworu
-      if (state.smartFadeActive && posMs < 3500 && state.smartRestoredForTrackId !== trackId) {
-        state.smartRestoredForTrackId = trackId;
-        state.smartFadeActive = false;
-        try {
-          await state.player.setVolume(state.volume);
-        } catch {}
-        return;
-      }
-
-      // Wyciszenie na ostatnie 4 sekundy utworu
-      if (remMs > 0 && remMs <= 4000 && !state.smartFadeActive) {
-        state.smartFadeActive = true;
-        const ratio = Math.max(0.08, remMs / 4000);
-        try {
-          await state.player.setVolume(Number((state.volume * ratio).toFixed(3)));
-        } catch {}
-      } else if (state.smartFadeActive && remMs > 0 && remMs <= 4000) {
-        const ratio = Math.max(0.08, remMs / 4000);
-        try {
-          await state.player.setVolume(Number((state.volume * ratio).toFixed(3)));
-        } catch {}
+        pill.classList.remove('hidden'); pill.classList.add('inline-flex');
+      } else {
+        pill.classList.add('hidden'); pill.classList.remove('inline-flex');
       }
     }
 
@@ -1504,7 +1533,6 @@
       if (prevId !== nextId) {
         state.upcomingTrack = null;
         state.upcomingFetchedForTrackId = null;
-        state.smartFadeActive = false;
         document.getElementById('upcoming-track-pill').classList.add('hidden');
         document.getElementById('upcoming-track-pill').classList.remove('inline-flex');
       }
@@ -1569,7 +1597,6 @@
 
       if (dur > 0 && state.currentTrack) {
         prefetchUpcomingTrackIfNeeded(rem);
-        handleSmartTransitions(rem, pos);
       }
 
       const now = performance.now();
@@ -1829,6 +1856,12 @@
       });
     }
 
+    function centerLyric(c, el, instant) {
+      if (!c || !el) return;
+      const top = el.offsetTop - (c.clientHeight - el.offsetHeight) / 2;
+      c.scrollTo({ top: Math.max(0, top), behavior: instant ? 'auto' : 'smooth' });
+    }
+
     function syncLyricsHighlight(posMs) {
       if (!state.lyrics.lines.length) return;
       let active = -1;
@@ -1851,7 +1884,7 @@
           else if (Math.abs(idx - active) <= 2) el.classList.add('is-near');
         });
         if (!state.lyrics.userScrolling && active >= 0 && els[active]) {
-          els[active].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          centerLyric(container, els[active]);
         }
       });
     }
@@ -2441,27 +2474,32 @@
       }
     }
 
-    async function nextTrack() {
-      const btn = document.getElementById('btn-next');
-      triggerButtonAnim(btn, 'animate-skipSweep');
-      registerSkipIfNeeded();
+    function showOptimistic(t) {
+      renderTrackUI(t);
+      state.positionMs = 0; state.lastPosPerf = performance.now();
+      if (t.duration_ms) state.durationMs = t.duration_ms;
+      updateProgressUI();
+    }
 
-      // Jeśli utwór pochodzi z wyszukiwarki, dobieramy i puszczamy podobny utwór jak w Spotify
+    async function nextTrack() {
+      triggerButtonAnim(document.getElementById('btn-next'), 'animate-skipSweep');
+      registerSkipIfNeeded();
+      const up = state.upcomingTrack;
+      if (up) showOptimistic(up);   // UI reaguje od razu, bez czekania na SDK
+
       if (state.playedFromSearch && state.deviceId) {
-        const similar = state.upcomingTrack || await findSimilarTrackForCurrent();
+        const similar = up || await findSimilarTrackForCurrent();
         if (similar?.uri) {
-          await playSingleTrackUri(similar.uri, similar.name, similar);
+          if (!up) showOptimistic(similar);
+          playSingleTrackUri(similar.uri, similar.name, similar);
           return;
         }
       }
-
       if (state.player) {
-        try {
-          await state.player.nextTrack();
-        } catch {
+        state.player.nextTrack().catch(async () => {
           const similar = await findSimilarTrackForCurrent();
-          if (similar?.uri) await playSingleTrackUri(similar.uri, similar.name, similar);
-        }
+          if (similar?.uri) playSingleTrackUri(similar.uri, similar.name, similar);
+        });
       }
     }
 
@@ -2511,7 +2549,6 @@
     async function setVolumePercent(pct) {
       const clamped = Math.max(0, Math.min(100, Number(pct)));
       state.volume = clamped / 100;
-      state.smartFadeActive = false;
       if (clamped > 0) state.lastVolume = state.volume;
       document.getElementById('volume-value').textContent = `${clamped}%`;
       document.getElementById('volume-slider').value = String(clamped);
@@ -2532,7 +2569,7 @@
       modal.setAttribute('aria-hidden', String(!open));
       if (open && state.lyrics.activeIdx >= 0) {
         const els = document.getElementById('cinema-lyrics-container').querySelectorAll('.live-lyric-line');
-        els[state.lyrics.activeIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        centerLyric(document.getElementById('cinema-lyrics-container'), els[state.lyrics.activeIdx], true);
       }
     }
 
@@ -2594,16 +2631,6 @@
         e.currentTarget.classList.toggle('is-active-mode', state.translationEnabled);
         document.body.classList.toggle('hide-translations', !state.translationEnabled);
         toast(state.translationEnabled ? 'Tłumaczenie na polski: włączone' : 'Tłumaczenie na polski: wyłączone');
-      });
-      document.getElementById('btn-toggle-smart').addEventListener('click', e => {
-        triggerButtonAnim(e.currentTarget, 'animate-btnBounce');
-        state.smartTransitions = !state.smartTransitions;
-        e.currentTarget.classList.toggle('is-active-mode', state.smartTransitions);
-        if (!state.smartTransitions && state.player) {
-          state.smartFadeActive = false;
-          state.player.setVolume(state.volume).catch(() => {});
-        }
-        toast(state.smartTransitions ? '✦ Smart Transitions włączone' : '✦ Smart Transitions wyłączone');
       });
 
       document.getElementById('btn-open-cinema').addEventListener('click', () => setCinemaOpen(true));
@@ -2672,6 +2699,10 @@
       }, 2000);
 
       setInterval(updateProgressUI, 250);
+      (function lyricLoop() {
+        if (state.isPlaying && !document.hidden && state.lyrics.lines.length) syncLyricsHighlight(getInterpolatedPosMs());
+        requestAnimationFrame(lyricLoop);
+      })();
       setInterval(() => {
         saveStats();
         renderStatsPanel();
@@ -2685,227 +2716,174 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LS = { vol: 'zjava_fm_volume', anim: 'zjava_fm_cover_anim' };
+const esc = t => escapeHtml(String(t ?? ''));
 
-/* ===== GŁOŚNOŚĆ: stabilna, niezależna od fade'ów ===== */
-let fadeMul = 1;
-async function applyVol() {
-  if (!state.player) return;
-  try { await state.player.setVolume(Math.max(0, Math.min(1, state.volume * fadeMul))); } catch {}
+/* ===== Pora dnia w Polsce: dzień (jasno) → popołudnie (najjaśniej) → wieczór (ciemno) → noc (bardzo ciemno) ===== */
+const PHASES = {
+  morning:   { hello: 'Dzień dobry',          label: 'Dzień',      meta: '#1b2335' },
+  afternoon: { hello: 'Miłego popołudnia',    label: 'Popołudnie', meta: '#2f3a5c' },
+  evening:   { hello: 'Dobry wieczór',        label: 'Wieczór',    meta: '#0b0d16' },
+  night:     { hello: 'Dobranoc, nocny słuchaczu', label: 'Noc',   meta: '#020307' }
+};
+const warsawParts = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'long', day: 'numeric', month: 'long' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { h: Number(p.hour) % 24, time: `${p.hour}:${p.minute}`, date: `${p.weekday}, ${p.day} ${p.month}` };
+};
+const phaseOf = h => h >= 6 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 22 ? 'evening' : 'night';
+function tickPhase() {
+  const w = warsawParts(), ph = phaseOf(w.h);
+  document.body.dataset.phase = ph;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', PHASES[ph].meta);
+  if ($('home-hello')) { $('home-hello').textContent = PHASES[ph].hello; $('home-time').textContent = `${w.time} • ${w.date} • ${PHASES[ph].label}`; }
 }
-window.handleSmartTransitions = async (rem) => {
-  const target = (state.smartTransitions && state.isPlaying && rem > 0 && rem <= 4000)
-    ? Math.max(0.15, rem / 4000) : 1;
-  if (Math.abs(target - fadeMul) > 0.04 || (target === 1 && fadeMul !== 1)) {
-    fadeMul = target; applyVol();
+
+/* ===== Zakładki + strona główna ===== */
+const main = document.querySelector('main');
+const [secPlayer, secLyrics, secLists, secStats] = [...main.children];
+secPlayer.dataset.tab = 'player'; secLyrics.dataset.tab = 'player';
+secLists.dataset.tab = 'library'; secStats.dataset.tab = 'stats';
+
+const home = document.createElement('section');
+home.dataset.tab = 'home';
+home.className = 'app-layer lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-4';
+home.innerHTML = `
+  <div class="lg:col-span-12 px-1">
+    <h2 id="home-hello" class="text-2xl sm:text-3xl font-black tracking-tight text-white">Cześć</h2>
+    <p id="home-time" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+  </div>
+  <div class="lg:col-span-7 deck-surface rounded-3xl p-5 flex items-center gap-4">
+    <img id="home-cover" src="https://placehold.co/256x256/131724/cbd5e1?text=zjava.fm" alt="" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover shrink-0" />
+    <div class="min-w-0 flex-1">
+      <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Teraz gra</div>
+      <div id="home-title" class="text-lg sm:text-2xl font-black text-white truncate">Wybierz utwór</div>
+      <div id="home-artist" class="text-sm text-slate-300 truncate">zjava.fm • TOP 1 RADIO WORLDWIDE</div>
+      <div class="flex items-center gap-2 mt-3 flex-wrap">
+        <button id="home-prev" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-white anim-btn" title="Poprzedni">⏮</button>
+        <button id="home-play" type="button" class="px-4 py-1.5 rounded-xl accent-pill-btn font-bold text-sm text-white anim-btn">▶ Graj</button>
+        <button id="home-next" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-white anim-btn" title="Następny">⏭</button>
+        <button id="home-open" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-slate-200 anim-btn">Otwórz odtwarzacz</button>
+      </div>
+    </div>
+  </div>
+  <div class="lg:col-span-5 frameless-zone rounded-3xl p-5">
+    <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300 mb-3">Twój dzień</div>
+    <div class="grid grid-cols-2 gap-2.5 text-center">
+      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-min" class="text-2xl font-black text-white tabular-nums">0</div><div class="text-[10px] text-slate-300">Minut dziś</div></div>
+      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-done" class="text-2xl font-black text-amber-300 tabular-nums">0</div><div class="text-[10px] text-slate-300">Wysłuchanych</div></div>
+      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-skip" class="text-2xl font-black text-rose-300 tabular-nums">0</div><div class="text-[10px] text-slate-300">Skipniętych</div></div>
+      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-streak" class="text-2xl font-black text-white tabular-nums">1</div><div class="text-[10px] text-slate-300">🔥 Streak (dni)</div></div>
+    </div>
+  </div>
+  <div class="lg:col-span-7 deck-surface rounded-3xl p-5">
+    <div class="flex items-center justify-between mb-3"><h3 class="font-black text-white">Następne w kolejce</h3><button type="button" data-go="library" class="text-xs font-bold text-rose-300 hover:text-white">Biblioteka →</button></div>
+    <div id="home-queue" class="space-y-1.5 text-xs"></div>
+  </div>
+  <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 text-xs text-slate-300 space-y-2">
+    <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Skróty</div>
+    <div><code class="text-white">Spacja</code> play/pauza • <code class="text-white">N</code>/<code class="text-white">P</code> następny/poprzedni</div>
+    <div><code class="text-white">←</code>/<code class="text-white">→</code> ±5 s • <code class="text-white">F</code> lub <code class="text-white">L</code> tekst na pełnym ekranie</div>
+    <div><code class="text-white">1</code>–<code class="text-white">4</code> przełączanie zakładek</div>
+  </div>`;
+const queueSec = document.createElement('section');
+queueSec.dataset.tab = 'library';
+queueSec.className = 'app-layer lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 min-h-[370px]';
+queueSec.innerHTML = `<div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3"><h2 class="text-lg font-black text-white">Up Next</h2><span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">Kolejka Spotify</span></div><div id="lib-queue" class="space-y-1.5 text-xs max-h-[320px] overflow-y-auto custom-scroll pr-1"></div>`;
+main.prepend(home);
+main.insertBefore(queueSec, secStats);
+
+const TABS = [['home', 'Główna'], ['player', 'Odtwarzacz'], ['library', 'Biblioteka'], ['stats', 'Statystyki']];
+const nav = document.createElement('nav');
+nav.id = 'tab-nav';
+nav.className = 'app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3 flex gap-1.5 overflow-x-auto';
+nav.innerHTML = TABS.map(([k, n]) => `<button type="button" data-tab-btn="${k}">${n}</button>`).join('');
+main.before(nav);
+function showTab(name, push = true) {
+  if (!TABS.some(t => t[0] === name)) name = 'home';
+  [...main.children].forEach(el => { if (el.dataset.tab) el.classList.toggle('tab-off', el.dataset.tab !== name); });
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('is-on', b.dataset.tabBtn === name));
+  if (push) { try { history.replaceState(null, '', '#' + name); } catch {} }
+  if (name === 'player' && state.lyrics.activeIdx >= 0) setTimeout(() => centerLyric($('lyrics-scroll-container'), $('lyrics-scroll-container').querySelector('.is-active'), true), 0);
+  if (name === 'home' || name === 'library') refreshQueue(true);
+}
+nav.addEventListener('click', e => { const b = e.target.closest('button[data-tab-btn]'); if (b) showTab(b.dataset.tabBtn); });
+home.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) showTab(g.dataset.go); });
+$('home-open').onclick = () => showTab('player');
+$('home-play').onclick = () => togglePlayPause();
+$('home-next').onclick = () => nextTrack();
+$('home-prev').onclick = () => prevTrack();
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1), false));
+
+/* ===== Kolejka (Spotify API) ===== */
+let lastQ = 0;
+function renderQueue() {
+  const q = (state.queueCache || []).filter(Boolean);
+  const html = n => q.slice(0, n).map((t, i) => `<button type="button" class="q-item truncate text-slate-200" data-u="${esc(t.uri)}" data-n="${esc(t.name)}">${i + 1}. ${esc(t.name)} <span class="text-slate-400">— ${esc((t.artists || []).map(a => a.name).join(', '))}</span></button>`).join('')
+    || '<span class="text-slate-400">Kolejka pusta lub zaloguj się przez Spotify.</span>';
+  $('home-queue').innerHTML = html(5); $('lib-queue').innerHTML = html(15);
+}
+async function refreshQueue(force) {
+  if (!state.accessToken || (!force && Date.now() - lastQ < 5000)) return renderQueue();
+  lastQ = Date.now();
+  try { state.queueCache = (await spotifyApi('/me/player/queue'))?.queue || []; } catch {}
+  renderQueue();
+}
+document.addEventListener('click', e => { const b = e.target.closest('.q-item'); if (b) playSingleTrackUri(b.dataset.u, b.dataset.n); });
+window.addEventListener('zjava-queue', renderQueue);
+renderQueue();
+
+/* ===== Reakcja na zmianę utworu: strona główna, tytuł karty, Media Session ===== */
+const origRender = window.renderTrackUI;
+window.renderTrackUI = t => {
+  origRender(t);
+  if (!t) return;
+  const artists = (t.artists || []).map(a => a.name).join(', ');
+  const cover = t.album?.images?.[0]?.url || '';
+  $('home-title').textContent = t.name; $('home-artist').textContent = artists;
+  if (cover) $('home-cover').src = cover;
+  document.title = `${t.name} • zjava.fm`;
+  if ('mediaSession' in navigator) {
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: artists, album: t.album?.name || '', artwork: cover ? [{ src: cover, sizes: '640x640' }] : [] }); } catch {}
   }
 };
-const origSetVol = window.setVolumePercent;
-window.setVolumePercent = async pct => {
-  fadeMul = 1;
-  await origSetVol(pct);
-  try { localStorage.setItem(LS.vol, String(Math.round(state.volume * 100))); } catch {}
-};
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { fadeMul = 1; applyVol(); } });
-try {
-  const saved = localStorage.getItem(LS.vol);
-  if (saved !== null) setTimeout(() => origSetVol(Number(saved)), 0);
-} catch {}
+if ('mediaSession' in navigator) {
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
+  h('play', () => state.player?.resume()); h('pause', () => state.player?.pause());
+  h('nexttrack', () => nextTrack()); h('previoustrack', () => prevTrack());
+}
+setInterval(() => {
+  $('home-play').textContent = state.isPlaying ? '⏸ Pauza' : '▶ Graj';
+  $('home-min').textContent = $('stat-minutes-today').textContent; $('home-done').textContent = $('stat-completed-today').textContent;
+  $('home-skip').textContent = $('stat-skipped-today').textContent; $('home-streak').textContent = $('streak-days-count').textContent;
+}, 700);
 
-/* ===== TEKST: wipe w obrębie wersu, blur, autoscroll z pauzą ===== */
-const css = document.createElement('style');
-css.textContent = `
-.live-lyric-line:not(.is-active):not(.is-near){filter:blur(.8px)}
-.live-lyric-line.is-active{transform:scale(1.04)}
-.live-lyric-line.is-active>span:first-child{
-  background:linear-gradient(90deg,#fff calc(var(--p,0)*1%),rgba(255,255,255,.38) calc(var(--p,0)*1%));
-  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.cover-stage{perspective:900px}
-#xtra select,#xtra button{background:#07090f;border:1px solid rgba(255,255,255,.12);border-radius:.75rem;padding:.35rem .6rem;font-size:.75rem;color:#fff}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
-document.head.appendChild(css);
-
-const origSync = window.syncLyricsHighlight;
-window.syncLyricsHighlight = pos => {
-  origSync(pos);
-  const L = state.lyrics.lines, i = state.lyrics.activeIdx;
-  if (i < 0 || !L[i]) return;
-  const start = L[i].timeMs, end = L[i + 1]?.timeMs ?? start + 4500;
-  const p = Math.max(0, Math.min(100, ((pos - start) / Math.max(1, end - start)) * 100));
-  document.querySelectorAll(`.live-lyric-line[data-idx="${i}"]>span:first-child`)
-    .forEach(s => s.style.setProperty('--p', p.toFixed(1)));
-};
+/* ===== Tekst: ręczne przewijanie wstrzymuje autoscroll na 3,5 s, strona zostaje wolna ===== */
 ['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
   const el = $(id);
   const pause = () => {
-    state.lyrics.userScrolling = true;
-    clearTimeout(state.lyrics.scrollTimer);
-    state.lyrics.scrollTimer = setTimeout(() => {
-      state.lyrics.userScrolling = false;
-      el.querySelector('.is-active')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 4000);
+    state.lyrics.userScrolling = true; clearTimeout(state.lyrics.scrollTimer);
+    state.lyrics.scrollTimer = setTimeout(() => { state.lyrics.userScrolling = false; centerLyric(el, el.querySelector('.is-active')); }, 3500);
   };
   el.addEventListener('wheel', pause, { passive: true });
   el.addEventListener('touchmove', pause, { passive: true });
 });
 
-/* ===== PRZEJŚCIA OKŁADEK (14 stylów + losowy bez powtórzeń) ===== */
-const T = (o, i, d = 700, e = 'cubic-bezier(.22,1,.36,1)') => ({ o, i, d, e });
-const ANIMS = {
-  'Crossfade':      T([{opacity:1},{opacity:0}], [{opacity:0},{opacity:1}], 600, 'ease'),
-  'Flip 3D':        T([{transform:'rotateY(0)',opacity:1},{transform:'rotateY(90deg)',opacity:0}], [{transform:'rotateY(-90deg)',opacity:0},{transform:'rotateY(0)',opacity:1}]),
-  'Slide w lewo':   T([{transform:'translateX(0)'},{transform:'translateX(-100%)'}], [{transform:'translateX(100%)'},{transform:'translateX(0)'}]),
-  'Slide w górę':   T([{transform:'translateY(0)'},{transform:'translateY(-100%)'}], [{transform:'translateY(100%)'},{transform:'translateY(0)'}]),
-  'Blur-zoom':      T([{opacity:1,filter:'blur(0)',transform:'scale(1)'},{opacity:0,filter:'blur(18px)',transform:'scale(1.3)'}], [{opacity:0,filter:'blur(18px)',transform:'scale(.8)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}]),
-  'Vinyl spin':     T([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX(60%) rotate(200deg)',opacity:0}], [{transform:'translateX(-60%) rotate(-200deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}], 850),
-  'Rotate':         T([{transform:'rotate(0) scale(1)',opacity:1},{transform:'rotate(25deg) scale(.6)',opacity:0}], [{transform:'rotate(-25deg) scale(.6)',opacity:0},{transform:'rotate(0) scale(1)',opacity:1}]),
-  'Card swipe':     T([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX(120%) rotate(18deg)',opacity:0}], [{transform:'scale(.9)',opacity:.4},{transform:'scale(1)',opacity:1}]),
-  'Perspective tilt':T([{transform:'rotateX(0) rotateY(0)',opacity:1},{transform:'rotateX(50deg) rotateY(-30deg) translateZ(-80px)',opacity:0}], [{transform:'rotateX(-50deg) rotateY(30deg) translateZ(-80px)',opacity:0},{transform:'rotateX(0) rotateY(0)',opacity:1}]),
-  'Iris reveal':    T([{opacity:1},{opacity:1}], [{clipPath:'circle(0% at 50% 50%)',opacity:1},{clipPath:'circle(75% at 50% 50%)',opacity:1}], 800),
-  'Glitch':         T([{opacity:1,transform:'translateX(0)'},{opacity:1,transform:'translateX(-6%) skewX(8deg)',offset:.4},{opacity:0,transform:'translateX(6%)'}], [{opacity:0,filter:'hue-rotate(90deg)',transform:'translateX(6%)'},{opacity:1,filter:'hue-rotate(-60deg)',transform:'translateX(-4%) skewX(-6deg)',offset:.5},{opacity:1,filter:'hue-rotate(0)',transform:'translateX(0)'}], 550, 'steps(7,end)'),
-  'Elastic spring': T([{transform:'scale(1)',opacity:1},{transform:'scale(.5)',opacity:0}], [{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}], 900, 'cubic-bezier(.34,1.8,.5,1)'),
-  'Cube':           T([{transform:'rotateY(0) translateZ(0)'},{transform:'rotateY(-90deg) translateX(-50%)',opacity:0}], [{transform:'rotateY(90deg) translateX(50%)',opacity:0},{transform:'rotateY(0)',opacity:1}], 800),
-  'Ken Burns':      T([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.15)'}], [{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}], 1100, 'ease-out')
-};
-const names = Object.keys(ANIMS);
-let lastAnim = '', chosen = 'random';
-try { chosen = localStorage.getItem(LS.anim) || 'random'; } catch {}
-const pickAnim = () => {
-  if (chosen !== 'random' && ANIMS[chosen]) return chosen;
-  let n; do { n = names[Math.floor(Math.random() * names.length)]; } while (n === lastAnim && names.length > 1);
-  return n;
-};
-let slot = 'a';
-window.setCover = url => {
-  if (!url) return;
-  const a = $('track-cover-a'), b = $('track-cover-b');
-  const inc = slot === 'a' ? b : a, out = slot === 'a' ? a : b;
-  inc.parentElement.classList.add('cover-stage');
-  inc.onload = () => {
-    inc.onload = null;
-    const name = RM ? 'Crossfade' : pickAnim(); lastAnim = name;
-    const cfg = ANIMS[name], opt = { duration: cfg.d, easing: cfg.e, fill: 'none' };
-    inc.style.willChange = out.style.willChange = 'transform, opacity';
-    inc.classList.replace('opacity-0', 'opacity-100');
-    out.classList.replace('opacity-100', 'opacity-0');
-    const done = [out.animate(cfg.o, opt).finished, inc.animate(cfg.i, opt).finished];
-    Promise.allSettled(done).then(() => { inc.style.willChange = out.style.willChange = ''; });
-    slot = slot === 'a' ? 'b' : 'a';
-  };
-  inc.src = url;
-  $('cinema-cover-a').src = url;
-  applyColorFromImageUrl(url);
-};
-
-/* ===== PANEL: ustawienia, sleep timer, kolejka, znajomi, aktywni ===== */
-const sec = document.createElement('section');
-sec.id = 'xtra';
-sec.className = 'app-layer lg:col-span-12 deck-surface rounded-3xl p-5 grid grid-cols-1 md:grid-cols-3 gap-5';
-sec.innerHTML = `
-<div class="space-y-3"><h3 class="font-black">Ustawienia</h3>
-  <label class="block text-xs text-slate-300">Animacja okładek<br>
-    <select id="x-anim"><option value="random">Losowa</option>${names.map(n => `<option>${n}</option>`).join('')}</select></label>
-  <label class="block text-xs text-slate-300">Sleep timer<br>
-    <select id="x-sleep"><option value="0">Wyłączony</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
-    <span id="x-sleep-left" class="ml-2 font-mono"></span></label>
-  <div id="x-audio" class="text-xs text-slate-400">Audio: —</div>
-  <div class="text-xs text-slate-300">Aktywni teraz: <strong id="x-online" class="text-white">—</strong> <span id="x-online-src" class="text-slate-500"></span></div></div>
-<div><h3 class="font-black mb-2">Up Next</h3><div id="x-queue" class="space-y-1 text-xs max-h-48 overflow-y-auto custom-scroll"></div></div>
-<div><h3 class="font-black mb-2">Znajomi na Spotify</h3><div id="x-friends" class="space-y-1.5 text-xs"></div></div>`;
-document.querySelector('main').appendChild(sec);
-
-$('x-anim').value = chosen;
-$('x-anim').onchange = e => { chosen = e.target.value; try { localStorage.setItem(LS.anim, chosen); } catch {} };
-
-/* Sleep timer: wyciszenie przez fadeMul, state.volume zostaje nietknięte */
-let sleepEnd = 0, sleepTick = null;
-$('x-sleep').onchange = e => {
-  clearInterval(sleepTick); sleepEnd = 0; $('x-sleep-left').textContent = '';
-  const min = Number(e.target.value); if (!min) { fadeMul = 1; applyVol(); return; }
-  sleepEnd = Date.now() + min * 60000;
-  sleepTick = setInterval(() => {
-    const left = sleepEnd - Date.now();
-    $('x-sleep-left').textContent = left > 0 ? fmtTime(left) : '';
-    if (left <= 20000 && left > 0) { fadeMul = Math.max(0.02, left / 20000); applyVol(); }
-    if (left <= 0) {
-      clearInterval(sleepTick); state.player?.pause().catch(() => {});
-      setTimeout(() => { fadeMul = 1; applyVol(); $('x-sleep').value = '0'; }, 800);
-    }
-  }, 500);
-};
-
-/* Kolejka (Spotify API: podgląd + klik = odtwórz) */
-let lastQ = '';
-async function refreshQueue() {
-  if (!state.accessToken || !state.currentTrack) return;
-  const id = state.currentTrack.uri; if (id === lastQ) return; lastQ = id;
-  try {
-    const q = await spotifyApi('/me/player/queue');
-    $('x-queue').innerHTML = (q?.queue || []).slice(0, 12).map((t, i) =>
-      `<button class="block w-full text-left truncate hover:text-white text-slate-300" data-u="${t.uri}" data-n="${escapeHtml(t.name)}">${i + 1}. ${escapeHtml(t.name)} — ${escapeHtml((t.artists || []).map(a => a.name).join(', '))}</button>`).join('')
-      || '<span class="text-slate-500">Kolejka pusta</span>';
-    $('x-queue').querySelectorAll('button').forEach(b => b.onclick = () => playSingleTrackUri(b.dataset.u, b.dataset.n));
-  } catch (e) { $('x-queue').textContent = e.status === 429 ? 'Limit zapytań, spróbuj za chwilę' : 'Kolejka niedostępna'; }
-}
-setInterval(refreshQueue, 3000);
-
-/* Znajomi: dane demo + adapter pod własny backend */
-const FRIENDS_ADAPTER = { fetch: async () => null }; // zwróć [{name,title,artist,playing,ts}]
-const DEMO_FRIENDS = [
-  { name: 'Ola', title: 'Blinding Lights', artist: 'The Weeknd', playing: true },
-  { name: 'Kuba', title: 'Starboy', artist: 'The Weeknd', playing: false, ts: Date.now() - 12 * 60000 },
-  { name: 'Marta', title: 'As It Was', artist: 'Harry Styles', playing: false, ts: Date.now() - 95 * 60000 }
-];
-async function renderFriends() {
-  let list = null; try { list = await FRIENDS_ADAPTER.fetch(); } catch {}
-  const demo = !list; list = list || DEMO_FRIENDS;
-  $('x-friends').innerHTML = list.map((f, i) => `
-    <div class="flex items-center justify-between gap-2 bg-white/[0.04] rounded-xl px-2.5 py-1.5">
-      <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(f.name)}: ${escapeHtml(f.title)}</div>
-        <div class="text-slate-400 truncate">${escapeHtml(f.artist)} • ${f.playing ? 'Słucha teraz' : Math.max(1, Math.round((Date.now() - f.ts) / 60000)) + ' min temu'}</div></div>
-      <button data-i="${i}">▶</button></div>`).join('') + (demo ? '<div class="text-[10px] text-slate-500">dane demonstracyjne</div>' : '');
-  $('x-friends').querySelectorAll('button').forEach(b => b.onclick = () => {
-    const f = list[b.dataset.i]; $('track-search-input').value = `${f.title} ${f.artist}`; searchTracks($('track-search-input').value);
-  });
-}
-renderFriends(); setInterval(renderFriends, 60000);
-
-/* Aktywni użytkownicy: SSE jeśli podasz URL, inaczej symulacja */
-const PRESENCE_URL = ''; // np. 'https://twoj-backend/presence/stream' (zdarzenia: {"online":42})
-(function presence() {
-  const set = (n, src) => { $('x-online').textContent = n; $('x-online-src').textContent = src; };
-  if (PRESENCE_URL && window.EventSource) {
-    const es = new EventSource(PRESENCE_URL);
-    es.onmessage = ev => { try { set(JSON.parse(ev.data).online, ''); } catch {} };
-    es.onerror = () => set('—', '(brak połączenia, ponawiam)');
-  } else {
-    let n = 18; set(n, '(demo)');
-    setInterval(() => { n = Math.max(5, n + Math.round(Math.random() * 4 - 2)); set(n, '(demo)'); }, 5000);
-  }
-})();
-
-/* Stan audio i błędy */
-const hook = setInterval(() => {
-  if (!state.player) return; clearInterval(hook);
-  state.player.addListener('playback_error', ({ message }) => {
-    $('x-audio').textContent = 'Audio: błąd, ponawiam…'; toast('Błąd odtwarzania: ' + message, true);
-    setTimeout(() => state.player.resume().then(() => $('x-audio').textContent = 'Audio: OK').catch(() => {}), 1500);
-  });
-  state.player.addListener('player_state_changed', s => {
-    if (s) $('x-audio').textContent = s.loading ? 'Audio: buforowanie…' : 'Audio: OK';
-  });
-}, 1000);
-
-/* Skróty: strzałki i L (blokada w polach tekstowych) */
+/* ===== Głośność zapamiętywana + skróty ===== */
+try { const v = localStorage.getItem('zjava_fm_volume'); if (v !== null) setTimeout(() => setVolumePercent(Number(v)), 0); } catch {}
+$('volume-slider').addEventListener('change', e => { try { localStorage.setItem('zjava_fm_volume', e.target.value); } catch {} });
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || e.ctrlKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
   if (e.key === 'ArrowRight') seekTo(Math.min(state.durationMs, getInterpolatedPosMs() + 5000));
   else if (e.key === 'ArrowLeft') seekTo(Math.max(0, getInterpolatedPosMs() - 5000));
-  else if (e.key.toLowerCase() === 'l') setCinemaOpen(!$('cinema-lyrics-modal').classList.contains('is-open'));
+  else if (k === 'l') setCinemaOpen(!$('cinema-lyrics-modal').classList.contains('is-open'));
+  else if (['1', '2', '3', '4'].includes(k)) showTab(TABS[Number(k) - 1][0]);
 });
-})();
 
-  </script>
+tickPhase(); setInterval(tickPhase, 30000);
+showTab(location.hash.slice(1) || 'home', false);
+})();
+</script>
+
 </body>
 </html>

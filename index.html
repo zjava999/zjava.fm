@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zjava.fm — TOP 1 RADIO WORLDWIDE • SAME BANGERY</title>
+  <title>zjava.fm — TOP 1 ONLINE RADIO • SAME BANGERY</title>
   <meta name="theme-color" content="#06080e" />
   <meta name="description" content="zjava.fm — radio na Spotify z tekstami na żywo, tłumaczeniem, playlistami i statystykami słuchacza." />
   <link rel="preconnect" href="https://api.spotify.com" crossorigin />
@@ -28,7 +28,7 @@
             },
             studioPulse: {
               '0%, 100%': { opacity: '0.72', transform: 'scale(0.985)' },
-              '50%': { opacity: '1', transform: 'scale(1.03)' },
+              '50%': { opacity: '1', transform: 'scale(1.035)' },
             },
             tiktokFlame: {
               '0%, 100%': { transform: 'scale(1) rotate(-3deg)', filter: 'drop-shadow(0 0 8px rgba(251, 146, 60, 0.7))' },
@@ -63,6 +63,11 @@
             lyricPulse: {
               '0%, 100%': { transform: 'translateX(8px) scale(1.03)' },
               '50%': { transform: 'translateX(12px) scale(1.06)' },
+            },
+            heroPulseRing: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.75' },
+              '70%': { transform: 'scale(1.28)', opacity: '0' },
+              '100%': { transform: 'scale(1.32)', opacity: '0' },
             }
           },
           animation: {
@@ -76,7 +81,8 @@
             btnBounce: 'btnBounce 0.36s cubic-bezier(.22,1,.36,1)',
             btnNudgeLeft: 'btnNudgeLeft 0.34s cubic-bezier(.22,1,.36,1)',
             ambientOrbFloat: 'ambientOrbFloat 16s ease-in-out infinite',
-            lyricPulse: 'lyricPulse 2.4s ease-in-out infinite'
+            lyricPulse: 'lyricPulse 2.4s ease-in-out infinite',
+            heroPulseRing: 'heroPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite'
           }
         }
       }
@@ -87,14 +93,29 @@
       --album-accent-1: 225, 29, 72;
       --album-accent-2: 251, 113, 133;
       --album-accent-3: 136, 19, 55;
+      --phase-base: #06080e;
+      --card-a: rgba(16, 18, 28, 0.9);
+      --card-b: rgba(9, 10, 17, 0.94);
+      --head: rgba(7, 8, 13, 0.92);
     }
+
+    body[data-phase="morning"]   { --phase-base:#1b2335; --card-a:rgba(40,49,74,.88); --card-b:rgba(29,36,57,.92); --head:rgba(25,32,50,.92); }
+    body[data-phase="afternoon"] { --phase-base:#2f3a5c; --card-a:rgba(62,74,108,.86); --card-b:rgba(47,57,90,.9); --head:rgba(43,53,84,.92); }
+    body[data-phase="evening"]   { --phase-base:#0b0d16; --card-a:rgba(15,17,27,.92); --card-b:rgba(8,9,16,.95); --head:rgba(7,8,14,.92); }
+    body[data-phase="night"]     { --phase-base:#020307; --card-a:rgba(7,8,13,.95); --card-b:rgba(2,3,6,.98); --head:rgba(2,3,6,.95); }
 
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--phase-base, #06080e);
+      background-color: var(--phase-base) !important;
       color: #f8fafc;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 2s ease;
+    }
+
+    header.app-layer {
+      background: var(--head) !important;
+      transition: background 2s ease;
     }
 
     .album-ambient-backdrop {
@@ -107,8 +128,11 @@
         radial-gradient(ellipse 68% 55% at 82% 28%, rgba(var(--album-accent-2), 0.26), transparent 70%),
         radial-gradient(ellipse 80% 62% at 55% 88%, rgba(var(--album-accent-3), 0.28), transparent 72%),
         var(--phase-base, #07060b);
-      transition: background 0.85s cubic-bezier(.22,1,.36,1);
+      transition: background 0.85s cubic-bezier(.22,1,.36,1), filter 2s ease;
     }
+
+    body[data-phase="afternoon"] .album-ambient-backdrop { filter: brightness(1.35) saturate(1.1); }
+    body[data-phase="night"] .album-ambient-backdrop { filter: brightness(.5); }
 
     .ambient-orb {
       position: fixed;
@@ -124,8 +148,7 @@
       height: 42vw;
       top: 6%;
       left: 4%;
-      background: rgba(var(--album-accent-1), 0.18);
-      animation-delay: 0s;
+      background: rgba(var(--album-accent-1), 0.2);
     }
 
     .ambient-orb-2 {
@@ -133,7 +156,7 @@
       height: 38vw;
       top: 38%;
       right: 5%;
-      background: rgba(var(--album-accent-2), 0.15);
+      background: rgba(var(--album-accent-2), 0.16);
       animation-delay: -5s;
     }
 
@@ -142,7 +165,7 @@
       height: 36vw;
       bottom: 2%;
       left: 26%;
-      background: rgba(var(--album-accent-3), 0.2);
+      background: rgba(var(--album-accent-3), 0.22);
       animation-delay: -10s;
     }
 
@@ -164,7 +187,6 @@
       z-index: 5;
     }
 
-    /* Cienki, zgrabny pasek łańcucha choinkowego z igiełkami i oddychającymi LED-ami (1-31 grudnia) */
     #xmas-slim-bar {
       display: none;
       width: 100%;
@@ -185,7 +207,7 @@
     }
 
     .deck-surface {
-      background: linear-gradient(165deg, rgba(16, 18, 28, 0.9) 0%, rgba(9, 10, 17, 0.94) 100%);
+      background: linear-gradient(165deg, var(--card-a) 0%, var(--card-b) 100%);
       border: 1px solid rgba(var(--album-accent-1), 0.28);
       box-shadow:
         0 20px 45px -20px rgba(0, 0, 0, 0.85),
@@ -194,18 +216,18 @@
     }
 
     .frameless-zone {
-      background: transparent;
-      border: 1px solid rgba(var(--album-accent-1), 0.2);
+      background: linear-gradient(165deg, rgba(14, 17, 27, 0.68) 0%, rgba(8, 10, 17, 0.78) 100%);
+      border: 1px solid rgba(var(--album-accent-1), 0.22);
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
       transition: border-color 0.6s ease;
     }
 
     .cover-aura {
       position: absolute;
-      inset: -10px;
+      inset: -12px;
       border-radius: 26px;
-      background: radial-gradient(circle at 35% 30%, rgba(var(--album-accent-1), 0.54), rgba(var(--album-accent-2), 0.3) 62%, transparent 80%);
-      filter: blur(18px);
+      background: radial-gradient(circle at 35% 30%, rgba(var(--album-accent-1), 0.62), rgba(var(--album-accent-2), 0.35) 62%, transparent 80%);
+      filter: blur(20px);
       z-index: 0;
       pointer-events: none;
       transition: background 0.75s ease;
@@ -216,8 +238,8 @@
     }
 
     .accent-pill-btn {
-      background: linear-gradient(135deg, rgba(var(--album-accent-1), 0.42), rgba(var(--album-accent-2), 0.26));
-      border: 1px solid rgba(var(--album-accent-1), 0.62);
+      background: linear-gradient(135deg, rgba(var(--album-accent-1), 0.46), rgba(var(--album-accent-2), 0.3));
+      border: 1px solid rgba(var(--album-accent-1), 0.68);
       color: #ffffff;
       transition: transform 0.22s cubic-bezier(.3,1.45,.5,1), filter 0.2s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
@@ -225,23 +247,23 @@
     .accent-pill-btn:hover {
       filter: brightness(1.16);
       transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 0 20px -5px rgba(var(--album-accent-1), 0.65);
+      box-shadow: 0 0 24px -4px rgba(var(--album-accent-1), 0.75);
     }
 
     .accent-pill-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .anim-btn {
       transition: transform 0.22s cubic-bezier(.3,1.5,.5,1), background-color 0.25s ease, border-color 0.3s ease, color 0.25s ease, box-shadow 0.3s ease;
     }
     .anim-btn:hover {
-      transform: translateY(-2px) scale(1.05);
+      transform: translateY(-2px) scale(1.04);
       border-color: rgba(var(--album-accent-2), 0.55);
       box-shadow: 0 8px 20px -8px rgba(var(--album-accent-1), 0.55);
     }
     .anim-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.93);
     }
     .anim-btn.is-active-mode {
       background: rgba(var(--album-accent-1), 0.28);
@@ -250,17 +272,28 @@
       box-shadow: 0 0 16px -4px rgba(var(--album-accent-1), 0.7);
     }
 
+    /* Okładki: wyraźne animacje WAAPI bez konfliktujących CSS transitions */
+    .cover-stage {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
     .cover-crossfade-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.85s cubic-bezier(.22,1,.36,1);
+      will-change: transform, opacity, filter;
+      backface-visibility: hidden;
     }
-
-    body.is-playing .cover-crossfade-img.opacity-100 {
-      transform: scale(1.03);
+    .cover-flash-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.65), rgba(var(--album-accent-2), 0.45) 55%, transparent 80%);
+      mix-blend-mode: screen;
     }
 
     .animated-canvas-video {
@@ -308,21 +341,6 @@
       transform: scale(1.18);
     }
 
-    input[type="range"].studio-slider::-moz-range-track {
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    input[type="range"].studio-slider::-moz-range-thumb {
-      height: 16px;
-      width: 16px;
-      border-radius: 9999px;
-      background: rgb(var(--album-accent-2));
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(var(--album-accent-1), 0.75);
-    }
-
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -344,64 +362,51 @@
       display: none;
     }
 
-    /* Płynne zanikanie na górze i dole tekstu na stronie głównej, żeby nie ucinało wersów pod nagłówkiem */
+    /* Tekst zajmuje pełną wysokość prawego okna i zanika dopiero przy samych krawędziach */
     #lyrics-scroll-container {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
+      text-align: left;
     }
 
     .live-lyric-line {
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.28;
-      color: rgba(255, 255, 255, 0.35);
-      opacity: 0.44;
-      transition: opacity 0.25s ease, color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.4);
+      transition: color 0.2s ease, transform 0.2s ease;
       user-select: none;
+      font-size: 1.2rem;
     }
 
     .live-lyric-line .lyric-tr {
       display: block;
       margin-top: 0.24rem;
-      font-size: 0.74em;
+      font-size: 0.75em;
       font-weight: 600;
       letter-spacing: 0;
-      color: rgba(248, 250, 252, 0.62);
+      color: rgba(255, 255, 255, 0.34);
     }
 
     body.hide-translations .live-lyric-line .lyric-tr {
       display: none;
     }
 
-    .live-lyric-line.is-near {
-      opacity: 0.72;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .live-lyric-line.is-past {
-      opacity: 0.32;
-      color: rgba(255, 255, 255, 0.45);
-    }
-
     .live-lyric-line:hover {
-      opacity: 0.96 !important;
-      color: #ffffff;
-      transform: translateX(4px);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .live-lyric-line.is-active {
-      opacity: 1 !important;
       color: #ffffff;
-      text-shadow:
-        0 0 28px rgba(var(--album-accent-1), 0.85),
-        0 0 54px rgba(var(--album-accent-2), 0.45);
     }
 
     .live-lyric-line.is-active .lyric-tr {
       color: rgb(var(--album-accent-2));
-      text-shadow: none;
     }
 
+    #cinema-lyrics-container {
+      text-align: left;
+    }
     #cinema-lyrics-container .live-lyric-line {
       font-size: clamp(1.55rem, 3.1vw, 2.75rem);
       line-height: 1.22;
@@ -410,9 +415,6 @@
     #cinema-lyrics-container .live-lyric-line .lyric-tr {
       font-size: clamp(0.95rem, 1.55vw, 1.35rem);
       margin-top: 0.35rem;
-    }
-    #cinema-lyrics-container .live-lyric-line.is-active {
-      animation: lyricPulse 2.4s ease-in-out infinite;
     }
 
     #cinema-lyrics-modal {
@@ -430,7 +432,7 @@
       display: flex;
       align-items: flex-end;
       gap: 6px;
-      height: 108px;
+      height: 120px;
     }
     .x-col {
       flex: 1;
@@ -459,18 +461,39 @@
     .pl-card {
       text-align: left;
       border-radius: 1rem;
-      padding: 0.6rem;
+      padding: 0.7rem;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(10, 12, 20, 0.55);
+      background: rgba(10, 12, 20, 0.6);
       transition: transform 0.22s cubic-bezier(.3,1.35,.5,1), border-color 0.3s, background 0.3s;
     }
     .pl-card:hover {
       transform: translateY(-2px);
       border-color: rgba(var(--album-accent-2), 0.6);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
     }
     .pl-card:active {
       transform: scale(0.97);
+    }
+
+    .tab-off { display: none !important; }
+    #tab-nav button {
+      padding: 0.5rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    #tab-nav button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    #tab-nav button.is-on {
+      background: rgba(var(--album-accent-1), 0.3);
+      border-color: rgba(var(--album-accent-2), 0.55);
+      color: #fff;
     }
 
     #x-toast {
@@ -499,43 +522,6 @@
     .x-t.err {
       border-color: rgba(244, 63, 94, 0.75);
     }
-      /* ===== zjava.fm v2: pora dnia (Europa/Warszawa), tekst jak w Spotify, płynne okładki ===== */
-    :root { --phase-base:#06080e; --card-a:rgba(16,18,28,.9); --card-b:rgba(9,10,17,.94); --head:rgba(7,8,13,.92); }
-    body[data-phase="morning"]   { --phase-base:#1b2335; --card-a:rgba(40,49,74,.88); --card-b:rgba(29,36,57,.92); --head:rgba(25,32,50,.92); }
-    body[data-phase="afternoon"] { --phase-base:#2f3a5c; --card-a:rgba(62,74,108,.86); --card-b:rgba(47,57,90,.9); --head:rgba(43,53,84,.92); }
-    body[data-phase="evening"]   { --phase-base:#0b0d16; --card-a:rgba(15,17,27,.92); --card-b:rgba(8,9,16,.95); --head:rgba(7,8,14,.92); }
-    body[data-phase="night"]     { --phase-base:#020307; --card-a:rgba(7,8,13,.95); --card-b:rgba(2,3,6,.98); --head:rgba(2,3,6,.95); }
-    html, body { background-color: var(--phase-base) !important; transition: background-color 2s ease; }
-    header.app-layer { background: var(--head) !important; transition: background 2s ease; }
-    .deck-surface { background: linear-gradient(165deg, var(--card-a) 0%, var(--card-b) 100%); }
-    .album-ambient-backdrop, .ambient-orb { transition: filter 2s ease, opacity 2s ease, background .85s ease; }
-    body[data-phase="afternoon"] .album-ambient-backdrop { filter: brightness(1.4) saturate(1.1); }
-    body[data-phase="night"] .album-ambient-backdrop { filter: brightness(.45); }
-    body[data-phase="night"] .ambient-orb { opacity: .35; }
-
-    /* okładki: tylko WAAPI (transform/opacity), bez konfliktujących transition */
-    .cover-crossfade-img { transition: none !important; will-change: transform, opacity; backface-visibility: hidden; }
-    body.is-playing .cover-crossfade-img.opacity-100 { transform: none !important; }
-
-    /* tekst jak w Spotify: lewa strona, bez blur/wipe/skali, przewijany tylko w swoim polu */
-    #lyrics-scroll-container, #cinema-lyrics-container { position: relative; text-align: left; }
-    #lyrics-scroll-container { max-height: min(460px, 60vh); }
-    .live-lyric-line { opacity: 1; color: rgba(255,255,255,.4); transition: color .2s ease; font-size: 1.25rem; }
-    .live-lyric-line.is-near, .live-lyric-line.is-past { opacity: 1; color: rgba(255,255,255,.4); }
-    .live-lyric-line:hover { opacity: 1 !important; color: rgba(255,255,255,.8); transform: none; }
-    .live-lyric-line.is-active { color: #fff; text-shadow: none; transform: none; }
-    #cinema-lyrics-container .live-lyric-line.is-active { animation: none; }
-    .live-lyric-line .lyric-tr { color: rgba(255,255,255,.34); }
-    .live-lyric-line.is-active .lyric-tr { color: rgb(var(--album-accent-2)); }
-
-    /* zakładki */
-    .tab-off { display: none !important; }
-    #tab-nav button { padding: .45rem 1rem; border-radius: 9999px; font-size: .8rem; font-weight: 700; color: #cbd5e1; border: 1px solid transparent; white-space: nowrap; transition: background .2s, color .2s; }
-    #tab-nav button:hover { background: rgba(255,255,255,.08); color: #fff; }
-    #tab-nav button.is-on { background: rgba(var(--album-accent-1), .28); border-color: rgba(var(--album-accent-2), .5); color: #fff; }
-    .q-item { display:block; width:100%; text-align:left; padding:.4rem .6rem; border-radius:.75rem; background:rgba(255,255,255,.04); }
-    .q-item:hover { background: rgba(255,255,255,.1); }
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-white/20 selection:text-white">
@@ -556,9 +542,6 @@
         </span>
       </div>
       <div class="flex items-center gap-2.5">
-        <button id="cinema-btn-resume" type="button" class="hidden px-3.5 py-2 rounded-full accent-pill-btn font-bold text-xs">
-          ↻ Wróć do bieżącego wersu
-        </button>
         <button id="btn-close-cinema" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111624]/90 hover:bg-[#192033] border border-white/15 text-white font-bold text-xs sm:text-sm anim-btn">
           <span>✕ Zamknij pełny ekran</span>
         </button>
@@ -576,7 +559,7 @@
         </div>
         <div class="w-full text-center lg:text-left">
           <h2 id="cinema-title" class="text-2xl sm:text-3xl font-black text-white truncate">Wybierz utwór</h2>
-          <p id="cinema-artist" class="text-sm sm:text-base font-semibold text-slate-300 truncate">zjava.fm • TOP 1 RADIO WORLDWIDE</p>
+          <p id="cinema-artist" class="text-sm sm:text-base font-semibold text-slate-300 truncate">zjava.fm • TOP 1 ONLINE RADIO</p>
         </div>
         <div class="w-full space-y-1.5">
           <input id="cinema-seek-slider" type="range" min="0" max="1000" value="0" step="1" class="w-full studio-slider" />
@@ -618,26 +601,34 @@
     </div>
   </div>
 
-  <!-- GÓRNY PASEK NAWIGACJI + CIENKI ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) -->
-  <header class="app-layer sticky top-0 z-30 border-b border-white/10 bg-[#07080d]/92 backdrop-blur-md">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <div class="flex items-center gap-2.5 pl-1">
-          <div class="w-9 h-9 rounded-xl accent-pill-btn flex items-center justify-center font-black text-base text-white">
-            z<span style="color: rgb(var(--album-accent-2));">.</span>
+  <!-- GÓRNY PASEK NAWIGACJI -->
+  <header class="app-layer sticky top-0 z-30 border-b border-white/10 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 relative flex flex-wrap items-center justify-between gap-3">
+      <!-- Lewa strona: Logo + ON AIR -->
+      <div class="flex items-center gap-3 flex-wrap z-10">
+        <button id="btn-logo-home" type="button" title="Wróć na Stronę Główną" class="flex items-center gap-2.5 pl-1 text-left group cursor-pointer focus:outline-none">
+          <!-- Nowa wygenerowana ikona w klimacie fal radiowych zjava.fm -->
+          <div class="w-10 h-10 rounded-xl accent-pill-btn flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="3" fill="currentColor"/>
+              <path d="M10.5 10.5C7.5 13.5 7.5 18.5 10.5 21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M21.5 10.5C24.5 13.5 24.5 18.5 21.5 21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M6.5 6.5C1.5 11.5 1.5 20.5 6.5 25.5" stroke="rgb(var(--album-accent-2))" stroke-width="2" stroke-linecap="round"/>
+              <path d="M25.5 6.5C30.5 11.5 30.5 20.5 25.5 25.5" stroke="rgb(var(--album-accent-2))" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-lg font-black tracking-tight text-white leading-none">zjava<span style="color: rgb(var(--album-accent-2));">.fm</span></span>
+              <span class="text-lg font-black tracking-tight text-white leading-none group-hover:text-rose-200 transition-colors">zjava<span style="color: rgb(var(--album-accent-2));">.fm</span></span>
               <span class="px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider rounded-md bg-rose-500/20 border border-rose-400/35 text-rose-200">
-                TOP 1 WORLDWIDE
+                TOP 1 ONLINE RADIO
               </span>
             </div>
             <p class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">
-              SAME BANGERY • STUDIO STREAM DECK
+              SAME BANGERY • STREAM ENGINE
             </p>
           </div>
-        </div>
+        </button>
 
         <div id="on-air-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-500/35 bg-rose-950/45 text-xs font-bold text-rose-200">
           <span id="on-air-dot" class="w-2 h-2 rounded-full bg-rose-400"></span>
@@ -650,23 +641,30 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
+      <!-- Środek: Idealnie wycentrowany zegar z sekundami i datą DD.MM.RRRR -->
+      <div class="md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center pointer-events-none z-10">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 backdrop-blur-sm shadow-inner">
+          <span id="live-clock-time" class="font-mono text-xs sm:text-sm font-black text-white tabular-nums tracking-wider">00:00:00</span>
+          <span class="text-white/25">•</span>
+          <span id="live-clock-date" class="font-mono text-[11px] sm:text-xs font-semibold text-slate-300 tabular-nums">07.12.2026</span>
+        </div>
+      </div>
+
+      <!-- Prawa strona: Profil i logowanie (bez streaka) -->
+      <div class="flex items-center gap-2 flex-wrap z-10">
         <div id="user-info-pill" class="hidden items-center gap-2 px-3 py-1 rounded-xl bg-[#111522]/90 border border-white/15 text-xs">
-          <img id="user-avatar" src="https://placehold.co/32x32/131724/cbd5e1?text=K" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20" />
+          <img id="user-avatar" src="https://placehold.co/32x32/131724/cbd5e1?text=Z" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20" />
           <div class="leading-tight">
-            <div id="user-name" class="font-bold text-white uppercase">KRIS</div>
+            <div id="user-name" class="font-bold text-white uppercase">SŁUCHACZ</div>
             <div id="user-product" class="text-[9px] font-extrabold uppercase text-rose-300">PREMIUM</div>
           </div>
         </div>
 
-        <div id="streak-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs font-extrabold text-amber-200 select-none anim-btn">
-          <span class="text-sm leading-none animate-tiktokFlame" aria-hidden="true">🔥</span>
-          <span id="streak-days-count" class="tabular-nums text-white">1</span>
-          <span class="text-[10px] uppercase tracking-wider text-amber-300">STREAK</span>
-        </div>
-
-        <button id="btn-login-spotify" type="button" class="px-4 py-1.5 rounded-xl accent-pill-btn font-bold text-xs sm:text-sm anim-btn">
-          Zaloguj przez Spotify
+        <button id="btn-login-spotify" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl accent-pill-btn font-bold text-xs sm:text-sm anim-btn">
+          <svg class="w-4 h-4 fill-current text-[#1DB954]" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span>Zaloguj przez Spotify</span>
         </button>
 
         <button id="btn-logout-spotify" type="button" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 font-semibold text-xs anim-btn">
@@ -675,14 +673,13 @@
       </div>
     </div>
 
-    <!-- Cienki pasek z łańcuchem choinkowym i oddychającymi LED-ami (1-31 grudnia) -->
     <div id="xmas-slim-bar" aria-hidden="true">
       <svg id="xmas-slim-svg" viewBox="0 0 1440 28" preserveAspectRatio="none"></svg>
     </div>
   </header>
 
-  <!-- PASEK WYSZUKIWANIA -->
-  <section class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3.5">
+  <!-- PASEK WYSZUKIWANIA (widoczny poza Stroną Główną) -->
+  <section id="search-bar-section" class="app-layer hidden max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3.5">
     <div class="deck-surface rounded-2xl p-2.5 sm:p-3">
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1">
@@ -692,7 +689,7 @@
           <input
             id="track-search-input"
             type="text"
-            placeholder="Wyszukaj dowolną piosenkę lub wykonawcę i puść od razu..."
+            placeholder="Wyszukaj dowolną piosenkę lub wykonawcę i puść od razu lub dodaj do kolejki..."
             class="w-full pl-10 pr-9 py-2 rounded-xl bg-[#07090f] border border-white/10 focus:border-rose-400/50 focus:outline-none text-sm text-white placeholder:text-slate-500"
           />
           <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-1.5 py-0.5">✕</button>
@@ -707,291 +704,485 @@
           <span id="search-results-label">Wyniki wyszukiwania</span>
           <button id="btn-close-search-results" type="button" class="hover:text-white">Ukryj wyniki</button>
         </div>
-        <div id="search-results-list" class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+        <div id="search-results-list" class="space-y-1.5 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
       </div>
     </div>
   </section>
 
-  <!-- GŁÓWNA SIATKA 2x2 -->
-  <main class="app-layer flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+  <!-- PASEK ZAKŁADEK (ukryty na Stronie Głównej; po wejściu do Radia pokazuje tylko: Radio, Playlisty, Statystyki Słuchacza) -->
+  <nav id="tab-nav" class="app-layer hidden max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3 gap-2 overflow-x-auto">
+    <button type="button" data-tab-btn="radio">Radio</button>
+    <button type="button" data-tab-btn="playlists">Playlisty</button>
+    <button type="button" data-tab-btn="stats">Statystyki Słuchacza</button>
+  </nav>
 
-    <!-- 1. LEWY GÓRNY: DECK 01 -->
-    <section class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
-      <div>
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-5 pb-3 border-b border-white/10">
-          <div class="flex items-center gap-2">
-            <span style="color: rgb(var(--album-accent-2));">●</span>
-            <span>DECK 01 • WEB PLAYBACK ENGINE</span>
+  <!-- GŁÓWNA ZAWARTOŚĆ -->
+  <main class="app-layer flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col">
+
+    <!-- WIDOK 0: STRONA GŁÓWNA (ekran powitalny z animowanym tłem i blokadą dla niezalogowanych) -->
+    <section id="view-home" class="relative flex-1 min-h-[74vh] rounded-3xl overflow-hidden deck-surface flex flex-col items-center justify-center p-6 sm:p-12 text-center">
+      <!-- Animowane tło Canvas (fale radiowe + cząsteczki) -->
+      <canvas id="home-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-extrabold uppercase tracking-widest text-rose-200 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+          <span>zjava.fm • TOP 1 ONLINE RADIO</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
+          Twoje prywatne radio<br/>
+          <span style="color: rgb(var(--album-accent-2));">z tekstami na żywo</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 max-w-lg leading-relaxed">
+          Synchronizowane teksty z polskim tłumaczeniem, dynamiczny wizualizer fal, kolejka utworów i pełne statystyki słuchacza — bezpośrednio z Twojego konta Spotify.
+        </p>
+
+        <!-- Centralny przycisk Zacznij Słuchać -->
+        <div class="pt-2 flex flex-col items-center gap-4 w-full">
+          <div class="relative inline-flex items-center justify-center">
+            <span class="absolute inset-0 rounded-2xl border-2 border-rose-400/50 animate-heroPulseRing pointer-events-none"></span>
+            <button
+              id="btn-start-listening"
+              type="button"
+              class="relative px-9 py-4 rounded-2xl accent-pill-btn font-black text-base sm:text-lg tracking-wide shadow-2xl flex items-center gap-3 anim-btn cursor-pointer"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Zacznij Słuchać</span>
+            </button>
           </div>
 
-          <button
-            id="btn-open-cinema"
-            type="button"
-            class="px-3.5 py-1.5 rounded-xl bg-[#0a0d16] hover:bg-white/10 border border-white/25 text-white font-bold text-xs normal-case tracking-normal flex items-center gap-1.5 anim-btn"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
-            </svg>
-            <span>Pełny ekran</span>
-          </button>
+          <!-- Komunikat blokady, gdy użytkownik kliknie Zacznij Słuchać bez zalogowania -->
+          <div id="home-auth-warning" class="hidden flex-col items-center gap-3 px-6 py-4 rounded-2xl bg-rose-950/75 border border-rose-500/50 backdrop-blur-md shadow-xl">
+            <div class="text-sm sm:text-base font-black text-rose-200">
+              Najpierw Musisz Się Zalogować!
+            </div>
+            <button
+              id="btn-home-warning-login"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-slate-950 font-black text-xs sm:text-sm shadow-lg transition transform hover:scale-105 active:scale-95"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
+              <span>Zaloguj Się Przez Spotify</span>
+            </button>
+          </div>
 
-          <div id="device-status-label" class="text-[11px] font-bold text-slate-300 truncate max-w-[230px]">
-            URZĄDZENIE: ŁĄCZENIE...
+          <!-- Widoczny na Stronie Głównej przycisk logowania dla niezalogowanych -->
+          <div id="home-guest-login-box" class="flex flex-col items-center gap-2 pt-1">
+            <button
+              id="btn-home-spotify-login"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-[#111624]/90 hover:bg-[#192236] border border-[#1DB954]/50 text-white font-bold text-sm shadow-lg anim-btn"
+            >
+              <svg class="w-5 h-5 fill-current text-[#1DB954]" viewBox="0 0 24 24">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
+              <span>Zaloguj Się Przez Spotify</span>
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <div class="md:col-span-5 flex flex-col items-center">
-            <div class="relative w-52 h-52 sm:w-56 sm:h-56">
-              <div class="cover-aura" aria-hidden="true"></div>
-              <div class="relative w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-[#121622] shadow-2xl z-10">
-                <img
-                  id="track-cover-a"
-                  src="https://placehold.co/512x512/131724/cbd5e1?text=zjava.fm"
-                  alt="Okładka utworu"
-                  class="cover-crossfade-img opacity-100"
-                />
-                <img
-                  id="track-cover-b"
-                  src="https://placehold.co/512x512/131724/cbd5e1?text=zjava.fm"
-                  alt=""
-                  aria-hidden="true"
-                  class="cover-crossfade-img opacity-0"
-                />
-                <video
-                  id="track-canvas-video"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="animated-canvas-video"
-                ></video>
-                <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1 rounded-xl bg-black/80 border border-white/15 text-[10px] font-bold uppercase z-10">
-                  <span style="color: rgb(var(--album-accent-2));">zjava.fm</span>
-                  <span id="active-playlist-badge" class="text-slate-200 truncate max-w-[130px]">Brak playlisty</span>
+        <!-- Kafelki funkcji dekorujące Stronę Główną -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-6 text-left">
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">01 • LIVE LYRICS</div>
+            <div class="text-xs text-slate-300">Tekst piosenki z automatycznym tłumaczeniem na język polski w czasie rzeczywistym.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">02 • AUDIO ENGINE</div>
+            <div class="text-xs text-slate-300">Dynamiczny wizualizer fal reagujący na rytm oraz inteligentna kolejka utworów.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">03 • STATYSTYKI</div>
+            <div class="text-xs text-slate-300">Szczegółowy podgląd przesłuchanych minut, aktywnych godzin i ulubionych wykonawców.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDOK 1: RADIO (Odtwarzacz + Rozbudowana strefa pod paskiem czasu + Pełnowymiarowy Tekst Piosenki) -->
+    <section id="view-radio" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch flex-1">
+      <!-- LEWA KOLUMNA: ODTWARZACZ + WIZUALIZER + KOLEJKA + DODATKI -->
+      <div class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <!-- Nagłówek karty bez "URZĄDZENIE: ..." i bez przycisku Pełny ekran (przeniesiony niżej) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-5 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span style="color: rgb(var(--album-accent-2));">●</span>
+              <span class="text-slate-200 font-extrabold">zjava.fm • TOP 1 ONLINE RADIO</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400">HI-FI STREAM</span>
+          </div>
+
+          <!-- Okładka + metadane utworu -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div class="relative w-52 h-52 sm:w-56 sm:h-56">
+                <div class="cover-aura" aria-hidden="true"></div>
+                <div class="cover-stage relative w-full h-full rounded-2xl overflow-hidden border border-white/20 bg-[#121622] shadow-2xl z-10">
+                  <img
+                    id="track-cover-a"
+                    src="https://placehold.co/512x512/131724/cbd5e1?text=zjava.fm"
+                    alt="Okładka utworu"
+                    class="cover-crossfade-img opacity-100"
+                  />
+                  <img
+                    id="track-cover-b"
+                    src="https://placehold.co/512x512/131724/cbd5e1?text=zjava.fm"
+                    alt=""
+                    aria-hidden="true"
+                    class="cover-crossfade-img opacity-0"
+                  />
+                  <div id="cover-flash-overlay" class="cover-flash-overlay"></div>
+                  <video
+                    id="track-canvas-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    class="animated-canvas-video"
+                  ></video>
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1 rounded-xl bg-black/80 border border-white/15 text-[10px] font-bold uppercase z-10">
+                    <span style="color: rgb(var(--album-accent-2));">zjava.fm</span>
+                    <span id="active-playlist-badge" class="text-slate-200 truncate max-w-[130px]">Brak playlisty</span>
+                  </div>
                 </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 border border-rose-400/35 text-rose-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <span>AKTUALNIE NA ANTENIE</span>
+              </div>
+
+              <h2 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
+                Wybierz playlistę lub wyszukaj utwór
+              </h2>
+
+              <p id="track-artist" class="text-sm sm:text-base font-bold truncate" style="color: rgb(var(--album-accent-2));">
+                zjava.fm • Gotowe do nadawania
+              </p>
+
+              <p id="track-album" class="text-xs text-slate-300 truncate">
+                Album: —
+              </p>
+
+              <div class="pt-0.5 flex flex-wrap items-center gap-2">
+                <span id="track-release-pill" class="inline-flex items-center px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-slate-200">
+                  Wydano: —
+                </span>
+                <span id="upcoming-track-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-[11px] font-bold text-amber-200 truncate max-w-full">
+                  <span>⏭ Następnie:</span>
+                  <span id="upcoming-track-text" class="truncate text-white"></span>
+                </span>
               </div>
             </div>
           </div>
 
-          <div class="md:col-span-7 space-y-2.5">
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 border border-rose-400/35 text-rose-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-              <span>AKTUALNIE NA ANTENIE</span>
+          <!-- Pasek postępu -->
+          <div class="mt-5 space-y-1.5">
+            <input id="seek-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Pozycja w utworze" class="w-full studio-slider" />
+            <div class="flex items-center justify-between text-xs font-mono font-semibold text-slate-300">
+              <span id="time-elapsed">00:00</span>
+              <span id="time-remaining" class="text-slate-400">Pozostało: 00:00</span>
+              <span id="time-duration">00:00</span>
+            </div>
+          </div>
+
+          <!-- NOWA STREFA (w miejsce białego prostokąta): Wizualizer fal + Pełny ekran + Kolejka + Szybkie akcje -->
+          <div class="mt-4 rounded-2xl bg-[#070a12]/80 border border-white/10 p-3.5 space-y-3">
+            <!-- Górny wiersz: Wizualizer fal dźwiękowych + Pełny Ekran -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="flex-1 rounded-xl bg-black/50 border border-white/10 px-3 py-2 flex flex-col justify-between min-h-[76px] relative overflow-hidden">
+                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 z-10">
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background: rgb(var(--album-accent-2));"></span>
+                    <span>WIZUALIZER BASS &amp; WAVE</span>
+                  </span>
+                  <button id="btn-viz-mode" type="button" class="text-[10px] font-bold text-slate-300 hover:text-white px-2 py-0.5 rounded bg-white/5 border border-white/10">
+                    Tryb: Słupki
+                  </button>
+                </div>
+                <canvas id="audio-wave-canvas" class="w-full h-11 mt-1 block"></canvas>
+              </div>
+
+              <div class="flex sm:flex-col gap-2 justify-between shrink-0">
+                <button
+                  id="btn-open-cinema"
+                  type="button"
+                  class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl accent-pill-btn text-white font-extrabold text-xs flex items-center justify-center gap-2 anim-btn shadow-lg"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+                  </svg>
+                  <span>Pełny ekran</span>
+                </button>
+
+                <button
+                  id="btn-sleep-timer"
+                  type="button"
+                  title="Auto-pauza za 15 minut"
+                  class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-200 flex items-center justify-center gap-1.5 anim-btn"
+                >
+                  <span>⏱</span>
+                  <span id="sleep-timer-label">Timer: wył.</span>
+                </button>
+              </div>
             </div>
 
-            <h1 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
-              Wybierz playlistę lub wyszukaj utwór
-            </h1>
+            <!-- Dolny wiersz: Następne w kolejce + Szybki strzał (Polecane / Top) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+              <div class="md:col-span-7 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">NASTĘPNE W KOLEJCE</span>
+                  <button id="btn-refresh-queue" type="button" class="text-[10px] text-slate-400 hover:text-white font-semibold">↻ Odśwież</button>
+                </div>
+                <div id="radio-queue-list" class="space-y-1 max-h-[96px] overflow-y-auto custom-scroll pr-1 text-xs">
+                  <div class="text-[11px] text-slate-400 py-2">Brak utworów w kolejce — wyszukaj utwór i kliknij „+ Kolejka”.</div>
+                </div>
+              </div>
 
-            <p id="track-artist" class="text-sm sm:text-base font-bold truncate" style="color: rgb(var(--album-accent-2));">
-              zjava.fm • Gotowe do nadawania
-            </p>
-
-            <p id="track-album" class="text-xs text-slate-300 truncate">
-              Album: —
-            </p>
-
-            <div class="pt-0.5 flex flex-wrap items-center gap-2">
-              <span id="track-release-pill" class="inline-flex items-center px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-slate-200">
-                Wydano: —
-              </span>
-              <span id="upcoming-track-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-[11px] font-bold text-amber-200 truncate max-w-full">
-                <span>⏭ Następnie:</span>
-                <span id="upcoming-track-text" class="truncate text-white"></span>
-              </span>
+              <div class="md:col-span-5 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">SZYBKI STRZAŁ</span>
+                  <button id="btn-reload-quickpicks" type="button" class="text-[10px] text-slate-400 hover:text-white font-semibold">↻ Losuj</button>
+                </div>
+                <div id="radio-quickpicks-list" class="space-y-1 max-h-[96px] overflow-y-auto custom-scroll pr-1 text-xs">
+                  <div class="text-[11px] text-slate-400 py-2">Twoje topowe kawałki pojawią się tutaj po zalogowaniu.</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="mt-5 space-y-1.5">
-          <input id="seek-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Pozycja w utworze" class="w-full studio-slider" />
-          <div class="flex items-center justify-between text-xs font-mono font-semibold text-slate-300">
-            <span id="time-elapsed">00:00</span>
-            <span id="time-remaining" class="text-slate-400">Pozostało: 00:00</span>
-            <span id="time-duration">00:00</span>
+        <!-- Dolny panel sterowania odtwarzaczem -->
+        <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="btn-shuffle" type="button" title="Shuffle" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                </svg>
+              </button>
+
+              <button id="btn-prev" type="button" title="Poprzedni utwór" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-white anim-btn">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+
+              <button id="btn-play-pause" type="button" title="Odtwarzaj / Pauza" class="w-12 h-12 rounded-2xl accent-pill-btn flex items-center justify-center shadow-lg anim-btn">
+                <svg id="icon-play" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+
+              <button id="btn-next" type="button" title="Następny utwór (Skip)" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-white anim-btn">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+
+              <button id="btn-repeat" type="button" title="Pętla" class="relative p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
+                </svg>
+                <span id="repeat-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-[1px] rounded-full text-[9px] font-black bg-white text-slate-950">1</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 bg-[#07090f] border border-white/10 px-3 py-2 rounded-xl w-40 sm:w-44">
+                <button id="btn-mute" type="button" title="Wycisz" class="text-slate-300 hover:text-white text-xs anim-btn">🔊</button>
+                <input id="volume-slider" type="range" min="0" max="100" value="70" class="w-full studio-slider" />
+                <span id="volume-value" class="text-xs font-mono font-bold text-slate-200 w-9 text-right">70%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div
+              id="stat-banger-pill"
+              role="status"
+              title="Nalicza się gdy odsłuchasz utwór niemal do końca (≥ 90%)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
+            >
+              <span class="text-sm animate-tiktokFlame">🔥</span>
+              <span>Banger</span>
+              <span id="banger-count" class="font-extrabold text-amber-300 tabular-nums">0</span>
+            </div>
+
+            <div
+              id="stat-skip-pill"
+              role="status"
+              title="Nalicza się gdy pominiesz utwór przed 15. sekundą"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
+            >
+              <span>⏭</span>
+              <span>Skip</span>
+              <span id="skip-count" class="font-extrabold text-rose-300 tabular-nums">0</span>
+            </div>
+
+            <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
+              Tłumaczenie: <span id="translation-state-label">wł.</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="mt-5 pt-4 border-t border-white/10 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button id="btn-shuffle" type="button" title="Shuffle" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
-              </svg>
-            </button>
-
-            <button id="btn-prev" type="button" title="Poprzedni utwór" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-white anim-btn">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-
-            <button id="btn-play-pause" type="button" title="Odtwarzaj / Pauza" class="w-12 h-12 rounded-2xl accent-pill-btn flex items-center justify-center shadow-lg anim-btn">
-              <svg id="icon-play" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-            </button>
-
-            <button id="btn-next" type="button" title="Następny utwór (Skip)" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-white anim-btn">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-            </button>
-
-            <button id="btn-repeat" type="button" title="Pętla" class="relative p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
-              </svg>
-              <span id="repeat-badge" class="hidden absolute -top-1 -right-1 px-1.5 py-[1px] rounded-full text-[9px] font-black bg-white text-slate-950">1</span>
-            </button>
+      <!-- PRAWA KOLUMNA: TEKST PIOSENKI NA PEŁNĄ WYSOKOŚĆ OKNA -->
+      <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col min-h-[540px]">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10 shrink-0">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS</span>
+            <h2 class="text-lg font-black tracking-tight text-white">TEKST PIOSENKI</h2>
           </div>
-
-          <div class="flex items-center gap-2">
-            <button id="btn-open-cinema-secondary" type="button" title="Tekst na pełnym ekranie" class="p-2.5 rounded-xl accent-pill-btn text-white anim-btn">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-5 8l-4 2v-4.5A8.38 8.38 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8-4.03 8-9 8a9.86 9.86 0 01-4-.83z"/>
-              </svg>
-            </button>
-
-            <div class="flex items-center gap-2 bg-[#07090f] border border-white/10 px-3 py-2 rounded-xl w-40 sm:w-44">
-              <button id="btn-mute" type="button" title="Wycisz" class="text-slate-300 hover:text-white text-xs anim-btn">🔊</button>
-              <input id="volume-slider" type="range" min="0" max="100" value="70" class="w-full studio-slider" />
-              <span id="volume-value" class="text-xs font-mono font-bold text-slate-200 w-9 text-right">70%</span>
-            </div>
-          </div>
+          <span class="text-[11px] font-semibold text-slate-400">Kliknij wers, aby przewinąć</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div
-            id="stat-banger-pill"
-            role="status"
-            title="Automatyczna statystyka: nalicza się gdy odsłuchasz utwór niemal do końca (≥ 90%)"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
-          >
-            <span class="text-sm animate-tiktokFlame">🔥</span>
-            <span>Banger</span>
-            <span id="banger-count" class="font-extrabold text-amber-300 tabular-nums">0</span>
+        <div id="lyrics-scroll-container" class="live-lyrics-viewport flex-1 h-full py-12 px-1 space-y-4">
+          <div class="py-12 text-sm text-slate-300/80 font-medium">
+            Włącz dowolny utwór na Spotify, aby wyświetlić tekst i tłumaczenie na żywo.
           </div>
-
-          <div
-            id="stat-skip-pill"
-            role="status"
-            title="Automatyczna statystyka: nalicza się gdy pominiesz utwór przed 15. sekundą"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
-          >
-            <span>⏭</span>
-            <span>Skip</span>
-            <span id="skip-count" class="font-extrabold text-rose-300 tabular-nums">0</span>
-          </div>
-
-          <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
-            Tłumaczenie: <span id="translation-state-label">wł.</span>
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2. PRAWY GÓRNY: TEKST PIOSENKI + TŁUMACZENIE -->
-    <section class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[410px]">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS</span>
-          <h2 class="text-lg font-black tracking-tight text-white">TEKST PIOSENKI</h2>
-        </div>
-        <button id="btn-resume-autoscroll" type="button" class="hidden px-3 py-1 rounded-xl accent-pill-btn text-xs font-bold anim-btn">
-          ↻ Bieżący wers
-        </button>
-      </div>
-
-      <div id="lyrics-scroll-container" class="live-lyrics-viewport flex-1 max-h-[340px] py-20 px-1 space-y-4 text-center">
-        <div class="py-12 text-sm text-slate-300/80 font-medium">
-          Włącz dowolny utwór na Spotify, aby wyświetlić tekst i tłumaczenie na żywo.
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. LEWY DOLNY: PLAYLISTY UŻYTKOWNIKA -->
-    <section class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col min-h-[370px]">
+    <!-- WIDOK 2: PLAYLISTY (pełna szerokość, naprawiona wysokość i proporcje listy utworów) -->
+    <section id="view-playlists" class="tab-off deck-surface rounded-3xl p-5 sm:p-6 flex flex-col flex-1 min-h-[70vh]">
       <div id="playlists-list-view" class="flex-1 flex flex-col">
-        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-          <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">PLAYLISTY UŻYTKOWNIKA</h2>
-          <button id="btn-reload-playlists" type="button" class="px-3 py-1 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 anim-btn">
-            ↻ Odśwież
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">TWOJA KOLEKCJA SPOTIFY</span>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">PLAYLISTY</h2>
+          </div>
+          <button id="btn-reload-playlists" type="button" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 anim-btn">
+            ↻ Odśwież playlisty
           </button>
         </div>
 
         <input
           id="playlist-filter-input"
           type="search"
-          placeholder="Filtruj swoje playlisty..."
-          class="w-full px-3.5 py-2 rounded-xl bg-[#07090f] border border-white/10 focus:border-rose-400/50 focus:outline-none text-xs sm:text-sm text-white placeholder:text-slate-500 mb-3"
+          placeholder="Filtruj swoje playlisty po nazwie..."
+          class="w-full px-4 py-2.5 rounded-xl bg-[#07090f] border border-white/10 focus:border-rose-400/50 focus:outline-none text-sm text-white placeholder:text-slate-500 mb-4"
         />
 
-        <div id="user-playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[260px] overflow-y-auto custom-scroll pr-1">
-          <div class="col-span-full py-10 text-center text-xs text-slate-400">
+        <div id="user-playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 flex-1 overflow-y-auto custom-scroll pr-1 content-start">
+          <div class="col-span-full py-16 text-center text-sm text-slate-400">
             Zaloguj się przez Spotify, aby zobaczyć swoje playlisty.
           </div>
         </div>
       </div>
 
-      <div id="playlist-tracks-view" class="hidden flex-1 flex flex-col">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-          <button id="btn-back-to-playlists" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-bold text-white anim-btn">
+      <!-- Widok utworów wewnątrz playlisty (zajmuje całą wysokość i szerokość kontenera) -->
+      <div id="playlist-tracks-view" class="hidden flex-1 flex flex-col h-full">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10 shrink-0">
+          <button id="btn-back-to-playlists" type="button" class="px-3.5 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-bold text-white anim-btn">
             ← Wszystkie playlisty
           </button>
 
           <div class="min-w-0 flex-1 text-center">
-            <div id="opened-playlist-name" class="text-sm sm:text-base font-black text-white truncate">Playlista</div>
-            <div id="opened-playlist-meta" class="text-[11px] text-slate-400">0 utworów</div>
+            <div id="opened-playlist-name" class="text-base sm:text-xl font-black text-white truncate">Playlista</div>
+            <div id="opened-playlist-meta" class="text-xs text-slate-400">0 utworów</div>
           </div>
 
-          <button id="btn-play-opened-playlist" type="button" class="px-3.5 py-1.5 rounded-xl accent-pill-btn text-xs font-extrabold text-white anim-btn">
+          <button id="btn-play-opened-playlist" type="button" class="px-4 py-2 rounded-xl accent-pill-btn text-xs sm:text-sm font-extrabold text-white anim-btn">
             ▶ Odtwórz playlistę
           </button>
         </div>
 
-        <div id="opened-playlist-tracks" class="flex-1 space-y-1.5 max-h-[280px] overflow-y-auto custom-scroll pr-1"></div>
+        <div id="opened-playlist-tracks" class="flex-1 space-y-2 overflow-y-auto custom-scroll pr-1"></div>
       </div>
     </section>
 
-    <!-- 4. PRAWY DOLNY: STATYSTYKI -->
-    <section class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[370px]">
-      <div class="flex items-center justify-between pb-3 border-b border-white/10">
-        <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">Statystyki</h2>
-        <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">DZIŚ NA ŻYWO</span>
+    <!-- WIDOK 3: STATYSTYKI SŁUCHACZA -->
+    <section id="view-stats" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+      <!-- Górne kafelki podsumowania -->
+      <div class="lg:col-span-12 deck-surface rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">ANALIZA AKTYWNOŚCI</span>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Statystyki Słuchacza</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-semibold text-slate-300">
+            Dane zbierane na żywo
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-minutes-today" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Minut dziś</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-minutes-week" class="text-2xl sm:text-3xl font-black text-rose-200 tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Minut w tym tygodniu</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-minutes-total" class="text-2xl sm:text-3xl font-black text-amber-200 tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Minut łącznie</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-completed-today" class="text-2xl sm:text-3xl font-black text-emerald-300 tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Wysłuchanych dziś</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-skipped-today" class="text-2xl sm:text-3xl font-black text-rose-300 tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Skipniętych dziś</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10 text-center">
+            <div id="stat-total-plays" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">Łącznie odtworzeń</div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5 my-3">
-        <div class="rounded-2xl p-3 bg-white/[0.04] border border-white/10 text-center">
-          <div id="stat-minutes-today" class="text-xl sm:text-2xl font-black text-white tabular-nums">0</div>
-          <div class="text-[10px] font-semibold text-slate-300 mt-0.5">Minut dziś</div>
+      <!-- Wykres 7 dni -->
+      <div class="lg:col-span-6 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">Wykres słuchania (ostatnie 7 dni)</h3>
+            <p class="text-xs text-slate-400">Liczba przesłuchanych minut w poszczególnych dniach</p>
+          </div>
+          <span id="stat-peak-day" class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-bold text-rose-200">
+            Najczęstszy dzień: —
+          </span>
         </div>
-
-        <div class="rounded-2xl p-3 bg-white/[0.04] border border-white/10 text-center">
-          <div id="stat-skipped-today" class="text-xl sm:text-2xl font-black text-rose-300 tabular-nums">0</div>
-          <div class="text-[10px] font-semibold text-slate-300 mt-0.5">Skipniętych</div>
-        </div>
-
-        <div class="rounded-2xl p-3 bg-white/[0.04] border border-white/10 text-center">
-          <div id="stat-completed-today" class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">0</div>
-          <div class="text-[10px] font-semibold text-slate-300 mt-0.5">Wysłuchanych</div>
+        <div id="stats-weekly-bars" class="x-bars px-2 my-2"></div>
+        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-white/10">
+          <span id="stat-top-artist" class="text-rose-200 font-bold truncate">Top artysta: —</span>
+          <span>Średni czas sesji: <strong id="stat-avg-session" class="text-white">0s</strong></span>
         </div>
       </div>
 
-      <div class="space-y-3 pt-1">
-        <div class="flex items-center justify-between text-[11px] text-slate-300">
-          <span class="font-bold">Aktywność (7 dni)</span>
-          <span id="stat-top-artist" class="text-rose-200 font-semibold truncate max-w-[180px]">Top artysta: —</span>
+      <!-- Wykres godzinowy (najczęstsze godziny słuchania) -->
+      <div class="lg:col-span-6 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">Najczęstsze godziny słuchania</h3>
+            <p class="text-xs text-slate-400">Rozkład aktywności według pory dnia (00:00 – 23:00)</p>
+          </div>
+          <span id="stat-peak-hour" class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-bold text-amber-200">
+            Szczyt: —
+          </span>
         </div>
-        <div id="stats-weekly-bars" class="x-bars px-1"></div>
-        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-white/10">
-          <span>Łącznie odtworzeń: <strong id="stat-total-plays" class="text-white">0</strong></span>
-          <span>Średni czas: <strong id="stat-avg-session" class="text-white">0s</strong></span>
+        <div id="stats-hourly-bars" class="x-bars px-1 my-2" style="gap: 3px;"></div>
+        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-white/10">
+          <span>Strefa czasowa: <strong class="text-slate-200">Polska (CET/CEST)</strong></span>
+          <span>Najaktywniejsza pora: <strong id="stat-daypart-label" class="text-white">—</strong></span>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-3 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
-    <span>zjava.fm • TOP 1 RADIO WORLDWIDE • SAME BANGERY</span>
+    <span>zjava.fm • TOP 1 ONLINE RADIO • SAME BANGERY</span>
     <span>Skróty: <code class="text-slate-200">Spacja</code> play/pauza • <code class="text-slate-200">M</code> mute • <code class="text-slate-200">N</code>/<code class="text-slate-200">P</code> utwór • <code class="text-slate-200">F</code> pełny ekran</span>
   </footer>
 
@@ -1007,7 +1198,8 @@
         'user-modify-playback-state',
         'playlist-read-private',
         'playlist-read-collaborative',
-        'user-library-read'
+        'user-library-read',
+        'user-top-read'
       ],
       playerName: 'zjava.fm Studio Player',
       defaultVolume: 0.7,
@@ -1017,7 +1209,7 @@
         expiresAt: 'zjava_fm_expires_at',
         verifier: 'zjava_fm_pkce_verifier',
         authState: 'zjava_fm_pkce_state',
-        stats: 'zjava_fm_stats_v2',
+        stats: 'zjava_fm_stats_v3',
         trCache: 'zjava_fm_tr_cache_v1'
       }
     };
@@ -1047,10 +1239,15 @@
       playedFromSearch: false,
       upcomingTrack: null,
       upcomingFetchedForTrackId: null,
+      queueCache: [],
+      quickPicks: [],
       userPlaylists: [],
       openedPlaylist: null,
       openedPlaylistTracks: [],
       translationEnabled: true,
+      vizMode: 0, // 0: Słupki, 1: Fala, 2: Lustro
+      sleepTimerEnd: 0,
+      activeTab: 'home',
       trackSession: {
         trackId: null,
         countedSkip: false,
@@ -1076,8 +1273,119 @@
       return d.toISOString().slice(0, 10);
     }
 
+    function loadStats() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CONFIG.keys.stats) || '{}');
+        return {
+          days: raw.days || {},
+          hours: Array.isArray(raw.hours) && raw.hours.length === 24 ? raw.hours : new Array(24).fill(0),
+          totalPlays: Number(raw.totalPlays || 0),
+          artists: raw.artists || {},
+          perTrack: raw.perTrack || {}
+        };
+      } catch {
+        return {
+          days: {},
+          hours: new Array(24).fill(0),
+          totalPlays: 0,
+          artists: {},
+          perTrack: {}
+        };
+      }
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(CONFIG.keys.stats, JSON.stringify(state.stats));
+      } catch {}
+    }
+
+    function getDayStats(day = todayStr(0)) {
+      if (!state.stats.days[day]) {
+        state.stats.days[day] = { listenedMs: 0, skipped: 0, completed: 0 };
+      }
+      return state.stats.days[day];
+    }
+
+    function toast(msg, isErr = false) {
+      const box = document.getElementById('x-toast');
+      const el = document.createElement('div');
+      el.className = 'x-t' + (isErr ? ' err' : '');
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function fmtTime(ms) {
+      const sec = Math.max(0, Math.floor((ms || 0) / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ===== ZEGAR Z SEKUNDAMI + DATA DD.MM.RRRR + PORA DNIA ===== */
+    function updateLiveClockAndPhase() {
+      const now = new Date();
+      const parts = Object.fromEntries(
+        new Intl.DateTimeFormat('pl-PL', {
+          timeZone: 'Europe/Warsaw',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour12: false
+        }).formatToParts(now).map(x => [x.type, x.value])
+      );
+
+      const timeStr = `${parts.hour}:${parts.minute}:${parts.second}`;
+      const dateStr = `${parts.day}.${parts.month}.${parts.year}`;
+
+      const timeEl = document.getElementById('live-clock-time');
+      const dateEl = document.getElementById('live-clock-date');
+      if (timeEl) timeEl.textContent = timeStr;
+      if (dateEl) dateEl.textContent = dateStr;
+
+      const h = Number(parts.hour) % 24;
+      const phase = h >= 6 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 22 ? 'evening' : 'night';
+      if (document.body.dataset.phase !== phase) {
+        document.body.dataset.phase = phase;
+      }
+
+      // Obsługa timera snu
+      if (state.sleepTimerEnd > 0) {
+        const remSec = Math.ceil((state.sleepTimerEnd - Date.now()) / 1000);
+        if (remSec <= 0) {
+          state.sleepTimerEnd = 0;
+          document.getElementById('sleep-timer-label').textContent = 'Timer: wył.';
+          if (state.isPlaying && state.player) {
+            state.player.pause();
+            toast('⏱ Timer snu: odtwarzanie zatrzymane');
+          }
+        } else {
+          const m = Math.floor(remSec / 60);
+          const s = remSec % 60;
+          document.getElementById('sleep-timer-label').textContent = `${m}:${String(s).padStart(2, '0')}`;
+        }
+      }
+    }
+
+    /* ===== ŁAŃCUCH ŚWIĄTECZNY (1-31 GRUDNIA) ===== */
     function isDecemberPeriod() {
-      return new Date().getMonth() === 11; // 1.12 - 31.12
+      return new Date().getMonth() === 11;
     }
 
     function initChristmasGarlandAndSnow() {
@@ -1121,25 +1429,6 @@
       wire.setAttribute('stroke-width', '3.5');
       wire.setAttribute('stroke-linecap', 'round');
       garlandGroup.appendChild(wire);
-
-      for (let n = 0; n < 240; n++) {
-        const t = n / 240;
-        const x = t * 1440;
-        const y = 14 + Math.sin(t * Math.PI * 10) * 5.5;
-        const angle = ((n * 65) % 160) - 80;
-        const len = 5.5;
-        const rad = (angle * Math.PI) / 180;
-        const needle = document.createElementNS(ns, 'line');
-        needle.setAttribute('x1', x.toFixed(1));
-        needle.setAttribute('y1', y.toFixed(1));
-        needle.setAttribute('x2', (x + Math.cos(rad) * len).toFixed(1));
-        needle.setAttribute('y2', (y + Math.sin(rad) * len).toFixed(1));
-        needle.setAttribute('stroke', n % 2 === 0 ? '#10b981' : '#34d399');
-        needle.setAttribute('stroke-width', '1.35');
-        needle.setAttribute('stroke-linecap', 'round');
-        needle.setAttribute('opacity', '0.85');
-        garlandGroup.appendChild(needle);
-      }
 
       const ledColors = [
         { core: '#ff4d6d', halo: '#ef4444' },
@@ -1185,7 +1474,6 @@
         for (const item of ledElements) {
           const breath = 0.5 + 0.5 * Math.sin(now * item.speed + item.phase);
           const eased = breath * breath * (3 - 2 * breath);
-
           item.bulb.setAttribute('opacity', (0.18 + eased * 0.82).toFixed(3));
           item.bulb.setAttribute('r', (2.5 + eased * 1.6).toFixed(2));
           item.halo.setAttribute('opacity', (0.08 + eased * 0.75).toFixed(3));
@@ -1205,10 +1493,10 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const flakes = Array.from({ length: 44 }, () => ({
+      const flakes = Array.from({ length: 40 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.2 + Math.random() * 2.2,
+        r: 1.2 + Math.random() * 2.1,
         vy: 0.45 + Math.random() * 0.8,
         vx: -0.25 + Math.random() * 0.5,
         alpha: 0.25 + Math.random() * 0.45
@@ -1221,14 +1509,9 @@
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
           ctx.fill();
-
           f.y += f.vy;
           f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
-
-          if (f.y > h) {
-            f.y = -6;
-            f.x = Math.random() * w;
-          }
+          if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
           if (f.x > w) f.x = 0;
           if (f.x < 0) f.x = w;
         }
@@ -1237,51 +1520,150 @@
       drawSnow();
     }
 
-    function loadStats() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(CONFIG.keys.stats) || '{}');
-        return {
-          days: raw.days || {},
-          totalPlays: Number(raw.totalPlays || 0),
-          artists: raw.artists || {},
-          perTrack: raw.perTrack || {}
-        };
-      } catch {
-        return { days: {}, totalPlays: 0, artists: {}, perTrack: {} };
+    /* ===== ANIMOWANE TŁO STRONY GŁÓWNEJ ===== */
+    function initHomeBackgroundCanvas() {
+      const canvas = document.getElementById('home-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        w = canvas.width = Math.max(300, rect.width);
+        h = canvas.height = Math.max(300, rect.height);
       }
-    }
+      resize();
+      window.addEventListener('resize', resize);
 
-    function saveStats() {
-      localStorage.setItem(CONFIG.keys.stats, JSON.stringify(state.stats));
-    }
+      const particles = Array.from({ length: 34 }, () => ({
+        x: Math.random() * 1200,
+        y: Math.random() * 700,
+        r: 1.5 + Math.random() * 2.5,
+        vx: -0.3 + Math.random() * 0.6,
+        vy: -0.25 - Math.random() * 0.45
+      }));
 
-    function getDayStats(day = todayStr(0)) {
-      if (!state.stats.days[day]) {
-        state.stats.days[day] = { listenedMs: 0, skipped: 0, completed: 0 };
+      function render(now) {
+        if (state.activeTab === 'home') {
+          ctx.clearRect(0, 0, w, h);
+          const style = getComputedStyle(document.documentElement);
+          const c1 = style.getPropertyValue('--album-accent-1').trim() || '225, 29, 72';
+          const c2 = style.getPropertyValue('--album-accent-2').trim() || '251, 113, 133';
+
+          // Płynne fale radiowe w tle
+          for (let wave = 0; wave < 3; wave++) {
+            ctx.beginPath();
+            const amp = 24 + wave * 12;
+            const freq = 0.0045 + wave * 0.0015;
+            const speed = now * (0.0012 + wave * 0.0004);
+            for (let x = 0; x <= w; x += 12) {
+              const y = h * 0.54 + Math.sin(x * freq + speed + wave) * amp;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = wave === 1 ? `rgba(${c2}, 0.28)` : `rgba(${c1}, 0.2)`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Unoszące się świetlne cząsteczki
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < 0) p.x = w;
+            if (p.x > w) p.x = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${c2}, 0.35)`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(render);
       }
-      return state.stats.days[day];
+      requestAnimationFrame(render);
     }
 
-    function toast(msg, isErr = false) {
-      const box = document.getElementById('x-toast');
-      const el = document.createElement('div');
-      el.className = 'x-t' + (isErr ? ' err' : '');
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2600);
+    /* ===== WIZUALIZER FAL DŹWIĘKOWYCH W ZAKŁADCE RADIO ===== */
+    function initAudioWaveVisualizer() {
+      const canvas = document.getElementById('audio-wave-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const barsCount = 42;
+      const heights = new Float32Array(barsCount);
+
+      function render(now) {
+        if (state.activeTab === 'radio') {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height))) {
+            canvas.width = Math.floor(rect.width);
+            canvas.height = Math.floor(rect.height);
+          }
+
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          const style = getComputedStyle(document.documentElement);
+          const c1 = style.getPropertyValue('--album-accent-1').trim() || '225, 29, 72';
+          const c2 = style.getPropertyValue('--album-accent-2').trim() || '251, 113, 133';
+
+          const t = now * 0.004;
+          const bassBeat = state.isPlaying ? Math.pow(0.5 + 0.5 * Math.sin(t * 2.1), 3) : 0.08;
+
+          for (let i = 0; i < barsCount; i++) {
+            const norm = i / barsCount;
+            const bassWeight = Math.exp(-norm * 3.8); // lewa strona reaguje mocniej na bass
+            let target = 0.08;
+            if (state.isPlaying) {
+              const waveA = 0.5 + 0.5 * Math.sin(t * 1.8 + i * 0.45);
+              const waveB = 0.5 + 0.5 * Math.cos(t * 2.9 - i * 0.28);
+              target = 0.14 + (waveA * 0.42 + waveB * 0.25) + bassBeat * bassWeight * 0.55;
+            } else {
+              target = 0.08 + 0.04 * Math.sin(now * 0.002 + i * 0.3);
+            }
+            heights[i] += (Math.min(0.98, target) - heights[i]) * 0.22;
+          }
+
+          const grad = ctx.createLinearGradient(0, h, w, 0);
+          grad.addColorStop(0, `rgba(${c1}, 0.95)`);
+          grad.addColorStop(0.5, `rgba(${c2}, 0.95)`);
+          grad.addColorStop(1, `rgba(${c1}, 0.9)`);
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = grad;
+
+          if (state.vizMode === 1) {
+            // Tryb 1: Płynna fala
+            ctx.beginPath();
+            ctx.lineWidth = 2.6;
+            for (let i = 0; i < barsCount; i++) {
+              const x = (i / (barsCount - 1)) * w;
+              const y = h - heights[i] * (h - 6) - 3;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          } else {
+            // Tryb 0: Słupki / Tryb 2: Lustro
+            const gap = 3;
+            const barW = Math.max(2, (w - gap * (barsCount - 1)) / barsCount);
+            for (let i = 0; i < barsCount; i++) {
+              const x = i * (barW + gap);
+              const bh = Math.max(3, heights[i] * (h - 4));
+              const y = state.vizMode === 2 ? (h - bh) / 2 : h - bh;
+              ctx.beginPath();
+              ctx.roundRect(x, y, barW, bh, 3);
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
     }
 
-    function fmtTime(ms) {
-      const sec = Math.max(0, Math.floor((ms || 0) / 1000));
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
+    /* ===== KOLOR Z OKŁADKI ===== */
     function applyColorFromImageUrl(url) {
       if (!url || url.includes('placehold.co')) return;
       const img = new Image();
@@ -1305,9 +1687,9 @@
               r1 = r; g1 = g; b1 = b;
             }
           }
-          const r2 = Math.min(255, Math.round(r1 * 1.15 + 20));
-          const g2 = Math.min(255, Math.round(g1 * 1.15 + 20));
-          const b2 = Math.min(255, Math.round(b1 * 1.15 + 20));
+          const r2 = Math.min(255, Math.round(r1 * 1.15 + 24));
+          const g2 = Math.min(255, Math.round(g1 * 1.15 + 24));
+          const b2 = Math.min(255, Math.round(b1 * 1.15 + 24));
           const r3 = Math.max(10, Math.round(r1 * 0.45));
           const g3 = Math.max(10, Math.round(g1 * 0.45));
           const b3 = Math.max(10, Math.round(b1 * 0.45));
@@ -1320,52 +1702,121 @@
       img.src = url;
     }
 
+    /* ===== WYRAZISTE, KLIMATYCZNE ANIMACJE ZMIANY OKŁADKI ===== */
     let deckSlot = 'a';
-    let coverUrl = '', lastCoverAnim = '';
-    const E = 'cubic-bezier(.22,1,.36,1)';
+    let coverUrl = '';
+    let lastCoverAnim = '';
+    const EASE_CINEMA = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const COVER_ANIMS = {
-      fade:   { d: 420, e: 'ease-out', o: [{opacity:1},{opacity:0}], i: [{opacity:0},{opacity:1}] },
-      slide:  { d: 520, e: E, o: [{transform:'translate3d(0,0,0)'},{transform:'translate3d(-100%,0,0)'}], i: [{transform:'translate3d(100%,0,0)'},{transform:'translate3d(0,0,0)'}] },
-      rise:   { d: 520, e: E, o: [{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-100%,0)'}], i: [{transform:'translate3d(0,100%,0)'},{transform:'translate3d(0,0,0)'}] },
-      zoom:   { d: 520, e: E, o: [{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.18)'}], i: [{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}] },
-      flip:   { d: 620, e: E, o: [{opacity:1,transform:'perspective(900px) rotateY(0)'},{opacity:0,transform:'perspective(900px) rotateY(80deg)'}], i: [{opacity:0,transform:'perspective(900px) rotateY(-80deg)'},{opacity:1,transform:'perspective(900px) rotateY(0)'}] },
-      spin:   { d: 600, e: E, o: [{opacity:1,transform:'rotate(0) scale(1)'},{opacity:0,transform:'rotate(16deg) scale(.8)'}], i: [{opacity:0,transform:'rotate(-16deg) scale(.8)'},{opacity:1,transform:'rotate(0) scale(1)'}] },
-      swipe:  { d: 560, e: E, o: [{opacity:1,transform:'translate3d(0,0,0) rotate(0)'},{opacity:0,transform:'translate3d(110%,0,0) rotate(14deg)'}], i: [{opacity:.5,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}] },
-      spring: { d: 640, e: 'cubic-bezier(.34,1.56,.64,1)', o: [{opacity:1},{opacity:0}], i: [{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}] },
-      tilt:   { d: 600, e: E, o: [{opacity:1,transform:'perspective(900px) rotateX(0)'},{opacity:0,transform:'perspective(900px) rotateX(55deg)'}], i: [{opacity:0,transform:'perspective(900px) rotateX(-55deg)'},{opacity:1,transform:'perspective(900px) rotateX(0)'}] }
+      vinylSpin: {
+        d: 780,
+        e: EASE_CINEMA,
+        o: [
+          { opacity: 1, transform: 'scale(1) rotate(0deg)', filter: 'blur(0px)' },
+          { opacity: 0, transform: 'scale(0.62) rotate(-32deg)', filter: 'blur(8px)' }
+        ],
+        i: [
+          { opacity: 0, transform: 'scale(1.38) rotate(32deg)', filter: 'blur(10px)' },
+          { opacity: 1, transform: 'scale(1) rotate(0deg)', filter: 'blur(0px)' }
+        ]
+      },
+      flip3d: {
+        d: 820,
+        e: EASE_CINEMA,
+        o: [
+          { opacity: 1, transform: 'perspective(900px) rotateY(0deg) scale(1)', filter: 'brightness(1)' },
+          { opacity: 0, transform: 'perspective(900px) rotateY(88deg) scale(0.84)', filter: 'brightness(0.4)' }
+        ],
+        i: [
+          { opacity: 0, transform: 'perspective(900px) rotateY(-88deg) scale(0.84)', filter: 'brightness(1.4)' },
+          { opacity: 1, transform: 'perspective(900px) rotateY(0deg) scale(1)', filter: 'brightness(1)' }
+        ]
+      },
+      slidePush: {
+        d: 720,
+        e: EASE_CINEMA,
+        o: [
+          { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0px)' },
+          { opacity: 0, transform: 'translate3d(-105%,0,0) scale(0.85)', filter: 'blur(6px)' }
+        ],
+        i: [
+          { opacity: 0, transform: 'translate3d(105%,0,0) scale(1.12)', filter: 'blur(6px)' },
+          { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0px)' }
+        ]
+      },
+      zoomPortal: {
+        d: 760,
+        e: EASE_CINEMA,
+        o: [
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px) brightness(1)' },
+          { opacity: 0, transform: 'scale(1.45)', filter: 'blur(12px) brightness(1.5)' }
+        ],
+        i: [
+          { opacity: 0, transform: 'scale(0.55)', filter: 'blur(10px) brightness(0.7)' },
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px) brightness(1)' }
+        ]
+      },
+      cardSwipe: {
+        d: 750,
+        e: EASE_CINEMA,
+        o: [
+          { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' },
+          { opacity: 0, transform: 'translate3d(115%,-12%,0) rotate(18deg) scale(0.82)' }
+        ],
+        i: [
+          { opacity: 0, transform: 'translate3d(-35%,18%,0) rotate(-10deg) scale(0.82)' },
+          { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' }
+        ]
+      }
     };
+
     const COVER_NAMES = Object.keys(COVER_ANIMS);
     function pickCoverAnim() {
-      let n; do { n = COVER_NAMES[Math.floor(Math.random() * COVER_NAMES.length)]; } while (n === lastCoverAnim);
-      lastCoverAnim = n; return COVER_ANIMS[n];
+      let n;
+      do {
+        n = COVER_NAMES[Math.floor(Math.random() * COVER_NAMES.length)];
+      } while (n === lastCoverAnim);
+      lastCoverAnim = n;
+      return COVER_ANIMS[n];
     }
-    function warmTrack(t) {
-      try {
-        const u = t?.album?.images?.[0]?.url; if (u) { const im = new Image(); im.src = u; im.decode?.().catch(() => {}); }
-        const a = (t.artists || []).map(x => x.name).join(', ');
-        fetch(`https://lrclib.net/api/get?track_name=${encodeURIComponent(t.name)}&artist_name=${encodeURIComponent((t.artists||[])[0]?.name || a)}`).catch(() => {});
-      } catch {}
-    }
+
     function setCover(url) {
-      if (!url || url === coverUrl) return;   // ta sama okładka (pauza, seek) = bez animacji
+      if (!url || url === coverUrl) return;
       coverUrl = url;
       document.getElementById('cinema-cover-a').src = url;
       applyColorFromImageUrl(url);
-      const A = document.getElementById('track-cover-a'), B = document.getElementById('track-cover-b');
-      const inc = deckSlot === 'a' ? B : A, out = deckSlot === 'a' ? A : B;
-      const pre = new Image(); pre.src = url;
+
+      const A = document.getElementById('track-cover-a');
+      const B = document.getElementById('track-cover-b');
+      const flash = document.getElementById('cover-flash-overlay');
+      const inc = deckSlot === 'a' ? B : A;
+      const out = deckSlot === 'a' ? A : B;
+
+      const pre = new Image();
+      pre.src = url;
       const go = () => {
         if (coverUrl !== url) return;
         inc.src = url;
         (inc.decode ? inc.decode() : Promise.resolve()).catch(() => {}).then(() => {
           if (coverUrl !== url) return;
           [inc, out].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-          const c = pickCoverAnim(), opt = { duration: c.d, easing: c.e, fill: 'both' };
-          inc.classList.replace('opacity-0', 'opacity-100');
-          out.classList.replace('opacity-100', 'opacity-0');
-          inc.style.zIndex = 2; out.style.zIndex = 1;
+          const c = pickCoverAnim();
+          const opt = { duration: c.d, easing: c.e, fill: 'both' };
+
+          inc.classList.remove('opacity-0');
+          inc.classList.add('opacity-100');
+          out.classList.remove('opacity-100');
+          out.classList.add('opacity-0');
+          inc.style.zIndex = 3;
+          out.style.zIndex = 2;
+
+          if (flash) {
+            flash.animate([{ opacity: 0.45 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+          }
+
           const finish = a => a.finished.then(() => a.cancel()).catch(() => {});
-          finish(out.animate(c.o, opt)); finish(inc.animate(c.i, opt));
+          finish(out.animate(c.o, opt));
+          finish(inc.animate(c.i, opt));
           deckSlot = deckSlot === 'a' ? 'b' : 'a';
         });
       };
@@ -1382,7 +1833,6 @@
       vidCinema.removeAttribute('src');
 
       if (!track || !track.uri) return;
-
       try {
         const res = await fetch(`https://canvas.api.spotify.com/canvases?uris=${encodeURIComponent(track.uri)}`);
         if (!res.ok) return;
@@ -1472,13 +1922,114 @@
       } catch {}
     }
 
-    // Szukanie podobnego utworu jak w Spotify Radio (po wykonawcy / tytule)
+    /* ===== KOLEJKA I SZYBKI STRZAŁ ===== */
+    function renderRadioQueueAndQuickPicks() {
+      const qBox = document.getElementById('radio-queue-list');
+      if (qBox) {
+        const q = (state.queueCache || []).filter(Boolean);
+        if (!q.length) {
+          qBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1.5">Brak utworów w kolejce — użyj „+ Kolejka” w wyszukiwarce.</div>`;
+        } else {
+          qBox.innerHTML = q.slice(0, 8).map((t, idx) => {
+            const artists = (t.artists || []).map(a => a.name).join(', ');
+            return `
+              <button type="button" data-q-uri="${escapeHtml(t.uri)}" data-q-name="${escapeHtml(t.name)}" class="w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-left transition">
+                <span class="truncate text-[11px] text-slate-200"><strong class="text-rose-300">${idx + 1}.</strong> ${escapeHtml(t.name)} <span class="text-slate-400">— ${escapeHtml(artists)}</span></span>
+                <span class="text-[10px] font-bold text-rose-300 shrink-0">▶</span>
+              </button>
+            `;
+          }).join('');
+
+          qBox.querySelectorAll('button[data-q-uri]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playSingleTrackUri(btn.dataset.qUri, btn.dataset.qName);
+            });
+          });
+        }
+      }
+
+      const qpBox = document.getElementById('radio-quickpicks-list');
+      if (qpBox) {
+        if (!state.quickPicks.length) {
+          qpBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1.5">Kliknij „↻ Losuj”, aby załadować polecane kawałki.</div>`;
+        } else {
+          qpBox.innerHTML = state.quickPicks.slice(0, 5).map((t, idx) => {
+            const artists = (t.artists || []).map(a => a.name).join(', ');
+            return `
+              <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08]">
+                <button type="button" data-qp-play="${idx}" class="min-w-0 flex-1 text-left truncate text-[11px] text-slate-200 hover:text-white">
+                  ${escapeHtml(t.name)} <span class="text-slate-400">— ${escapeHtml(artists)}</span>
+                </button>
+                <button type="button" data-qp-queue="${idx}" title="Dodaj jako następny w kolejce" class="px-1.5 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/40 text-[10px] font-bold text-rose-200 shrink-0">+Kol</button>
+              </div>
+            `;
+          }).join('');
+
+          qpBox.querySelectorAll('button[data-qp-play]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const tr = state.quickPicks[Number(btn.dataset.qpPlay)];
+              if (tr) playSingleTrackUri(tr.uri, tr.name, tr);
+            });
+          });
+          qpBox.querySelectorAll('button[data-qp-queue]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const tr = state.quickPicks[Number(btn.dataset.qpQueue)];
+              if (tr) addTrackToQueueFirst(tr);
+            });
+          });
+        }
+      }
+    }
+
+    async function refreshSpotifyQueue() {
+      if (!state.accessToken) return;
+      try {
+        const qData = await spotifyApi('/me/player/queue');
+        state.queueCache = (qData?.queue || []).filter(item => item && item.uri);
+        if (state.currentTrack) {
+          const nextInQueue = state.queueCache.find(item => item.uri !== state.currentTrack.uri);
+          state.upcomingTrack = nextInQueue || null;
+        }
+        renderRadioQueueAndQuickPicks();
+      } catch {}
+    }
+
+    async function loadQuickPicks() {
+      if (!state.accessToken) return;
+      try {
+        const topData = await spotifyApi('/me/top/tracks?limit=15&time_range=short_term');
+        let items = topData?.items || [];
+        if (!items.length && state.userPlaylists.length > 0) {
+          const randomPl = state.userPlaylists[Math.floor(Math.random() * state.userPlaylists.length)];
+          items = await fetchAllTracksFromPlaylist(randomPl.id);
+        }
+        state.quickPicks = items.sort(() => Math.random() - 0.5).slice(0, 6);
+        renderRadioQueueAndQuickPicks();
+      } catch {}
+    }
+
+    async function addTrackToQueueFirst(track) {
+      if (!track || !track.uri) return;
+      if (!(await ensurePlaybackReady())) return;
+      try {
+        await spotifyApi(`/me/player/queue?uri=${encodeURIComponent(track.uri)}&device_id=${encodeURIComponent(state.deviceId)}`, {
+          method: 'POST'
+        });
+        // Natychmiastowe pokazanie na górze lokalnej kolejki + synchronizacja ze Spotify
+        state.queueCache = [track, ...state.queueCache.filter(x => x.uri !== track.uri)];
+        state.upcomingTrack = track;
+        renderRadioQueueAndQuickPicks();
+        toast(`➕ Dodano jako następny w kolejce: ${track.name}`);
+        setTimeout(refreshSpotifyQueue, 900);
+      } catch (e) {
+        toast(`Nie udało się dodać do kolejki: ${e.message}`, true);
+      }
+    }
+
     async function findSimilarTrackForCurrent() {
       const curr = state.currentTrack;
       if (!curr || !state.accessToken) return null;
-
       try {
-        // Najpierw sprawdzamy kolejkę Spotify
         const qData = await spotifyApi('/me/player/queue');
         const nextInQueue = (qData?.queue || []).find(item => item && item.uri && item.uri !== curr.uri);
         if (nextInQueue) return nextInQueue;
@@ -1487,13 +2038,12 @@
       try {
         const artistName = curr.artists?.[0]?.name || '';
         const query = artistName ? `artist:"${artistName}"` : (curr.name || 'pop');
-        const res = await spotifyApi(`/search?q=${encodeURIComponent(query)}&type=track&limit=25`);
+        const res = await spotifyApi(`/search?q=${encodeURIComponent(query)}&type=track&limit=20`);
         const candidates = (res?.tracks?.items || []).filter(t => t && t.uri && t.id !== curr.id);
         if (candidates.length > 0) {
           return candidates[Math.floor(Math.random() * candidates.length)];
         }
       } catch {}
-
       return null;
     }
 
@@ -1503,24 +2053,19 @@
       const trackId = state.currentTrack.id || state.currentTrack.uri;
       if (state.upcomingFetchedForTrackId !== trackId && (state.durationMs - remMs) > 1500) {
         state.upcomingFetchedForTrackId = trackId;
-        state.upcomingTrack = null;
-        try {
-          const qData = await spotifyApi('/me/player/queue');
-          if ((state.currentTrack?.id || state.currentTrack?.uri) !== trackId) return;
-          state.queueCache = qData?.queue || [];
-          const nextInQueue = state.queueCache.find(item => item && item.uri && item.uri !== state.currentTrack.uri);
-          if (nextInQueue) state.upcomingTrack = nextInQueue;
-          else if (state.playedFromSearch) state.upcomingTrack = await findSimilarTrackForCurrent();
-        } catch {}
-        if (state.upcomingTrack) warmTrack(state.upcomingTrack);
-        window.dispatchEvent(new Event('zjava-queue'));
+        await refreshSpotifyQueue();
+        if (!state.upcomingTrack && state.playedFromSearch) {
+          state.upcomingTrack = await findSimilarTrackForCurrent();
+        }
       }
       if (state.upcomingTrack && remMs > 0 && remMs <= 15000) {
         const artists = (state.upcomingTrack.artists || []).map(a => a.name).join(', ');
         document.getElementById('upcoming-track-text').textContent = `${state.upcomingTrack.name} — ${artists}`;
-        pill.classList.remove('hidden'); pill.classList.add('inline-flex');
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
       } else {
-        pill.classList.add('hidden'); pill.classList.remove('inline-flex');
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
       }
     }
 
@@ -1535,6 +2080,7 @@
         state.upcomingFetchedForTrackId = null;
         document.getElementById('upcoming-track-pill').classList.add('hidden');
         document.getElementById('upcoming-track-pill').classList.remove('inline-flex');
+        setTimeout(refreshSpotifyQueue, 700);
       }
 
       const artists = (track.artists || []).map(a => a.name).join(', ') || 'Nieznany wykonawca';
@@ -1548,6 +2094,7 @@
 
       document.getElementById('cinema-title').textContent = track.name || 'Nieznany utwór';
       document.getElementById('cinema-artist').textContent = artists;
+      document.title = `${track.name} • zjava.fm`;
 
       document.getElementById('active-playlist-badge').textContent = state.activePlaylistName || 'Spotify';
       setCover(cover);
@@ -1608,6 +2155,10 @@
         day.listenedMs += dt;
         state.trackSession.listenedMs += dt;
 
+        // Zliczanie minut po godzinie dnia
+        const currentHour = new Date().getHours();
+        state.stats.hours[currentHour] = (state.stats.hours[currentHour] || 0) + dt;
+
         if (!state.trackSession.countedPlay && state.trackSession.listenedMs >= 10000) {
           state.trackSession.countedPlay = true;
           state.stats.totalPlays += 1;
@@ -1652,53 +2203,105 @@
       }
     }
 
+    /* ===== STATYSTYKI SŁUCHACZA (wszystkie wartości startują od 0 zgodnie z prawdą) ===== */
     function renderStatsPanel() {
       const today = getDayStats(todayStr(0));
       const minsToday = Math.floor((today.listenedMs || 0) / 60000);
+
+      let weekMs = 0;
+      for (let i = 0; i < 7; i++) {
+        weekMs += (state.stats.days[todayStr(i)]?.listenedMs || 0);
+      }
+      const minsWeek = Math.floor(weekMs / 60000);
+
+      let totalMs = 0;
+      for (const k of Object.keys(state.stats.days)) {
+        totalMs += (state.stats.days[k]?.listenedMs || 0);
+      }
+      const minsTotal = Math.floor(totalMs / 60000);
+
       document.getElementById('stat-minutes-today').textContent = String(minsToday);
+      document.getElementById('stat-minutes-week').textContent = String(minsWeek);
+      document.getElementById('stat-minutes-total').textContent = String(minsTotal);
       document.getElementById('stat-skipped-today').textContent = String(today.skipped || 0);
       document.getElementById('stat-completed-today').textContent = String(today.completed || 0);
       document.getElementById('stat-total-plays').textContent = String(state.stats.totalPlays || 0);
 
-      const avgSec = state.stats.totalPlays > 0
-        ? Math.round((today.listenedMs / 1000) / Math.max(1, today.completed + today.skipped))
-        : 0;
+      const sessionsCount = (today.completed || 0) + (today.skipped || 0);
+      const avgSec = sessionsCount > 0 ? Math.round((today.listenedMs / 1000) / sessionsCount) : 0;
       document.getElementById('stat-avg-session').textContent = `${avgSec}s`;
 
       const topEntry = Object.entries(state.stats.artists || {}).sort((a, b) => b[1] - a[1])[0];
       document.getElementById('stat-top-artist').textContent = topEntry ? `Top artysta: ${topEntry[0]}` : 'Top artysta: —';
 
+      // Wykres 7 dni
       const barsEl = document.getElementById('stats-weekly-bars');
       const daysArr = [];
-      let maxMins = 5;
+      let maxMins = 1;
+      let peakDay = null;
+
       for (let i = 6; i >= 0; i--) {
         const key = todayStr(i);
         const mins = Math.floor(((state.stats.days[key]?.listenedMs) || 0) / 60000);
         if (mins > maxMins) maxMins = mins;
-        const label = new Date(key + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'short' }).slice(0, 2);
-        daysArr.push({ key, mins, label, isToday: i === 0 });
+        const dObj = new Date(key + 'T12:00:00');
+        const shortLabel = dObj.toLocaleDateString('pl-PL', { weekday: 'short' }).slice(0, 3);
+        const fullLabel = dObj.toLocaleDateString('pl-PL', { weekday: 'long' });
+        if (mins > 0 && (!peakDay || mins > peakDay.mins)) {
+          peakDay = { fullLabel, mins };
+        }
+        daysArr.push({ key, mins, shortLabel, isToday: i === 0 });
       }
 
+      document.getElementById('stat-peak-day').textContent = peakDay
+        ? `Najczęstszy dzień: ${peakDay.fullLabel} (${peakDay.mins}m)`
+        : 'Najczęstszy dzień: —';
+
       barsEl.innerHTML = daysArr.map(d => {
-        const pct = Math.max(6, Math.round((d.mins / maxMins) * 100));
+        const pct = d.mins > 0 ? Math.max(8, Math.round((d.mins / maxMins) * 100)) : 4;
         return `
           <div class="x-col" title="${d.key}: ${d.mins} min">
-            <span class="text-[9px] font-bold text-slate-200 tabular-nums">${d.mins}m</span>
-            <div class="x-bar ${d.isToday ? 'today' : ''}" style="height:${pct}%"></div>
-            <span class="${d.isToday ? 'text-white font-extrabold' : ''}">${d.label}</span>
+            <span class="text-[10px] font-bold text-slate-200 tabular-nums">${d.mins}m</span>
+            <div class="x-bar ${d.isToday ? 'today' : ''}" style="height:${pct}%; opacity:${d.mins > 0 ? 1 : 0.25}"></div>
+            <span class="${d.isToday ? 'text-white font-extrabold' : ''}">${d.shortLabel}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Wykres godzinowy (00 - 23)
+      const hourlyEl = document.getElementById('stats-hourly-bars');
+      const hourMins = (state.stats.hours || new Array(24).fill(0)).map(ms => Math.floor(ms / 60000));
+      const maxHourM = Math.max(1, ...hourMins);
+      let peakH = -1;
+      let peakVal = 0;
+
+      hourMins.forEach((m, idx) => {
+        if (m > peakVal) {
+          peakVal = m;
+          peakH = idx;
+        }
+      });
+
+      document.getElementById('stat-peak-hour').textContent = peakH >= 0
+        ? `Szczyt: ${String(peakH).padStart(2, '0')}:00 (${peakVal}m)`
+        : 'Szczyt: —';
+
+      const daypartText = peakH < 0 ? '—' : peakH < 6 ? 'Noc (00–06)' : peakH < 12 ? 'Poranek (06–12)' : peakH < 18 ? 'Popołudnie (12–18)' : 'Wieczór (18–24)';
+      document.getElementById('stat-daypart-label').textContent = daypartText;
+
+      hourlyEl.innerHTML = hourMins.map((m, h) => {
+        const pct = m > 0 ? Math.max(8, Math.round((m / maxHourM) * 100)) : 4;
+        const showLabel = h % 3 === 0 ? String(h).padStart(2, '0') : '';
+        return `
+          <div class="x-col" title="Godzina ${String(h).padStart(2, '0')}:00 — ${m} min">
+            <div class="x-bar ${h === peakH && m > 0 ? 'today' : ''}" style="height:${pct}%; opacity:${m > 0 ? 1 : 0.22}"></div>
+            <span class="text-[9px] text-slate-400 h-3">${showLabel}</span>
           </div>
         `;
       }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    /* ===== TEKST PIOSENKI + TŁUMACZENIE ===== */
     function parseLrc(lrc) {
       const lines = [];
       for (const raw of (lrc || '').split('\n')) {
@@ -1836,7 +2439,7 @@
         <div
           data-idx="${i}"
           data-ms="${line.timeMs}"
-          class="live-lyric-line cursor-pointer text-base sm:text-xl px-2"
+          class="live-lyric-line cursor-pointer px-2"
         >
           <span>${escapeHtml(line.text)}</span>
           <span class="lyric-tr">${escapeHtml(line.tr || '')}</span>
@@ -1878,10 +2481,7 @@
       [document.getElementById('lyrics-scroll-container'), document.getElementById('cinema-lyrics-container')].forEach(container => {
         const els = container.querySelectorAll('.live-lyric-line');
         els.forEach((el, idx) => {
-          el.classList.remove('is-active', 'is-near', 'is-past');
-          if (idx === active) el.classList.add('is-active');
-          else if (idx < active) el.classList.add('is-past');
-          else if (Math.abs(idx - active) <= 2) el.classList.add('is-near');
+          el.classList.toggle('is-active', idx === active);
         });
         if (!state.lyrics.userScrolling && active >= 0 && els[active]) {
           centerLyric(container, els[active]);
@@ -1889,6 +2489,7 @@
       });
     }
 
+    /* ===== SPOTIFY PKCE AUTH & API ===== */
     function base64Url(bytes) {
       let str = '';
       bytes.forEach(b => str += String.fromCharCode(b));
@@ -2027,7 +2628,8 @@
       document.getElementById('user-info-pill').classList.add('hidden');
       document.getElementById('btn-logout-spotify').classList.add('hidden');
       document.getElementById('btn-login-spotify').classList.remove('hidden');
-      document.getElementById('device-status-label').textContent = 'URZĄDZENIE: ZALOGUJ SIĘ NA SPOTIFY';
+      document.getElementById('home-guest-login-box').classList.remove('hidden');
+      switchTab('home');
       toast('Wylogowano ze Spotify');
     }
 
@@ -2037,14 +2639,9 @@
       if (!state.sdkLoaded || typeof Spotify === 'undefined' || !Spotify.Player) return null;
 
       const token = await ensureValidToken();
-      if (!token) {
-        document.getElementById('device-status-label').textContent = 'URZĄDZENIE: ZALOGUJ SIĘ NA SPOTIFY';
-        return null;
-      }
+      if (!token) return null;
 
       state.sdkConnecting = true;
-      document.getElementById('device-status-label').textContent = 'URZĄDZENIE: ŁĄCZENIE...';
-
       try {
         if (!state.player) {
           const player = new Spotify.Player({
@@ -2059,7 +2656,6 @@
           player.addListener('ready', async ({ device_id }) => {
             state.deviceId = device_id;
             state.sdkConnecting = false;
-            document.getElementById('device-status-label').textContent = `URZĄDZENIE: ${CONFIG.playerName.toUpperCase()}`;
             try {
               await spotifyApi('/me/player', {
                 method: 'PUT',
@@ -2070,22 +2666,10 @@
 
           player.addListener('not_ready', () => {
             state.deviceId = null;
-            document.getElementById('device-status-label').textContent = 'URZĄDZENIE: PONOWNE ŁĄCZENIE...';
-          });
-
-          player.addListener('initialization_error', ({ message }) => {
-            state.sdkConnecting = false;
-            toast(`SDK init: ${message}`, true);
-          });
-
-          player.addListener('authentication_error', ({ message }) => {
-            state.sdkConnecting = false;
-            toast(`SDK auth: ${message}`, true);
           });
 
           player.addListener('account_error', () => {
             state.sdkConnecting = false;
-            document.getElementById('device-status-label').textContent = 'URZĄDZENIE: WYMAGANE PREMIUM';
             toast('Web Playback SDK wymaga konta Spotify Premium', true);
           });
 
@@ -2125,7 +2709,6 @@
       } catch {
         state.sdkConnecting = false;
       }
-
       return state.deviceId;
     }
 
@@ -2133,7 +2716,7 @@
       try {
         const me = await spotifyApi('/me');
         state.userId = me.id;
-        document.getElementById('user-name').textContent = (me.display_name || me.id || 'KRIS').toUpperCase();
+        document.getElementById('user-name').textContent = (me.display_name || me.id || 'SŁUCHACZ').toUpperCase();
         document.getElementById('user-product').textContent = (me.product || 'PREMIUM').toUpperCase();
         if (me.images?.[0]?.url) {
           document.getElementById('user-avatar').src = me.images[0].url;
@@ -2142,20 +2725,20 @@
         document.getElementById('user-info-pill').classList.add('flex');
         document.getElementById('btn-logout-spotify').classList.remove('hidden');
         document.getElementById('btn-login-spotify').classList.add('hidden');
+        document.getElementById('home-guest-login-box').classList.add('hidden');
+        document.getElementById('home-auth-warning').classList.add('hidden');
       } catch (e) {
         toast(`Profil: ${e.message}`, true);
       }
 
-      await Promise.all([fetchUserPlaylists(), connectSpotifyDevice()]);
+      await Promise.all([fetchUserPlaylists(), connectSpotifyDevice(), loadQuickPicks(), refreshSpotifyQueue()]);
     }
 
+    /* ===== PLAYLISTY ===== */
     async function fetchUserPlaylists() {
       const grid = document.getElementById('user-playlists-grid');
-      if (!state.accessToken) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-400">Zaloguj się przez Spotify, aby zobaczyć swoje playlisty.</div>`;
-        return;
-      }
-      grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-300">Ładowanie playlist użytkownika...</div>`;
+      if (!state.accessToken) return;
+      grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-slate-300">Ładowanie playlist użytkownika...</div>`;
 
       try {
         let items = [];
@@ -2172,7 +2755,7 @@
         state.userPlaylists = owned.length ? owned : items;
         renderUserPlaylists(document.getElementById('playlist-filter-input').value || '');
       } catch (e) {
-        grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-rose-300">Nie udało się pobrać playlist: ${e.message}</div>`;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-rose-300">Nie udało się pobrać playlist: ${e.message}</div>`;
       }
     }
 
@@ -2182,23 +2765,23 @@
       const list = state.userPlaylists.filter(pl => !q || (pl.name || '').toLowerCase().includes(q));
 
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-400">Brak playlist pasujących do filtra.</div>`;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-slate-400">Brak playlist pasujących do filtra.</div>`;
         return;
       }
 
       grid.innerHTML = list.map(pl => {
-        const img = pl.images?.[0]?.url || 'https://placehold.co/96x96/131724/cbd5e1?text=♪';
+        const img = pl.images?.[0]?.url || 'https://placehold.co/128x128/131724/cbd5e1?text=♪';
         const count = pl.tracks?.total ?? pl.items?.total ?? '';
         return `
           <button
             type="button"
             data-pl-id="${pl.id}"
-            class="pl-card flex items-center gap-3 w-full"
+            class="pl-card flex items-center gap-3.5 w-full"
           >
-            <img src="${img}" alt="" class="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0" />
+            <img src="${img}" alt="" class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(pl.name || 'Playlista')}</div>
-              <div class="text-[11px] text-slate-400 truncate">${count !== '' ? `${count} utworów` : escapeHtml(pl.owner?.display_name || '')}</div>
+              <div class="text-sm font-extrabold text-white truncate">${escapeHtml(pl.name || 'Playlista')}</div>
+              <div class="text-xs text-slate-400 truncate mt-0.5">${count !== '' ? `${count} utworów` : escapeHtml(pl.owner?.display_name || '')}</div>
             </div>
           </button>
         `;
@@ -2224,7 +2807,7 @@
       document.getElementById('opened-playlist-name').textContent = pl.name || 'Playlista';
       document.getElementById('opened-playlist-meta').textContent = 'Pobieranie utworów...';
       const container = document.getElementById('opened-playlist-tracks');
-      container.innerHTML = `<div class="py-10 text-center text-xs text-slate-300">Ładowanie piosenek z playlisty...</div>`;
+      container.innerHTML = `<div class="py-12 text-center text-sm text-slate-300">Ładowanie piosenek z playlisty...</div>`;
 
       try {
         const tracks = await fetchAllTracksFromPlaylist(pl.id);
@@ -2232,7 +2815,7 @@
         document.getElementById('opened-playlist-meta').textContent = `${tracks.length} utworów`;
 
         if (!tracks.length) {
-          container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Brak widocznych utworów. Kliknij „▶ Odtwórz playlistę”.</div>`;
+          container.innerHTML = `<div class="py-12 text-center text-sm text-slate-400">Brak widocznych utworów. Kliknij „▶ Odtwórz playlistę”.</div>`;
           return;
         }
 
@@ -2240,21 +2823,22 @@
           const artists = (t.artists || []).map(a => a.name).join(', ');
           const img = t.album?.images?.[2]?.url || t.album?.images?.[0]?.url || 'https://placehold.co/48x48/131724/cbd5e1?text=♪';
           return `
-            <button
-              type="button"
-              data-idx="${idx}"
-              class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.09] border border-white/[0.06] text-left transition"
-            >
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-[11px] font-mono text-slate-400 w-5 text-right shrink-0">${idx + 1}</span>
-                <img src="${img}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
-                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(artists)}</div>
+            <div class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] transition">
+              <button type="button" data-idx="${idx}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                <span class="text-xs font-mono text-slate-400 w-6 text-right shrink-0">${idx + 1}</span>
+                <img src="${img}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-bold text-white truncate">${escapeHtml(t.name)}</div>
+                  <div class="text-xs text-slate-400 truncate">${escapeHtml(artists)}</div>
                 </div>
+              </button>
+              <div class="flex items-center gap-3 shrink-0">
+                <button type="button" data-pl-q="${idx}" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-rose-500/30 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition">
+                  + Kolejka
+                </button>
+                <span class="text-xs font-mono text-slate-400 w-12 text-right">${fmtTime(t.duration_ms)}</span>
               </div>
-              <span class="text-[11px] font-mono text-slate-400 shrink-0">${fmtTime(t.duration_ms)}</span>
-            </button>
+            </div>
           `;
         }).join('');
 
@@ -2262,21 +2846,20 @@
           row.addEventListener('click', () => {
             const idx = Number(row.dataset.idx);
             playPlaylistAtIndex(pl, tracks, idx);
+            switchTab('radio');
+          });
+        });
+
+        container.querySelectorAll('button[data-pl-q]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const tr = tracks[Number(btn.dataset.plQ)];
+            if (tr) addTrackToQueueFirst(tr);
           });
         });
       } catch (e) {
         document.getElementById('opened-playlist-meta').textContent = 'Błąd pobierania';
-        container.innerHTML = `
-          <div class="py-8 px-4 text-center space-y-3">
-            <div class="text-xs text-rose-300 font-semibold">Nie udało się pobrać piosenek: ${escapeHtml(e.message)}</div>
-            <button id="btn-retry-open-pl" type="button" class="px-4 py-1.5 rounded-xl accent-pill-btn text-xs font-bold">
-              ▶ Odtwórz playlistę bezpośrednio
-            </button>
-          </div>
-        `;
-        document.getElementById('btn-retry-open-pl')?.addEventListener('click', () => {
-          playContextUri(pl.uri, pl.name);
-        });
+        container.innerHTML = `<div class="py-10 text-center text-sm text-rose-300">Nie udało się pobrać piosenek: ${escapeHtml(e.message)}</div>`;
       }
     }
 
@@ -2286,7 +2869,6 @@
         `/playlists/${playlistId}/tracks?limit=100`
       ];
 
-      let lastErr = null;
       for (const baseEp of endpoints) {
         try {
           let collected = [];
@@ -2303,21 +2885,8 @@
             nextUrl = data?.next ? data.next.replace('https://api.spotify.com/v1', '') : null;
           }
           if (collected.length > 0) return collected;
-        } catch (err) {
-          lastErr = err;
-        }
+        } catch {}
       }
-
-      try {
-        const full = await spotifyApi(`/playlists/${playlistId}`);
-        const raw = full?.tracks?.items || full?.items || [];
-        const mapped = raw.map(e => e?.track || e?.item || e).filter(tr => tr && tr.uri);
-        if (mapped.length > 0) return mapped;
-      } catch (err) {
-        lastErr = err;
-      }
-
-      if (lastErr) throw lastErr;
       return [];
     }
 
@@ -2329,6 +2898,7 @@
       document.getElementById('playlists-list-view').classList.remove('hidden');
     }
 
+    /* ===== ODTWARZANIE I WYSZUKIWARKA (z przyciskiem + Kolejka) ===== */
     async function ensurePlaybackReady() {
       const token = await ensureValidToken();
       if (!token) {
@@ -2342,7 +2912,7 @@
         await connectSpotifyDevice();
       }
       if (!state.deviceId) {
-        toast('Łączenie z urządzeniem zjava.fm... spróbuj za chwilę', true);
+        toast('Łączenie z odtwarzaczem zjava.fm... spróbuj za chwilę', true);
         return false;
       }
       return true;
@@ -2424,27 +2994,48 @@
           const artists = (t.artists || []).map(a => a.name).join(', ');
           const img = t.album?.images?.[2]?.url || t.album?.images?.[0]?.url || 'https://placehold.co/40x40/131724/cbd5e1?text=♪';
           return `
-            <button
-              type="button"
-              data-s-idx="${idx}"
-              class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-left transition"
-            >
-              <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.06] transition">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <img src="${img}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
                   <div class="text-[11px] text-slate-400 truncate">${escapeHtml(artists)}</div>
                 </div>
               </div>
-              <span class="text-xs font-bold text-rose-300 shrink-0">▶ Puść</span>
-            </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-s-queue="${idx}"
+                  class="px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-rose-500/30 border border-white/15 text-[11px] font-bold text-slate-200 hover:text-white transition"
+                >
+                  + Dodaj do kolejki
+                </button>
+                <button
+                  type="button"
+                  data-s-play="${idx}"
+                  class="px-3 py-1 rounded-lg accent-pill-btn text-xs font-bold text-white"
+                >
+                  ▶ Puść
+                </button>
+              </div>
+            </div>
           `;
         }).join('');
 
-        list.querySelectorAll('button[data-s-idx]').forEach(btn => {
+        list.querySelectorAll('button[data-s-play]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const tr = tracks[Number(btn.dataset.sIdx)];
-            if (tr) playSingleTrackUri(tr.uri, tr.name, tr);
+            const tr = tracks[Number(btn.dataset.sPlay)];
+            if (tr) {
+              playSingleTrackUri(tr.uri, tr.name, tr);
+              switchTab('radio');
+            }
+          });
+        });
+
+        list.querySelectorAll('button[data-s-queue]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tr = tracks[Number(btn.dataset.sQueue)];
+            if (tr) addTrackToQueueFirst(tr);
           });
         });
       } catch (e) {
@@ -2474,23 +3065,21 @@
       }
     }
 
-    function showOptimistic(t) {
-      renderTrackUI(t);
-      state.positionMs = 0; state.lastPosPerf = performance.now();
-      if (t.duration_ms) state.durationMs = t.duration_ms;
-      updateProgressUI();
-    }
-
     async function nextTrack() {
       triggerButtonAnim(document.getElementById('btn-next'), 'animate-skipSweep');
       registerSkipIfNeeded();
       const up = state.upcomingTrack;
-      if (up) showOptimistic(up);   // UI reaguje od razu, bez czekania na SDK
+      if (up) {
+        renderTrackUI(up);
+        state.positionMs = 0;
+        state.lastPosPerf = performance.now();
+        if (up.duration_ms) state.durationMs = up.duration_ms;
+        updateProgressUI();
+      }
 
       if (state.playedFromSearch && state.deviceId) {
         const similar = up || await findSimilarTrackForCurrent();
         if (similar?.uri) {
-          if (!up) showOptimistic(similar);
           playSingleTrackUri(similar.uri, similar.name, similar);
           return;
         }
@@ -2558,10 +3147,54 @@
       }
     }
 
-    window.onSpotifyWebPlaybackSDKReady = () => {
-      state.sdkLoaded = true;
-      connectSpotifyDevice();
-    };
+    /* ===== NAWIGACJA MIĘDZY STRONĄ GŁÓWNĄ A ZAKŁADKAMI ===== */
+    function switchTab(tabName) {
+      // Blokada dla niezalogowanego użytkownika przy próbie wyjścia ze Strony Głównej
+      if (tabName !== 'home' && !state.accessToken) {
+        const warn = document.getElementById('home-auth-warning');
+        warn.classList.remove('hidden');
+        warn.classList.add('flex');
+        return;
+      }
+
+      state.activeTab = tabName;
+      const isHome = tabName === 'home';
+
+      document.getElementById('view-home').classList.toggle('tab-off', !isHome);
+      document.getElementById('view-radio').classList.toggle('tab-off', tabName !== 'radio');
+      document.getElementById('view-playlists').classList.toggle('tab-off', tabName !== 'playlists');
+      document.getElementById('view-stats').classList.toggle('tab-off', tabName !== 'stats');
+
+      // Na Stronie Głównej ukrywamy pasek zakładek (Radio, Playlisty, Statystyki Słuchacza) oraz wyszukiwarkę
+      const tabNav = document.getElementById('tab-nav');
+      const searchSec = document.getElementById('search-bar-section');
+
+      if (isHome) {
+        tabNav.classList.add('hidden');
+        tabNav.classList.remove('flex');
+        searchSec.classList.add('hidden');
+      } else {
+        tabNav.classList.remove('hidden');
+        tabNav.classList.add('flex');
+        searchSec.classList.remove('hidden');
+      }
+
+      tabNav.querySelectorAll('button[data-tab-btn]').forEach(btn => {
+        btn.classList.toggle('is-on', btn.dataset.tabBtn === tabName);
+      });
+
+      if (tabName === 'stats') {
+        renderStatsPanel();
+      } else if (tabName === 'radio') {
+        refreshSpotifyQueue();
+        if (state.lyrics.activeIdx >= 0) {
+          setTimeout(() => {
+            const c = document.getElementById('lyrics-scroll-container');
+            centerLyric(c, c.querySelector('.is-active'), true);
+          }, 0);
+        }
+      }
+    }
 
     function setCinemaOpen(open) {
       const modal = document.getElementById('cinema-lyrics-modal');
@@ -2573,10 +3206,42 @@
       }
     }
 
+    window.onSpotifyWebPlaybackSDKReady = () => {
+      state.sdkLoaded = true;
+      connectSpotifyDevice();
+    };
+
     function bindEvents() {
+      // Logowanie
       document.getElementById('btn-login-spotify').addEventListener('click', startLogin);
+      document.getElementById('btn-home-spotify-login').addEventListener('click', startLogin);
+      document.getElementById('btn-home-warning-login').addEventListener('click', startLogin);
       document.getElementById('btn-logout-spotify').addEventListener('click', logoutSpotify);
 
+      // Przycisk "Zacznij Słuchać" na Stronie Głównej
+      document.getElementById('btn-start-listening').addEventListener('click', () => {
+        if (!state.accessToken) {
+          const warn = document.getElementById('home-auth-warning');
+          warn.classList.remove('hidden');
+          warn.classList.add('flex');
+          triggerButtonAnim(warn, 'animate-btnBounce');
+          return;
+        }
+        switchTab('radio');
+      });
+
+      // Kliknięcie w logotyp zjava.fm wraca na Stronę Główną
+      document.getElementById('btn-logo-home').addEventListener('click', () => {
+        switchTab('home');
+      });
+
+      // Zakładki nawigacji
+      document.getElementById('tab-nav').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-tab-btn]');
+        if (btn) switchTab(btn.dataset.tabBtn);
+      });
+
+      // Wyszukiwarka
       document.getElementById('btn-search-tracks').addEventListener('click', () => {
         searchTracks(document.getElementById('track-search-input').value);
       });
@@ -2591,6 +3256,7 @@
         document.getElementById('search-results-box').classList.add('hidden');
       });
 
+      // Sterowanie odtwarzaczem
       document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
       document.getElementById('cinema-btn-play-pause').addEventListener('click', togglePlayPause);
       document.getElementById('btn-next').addEventListener('click', nextTrack);
@@ -2602,6 +3268,28 @@
       document.getElementById('btn-repeat').addEventListener('click', cycleRepeat);
       document.getElementById('cinema-btn-repeat').addEventListener('click', cycleRepeat);
 
+      // Wizualizer fal + timer snu + kolejka + szybki strzał
+      document.getElementById('btn-viz-mode').addEventListener('click', e => {
+        state.vizMode = (state.vizMode + 1) % 3;
+        const labels = ['Tryb: Słupki', 'Tryb: Fala', 'Tryb: Lustro'];
+        e.currentTarget.textContent = labels[state.vizMode];
+      });
+
+      document.getElementById('btn-sleep-timer').addEventListener('click', () => {
+        if (state.sleepTimerEnd > 0) {
+          state.sleepTimerEnd = 0;
+          document.getElementById('sleep-timer-label').textContent = 'Timer: wył.';
+          toast('Timer snu wyłączony');
+        } else {
+          state.sleepTimerEnd = Date.now() + 15 * 60 * 1000;
+          toast('⏱ Auto-pauza ustawiona na 15 minut');
+        }
+      });
+
+      document.getElementById('btn-refresh-queue').addEventListener('click', refreshSpotifyQueue);
+      document.getElementById('btn-reload-quickpicks').addEventListener('click', loadQuickPicks);
+
+      // Slidery
       const bindSlider = id => {
         const sl = document.getElementById(id);
         sl.addEventListener('input', () => {
@@ -2634,9 +3322,9 @@
       });
 
       document.getElementById('btn-open-cinema').addEventListener('click', () => setCinemaOpen(true));
-      document.getElementById('btn-open-cinema-secondary').addEventListener('click', () => setCinemaOpen(true));
       document.getElementById('btn-close-cinema').addEventListener('click', () => setCinemaOpen(false));
 
+      // Playlisty
       document.getElementById('btn-reload-playlists').addEventListener('click', e => {
         triggerButtonAnim(e.currentTarget, 'animate-btnSpin');
         fetchUserPlaylists();
@@ -2652,8 +3340,25 @@
         } else {
           playContextUri(state.openedPlaylist.uri, state.openedPlaylist.name, 0);
         }
+        switchTab('radio');
       });
 
+      // Ręczne przewijanie tekstu wstrzymuje autoscroll na 3.5s
+      ['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
+        const el = document.getElementById(id);
+        const pause = () => {
+          state.lyrics.userScrolling = true;
+          clearTimeout(state.lyrics.scrollTimer);
+          state.lyrics.scrollTimer = setTimeout(() => {
+            state.lyrics.userScrolling = false;
+            centerLyric(el, el.querySelector('.is-active'));
+          }, 3500);
+        };
+        el.addEventListener('wheel', pause, { passive: true });
+        el.addEventListener('touchmove', pause, { passive: true });
+      });
+
+      // Skróty klawiszowe
       document.addEventListener('keydown', e => {
         if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
         if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
@@ -2667,8 +3372,14 @@
 
     async function init() {
       initChristmasGarlandAndSnow();
+      initHomeBackgroundCanvas();
+      initAudioWaveVisualizer();
+      updateLiveClockAndPhase();
+      setInterval(updateLiveClockAndPhase, 1000);
+
       bindEvents();
       renderStatsPanel();
+      switchTab('home');
 
       const params = new URLSearchParams(window.location.search);
       const code = params.get('code');
@@ -2700,190 +3411,20 @@
 
       setInterval(updateProgressUI, 250);
       (function lyricLoop() {
-        if (state.isPlaying && !document.hidden && state.lyrics.lines.length) syncLyricsHighlight(getInterpolatedPosMs());
+        if (state.isPlaying && !document.hidden && state.lyrics.lines.length) {
+          syncLyricsHighlight(getInterpolatedPosMs());
+        }
         requestAnimationFrame(lyricLoop);
       })();
+
       setInterval(() => {
         saveStats();
-        renderStatsPanel();
+        if (state.activeTab === 'stats') renderStatsPanel();
       }, 15000);
     }
 
     init();
   </script>
   <script src="https://sdk.scdn.co/spotify-player.js"></script>
-  <script>
-(() => {
-'use strict';
-const $ = id => document.getElementById(id);
-const esc = t => escapeHtml(String(t ?? ''));
-
-/* ===== Pora dnia w Polsce: dzień (jasno) → popołudnie (najjaśniej) → wieczór (ciemno) → noc (bardzo ciemno) ===== */
-const PHASES = {
-  morning:   { hello: 'Dzień dobry',          label: 'Dzień',      meta: '#1b2335' },
-  afternoon: { hello: 'Miłego popołudnia',    label: 'Popołudnie', meta: '#2f3a5c' },
-  evening:   { hello: 'Dobry wieczór',        label: 'Wieczór',    meta: '#0b0d16' },
-  night:     { hello: 'Dobranoc, nocny słuchaczu', label: 'Noc',   meta: '#020307' }
-};
-const warsawParts = () => {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'long', day: 'numeric', month: 'long' })
-    .formatToParts(new Date()).map(x => [x.type, x.value]));
-  return { h: Number(p.hour) % 24, time: `${p.hour}:${p.minute}`, date: `${p.weekday}, ${p.day} ${p.month}` };
-};
-const phaseOf = h => h >= 6 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 22 ? 'evening' : 'night';
-function tickPhase() {
-  const w = warsawParts(), ph = phaseOf(w.h);
-  document.body.dataset.phase = ph;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', PHASES[ph].meta);
-  if ($('home-hello')) { $('home-hello').textContent = PHASES[ph].hello; $('home-time').textContent = `${w.time} • ${w.date} • ${PHASES[ph].label}`; }
-}
-
-/* ===== Zakładki + strona główna ===== */
-const main = document.querySelector('main');
-const [secPlayer, secLyrics, secLists, secStats] = [...main.children];
-secPlayer.dataset.tab = 'player'; secLyrics.dataset.tab = 'player';
-secLists.dataset.tab = 'library'; secStats.dataset.tab = 'stats';
-
-const home = document.createElement('section');
-home.dataset.tab = 'home';
-home.className = 'app-layer lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-4';
-home.innerHTML = `
-  <div class="lg:col-span-12 px-1">
-    <h2 id="home-hello" class="text-2xl sm:text-3xl font-black tracking-tight text-white">Cześć</h2>
-    <p id="home-time" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
-  </div>
-  <div class="lg:col-span-7 deck-surface rounded-3xl p-5 flex items-center gap-4">
-    <img id="home-cover" src="https://placehold.co/256x256/131724/cbd5e1?text=zjava.fm" alt="" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover shrink-0" />
-    <div class="min-w-0 flex-1">
-      <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Teraz gra</div>
-      <div id="home-title" class="text-lg sm:text-2xl font-black text-white truncate">Wybierz utwór</div>
-      <div id="home-artist" class="text-sm text-slate-300 truncate">zjava.fm • TOP 1 RADIO WORLDWIDE</div>
-      <div class="flex items-center gap-2 mt-3 flex-wrap">
-        <button id="home-prev" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-white anim-btn" title="Poprzedni">⏮</button>
-        <button id="home-play" type="button" class="px-4 py-1.5 rounded-xl accent-pill-btn font-bold text-sm text-white anim-btn">▶ Graj</button>
-        <button id="home-next" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-white anim-btn" title="Następny">⏭</button>
-        <button id="home-open" type="button" class="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-slate-200 anim-btn">Otwórz odtwarzacz</button>
-      </div>
-    </div>
-  </div>
-  <div class="lg:col-span-5 frameless-zone rounded-3xl p-5">
-    <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300 mb-3">Twój dzień</div>
-    <div class="grid grid-cols-2 gap-2.5 text-center">
-      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-min" class="text-2xl font-black text-white tabular-nums">0</div><div class="text-[10px] text-slate-300">Minut dziś</div></div>
-      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-done" class="text-2xl font-black text-amber-300 tabular-nums">0</div><div class="text-[10px] text-slate-300">Wysłuchanych</div></div>
-      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-skip" class="text-2xl font-black text-rose-300 tabular-nums">0</div><div class="text-[10px] text-slate-300">Skipniętych</div></div>
-      <div class="rounded-2xl p-3 bg-white/[0.05] border border-white/10"><div id="home-streak" class="text-2xl font-black text-white tabular-nums">1</div><div class="text-[10px] text-slate-300">🔥 Streak (dni)</div></div>
-    </div>
-  </div>
-  <div class="lg:col-span-7 deck-surface rounded-3xl p-5">
-    <div class="flex items-center justify-between mb-3"><h3 class="font-black text-white">Następne w kolejce</h3><button type="button" data-go="library" class="text-xs font-bold text-rose-300 hover:text-white">Biblioteka →</button></div>
-    <div id="home-queue" class="space-y-1.5 text-xs"></div>
-  </div>
-  <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 text-xs text-slate-300 space-y-2">
-    <div class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Skróty</div>
-    <div><code class="text-white">Spacja</code> play/pauza • <code class="text-white">N</code>/<code class="text-white">P</code> następny/poprzedni</div>
-    <div><code class="text-white">←</code>/<code class="text-white">→</code> ±5 s • <code class="text-white">F</code> lub <code class="text-white">L</code> tekst na pełnym ekranie</div>
-    <div><code class="text-white">1</code>–<code class="text-white">4</code> przełączanie zakładek</div>
-  </div>`;
-const queueSec = document.createElement('section');
-queueSec.dataset.tab = 'library';
-queueSec.className = 'app-layer lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 min-h-[370px]';
-queueSec.innerHTML = `<div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3"><h2 class="text-lg font-black text-white">Up Next</h2><span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">Kolejka Spotify</span></div><div id="lib-queue" class="space-y-1.5 text-xs max-h-[320px] overflow-y-auto custom-scroll pr-1"></div>`;
-main.prepend(home);
-main.insertBefore(queueSec, secStats);
-
-const TABS = [['home', 'Główna'], ['player', 'Odtwarzacz'], ['library', 'Biblioteka'], ['stats', 'Statystyki']];
-const nav = document.createElement('nav');
-nav.id = 'tab-nav';
-nav.className = 'app-layer max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3 flex gap-1.5 overflow-x-auto';
-nav.innerHTML = TABS.map(([k, n]) => `<button type="button" data-tab-btn="${k}">${n}</button>`).join('');
-main.before(nav);
-function showTab(name, push = true) {
-  if (!TABS.some(t => t[0] === name)) name = 'home';
-  [...main.children].forEach(el => { if (el.dataset.tab) el.classList.toggle('tab-off', el.dataset.tab !== name); });
-  nav.querySelectorAll('button').forEach(b => b.classList.toggle('is-on', b.dataset.tabBtn === name));
-  if (push) { try { history.replaceState(null, '', '#' + name); } catch {} }
-  if (name === 'player' && state.lyrics.activeIdx >= 0) setTimeout(() => centerLyric($('lyrics-scroll-container'), $('lyrics-scroll-container').querySelector('.is-active'), true), 0);
-  if (name === 'home' || name === 'library') refreshQueue(true);
-}
-nav.addEventListener('click', e => { const b = e.target.closest('button[data-tab-btn]'); if (b) showTab(b.dataset.tabBtn); });
-home.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) showTab(g.dataset.go); });
-$('home-open').onclick = () => showTab('player');
-$('home-play').onclick = () => togglePlayPause();
-$('home-next').onclick = () => nextTrack();
-$('home-prev').onclick = () => prevTrack();
-window.addEventListener('hashchange', () => showTab(location.hash.slice(1), false));
-
-/* ===== Kolejka (Spotify API) ===== */
-let lastQ = 0;
-function renderQueue() {
-  const q = (state.queueCache || []).filter(Boolean);
-  const html = n => q.slice(0, n).map((t, i) => `<button type="button" class="q-item truncate text-slate-200" data-u="${esc(t.uri)}" data-n="${esc(t.name)}">${i + 1}. ${esc(t.name)} <span class="text-slate-400">— ${esc((t.artists || []).map(a => a.name).join(', '))}</span></button>`).join('')
-    || '<span class="text-slate-400">Kolejka pusta lub zaloguj się przez Spotify.</span>';
-  $('home-queue').innerHTML = html(5); $('lib-queue').innerHTML = html(15);
-}
-async function refreshQueue(force) {
-  if (!state.accessToken || (!force && Date.now() - lastQ < 5000)) return renderQueue();
-  lastQ = Date.now();
-  try { state.queueCache = (await spotifyApi('/me/player/queue'))?.queue || []; } catch {}
-  renderQueue();
-}
-document.addEventListener('click', e => { const b = e.target.closest('.q-item'); if (b) playSingleTrackUri(b.dataset.u, b.dataset.n); });
-window.addEventListener('zjava-queue', renderQueue);
-renderQueue();
-
-/* ===== Reakcja na zmianę utworu: strona główna, tytuł karty, Media Session ===== */
-const origRender = window.renderTrackUI;
-window.renderTrackUI = t => {
-  origRender(t);
-  if (!t) return;
-  const artists = (t.artists || []).map(a => a.name).join(', ');
-  const cover = t.album?.images?.[0]?.url || '';
-  $('home-title').textContent = t.name; $('home-artist').textContent = artists;
-  if (cover) $('home-cover').src = cover;
-  document.title = `${t.name} • zjava.fm`;
-  if ('mediaSession' in navigator) {
-    try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: artists, album: t.album?.name || '', artwork: cover ? [{ src: cover, sizes: '640x640' }] : [] }); } catch {}
-  }
-};
-if ('mediaSession' in navigator) {
-  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
-  h('play', () => state.player?.resume()); h('pause', () => state.player?.pause());
-  h('nexttrack', () => nextTrack()); h('previoustrack', () => prevTrack());
-}
-setInterval(() => {
-  $('home-play').textContent = state.isPlaying ? '⏸ Pauza' : '▶ Graj';
-  $('home-min').textContent = $('stat-minutes-today').textContent; $('home-done').textContent = $('stat-completed-today').textContent;
-  $('home-skip').textContent = $('stat-skipped-today').textContent; $('home-streak').textContent = $('streak-days-count').textContent;
-}, 700);
-
-/* ===== Tekst: ręczne przewijanie wstrzymuje autoscroll na 3,5 s, strona zostaje wolna ===== */
-['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
-  const el = $(id);
-  const pause = () => {
-    state.lyrics.userScrolling = true; clearTimeout(state.lyrics.scrollTimer);
-    state.lyrics.scrollTimer = setTimeout(() => { state.lyrics.userScrolling = false; centerLyric(el, el.querySelector('.is-active')); }, 3500);
-  };
-  el.addEventListener('wheel', pause, { passive: true });
-  el.addEventListener('touchmove', pause, { passive: true });
-});
-
-/* ===== Głośność zapamiętywana + skróty ===== */
-try { const v = localStorage.getItem('zjava_fm_volume'); if (v !== null) setTimeout(() => setVolumePercent(Number(v)), 0); } catch {}
-$('volume-slider').addEventListener('change', e => { try { localStorage.setItem('zjava_fm_volume', e.target.value); } catch {} });
-document.addEventListener('keydown', e => {
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || e.ctrlKey || e.metaKey) return;
-  const k = e.key.toLowerCase();
-  if (e.key === 'ArrowRight') seekTo(Math.min(state.durationMs, getInterpolatedPosMs() + 5000));
-  else if (e.key === 'ArrowLeft') seekTo(Math.max(0, getInterpolatedPosMs() - 5000));
-  else if (k === 'l') setCinemaOpen(!$('cinema-lyrics-modal').classList.contains('is-open'));
-  else if (['1', '2', '3', '4'].includes(k)) showTab(TABS[Number(k) - 1][0]);
-});
-
-tickPhase(); setInterval(tickPhase, 30000);
-showTab(location.hash.slice(1) || 'home', false);
-})();
-</script>
-
 </body>
 </html>

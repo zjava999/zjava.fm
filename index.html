@@ -2681,5 +2681,231 @@
     init();
   </script>
   <script src="https://sdk.scdn.co/spotify-player.js"></script>
+  <script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LS = { vol: 'zjava_fm_volume', anim: 'zjava_fm_cover_anim' };
+
+/* ===== GŁOŚNOŚĆ: stabilna, niezależna od fade'ów ===== */
+let fadeMul = 1;
+async function applyVol() {
+  if (!state.player) return;
+  try { await state.player.setVolume(Math.max(0, Math.min(1, state.volume * fadeMul))); } catch {}
+}
+window.handleSmartTransitions = async (rem) => {
+  const target = (state.smartTransitions && state.isPlaying && rem > 0 && rem <= 4000)
+    ? Math.max(0.15, rem / 4000) : 1;
+  if (Math.abs(target - fadeMul) > 0.04 || (target === 1 && fadeMul !== 1)) {
+    fadeMul = target; applyVol();
+  }
+};
+const origSetVol = window.setVolumePercent;
+window.setVolumePercent = async pct => {
+  fadeMul = 1;
+  await origSetVol(pct);
+  try { localStorage.setItem(LS.vol, String(Math.round(state.volume * 100))); } catch {}
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { fadeMul = 1; applyVol(); } });
+try {
+  const saved = localStorage.getItem(LS.vol);
+  if (saved !== null) setTimeout(() => origSetVol(Number(saved)), 0);
+} catch {}
+
+/* ===== TEKST: wipe w obrębie wersu, blur, autoscroll z pauzą ===== */
+const css = document.createElement('style');
+css.textContent = `
+.live-lyric-line:not(.is-active):not(.is-near){filter:blur(.8px)}
+.live-lyric-line.is-active{transform:scale(1.04)}
+.live-lyric-line.is-active>span:first-child{
+  background:linear-gradient(90deg,#fff calc(var(--p,0)*1%),rgba(255,255,255,.38) calc(var(--p,0)*1%));
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.cover-stage{perspective:900px}
+#xtra select,#xtra button{background:#07090f;border:1px solid rgba(255,255,255,.12);border-radius:.75rem;padding:.35rem .6rem;font-size:.75rem;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
+document.head.appendChild(css);
+
+const origSync = window.syncLyricsHighlight;
+window.syncLyricsHighlight = pos => {
+  origSync(pos);
+  const L = state.lyrics.lines, i = state.lyrics.activeIdx;
+  if (i < 0 || !L[i]) return;
+  const start = L[i].timeMs, end = L[i + 1]?.timeMs ?? start + 4500;
+  const p = Math.max(0, Math.min(100, ((pos - start) / Math.max(1, end - start)) * 100));
+  document.querySelectorAll(`.live-lyric-line[data-idx="${i}"]>span:first-child`)
+    .forEach(s => s.style.setProperty('--p', p.toFixed(1)));
+};
+['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
+  const el = $(id);
+  const pause = () => {
+    state.lyrics.userScrolling = true;
+    clearTimeout(state.lyrics.scrollTimer);
+    state.lyrics.scrollTimer = setTimeout(() => {
+      state.lyrics.userScrolling = false;
+      el.querySelector('.is-active')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 4000);
+  };
+  el.addEventListener('wheel', pause, { passive: true });
+  el.addEventListener('touchmove', pause, { passive: true });
+});
+
+/* ===== PRZEJŚCIA OKŁADEK (14 stylów + losowy bez powtórzeń) ===== */
+const T = (o, i, d = 700, e = 'cubic-bezier(.22,1,.36,1)') => ({ o, i, d, e });
+const ANIMS = {
+  'Crossfade':      T([{opacity:1},{opacity:0}], [{opacity:0},{opacity:1}], 600, 'ease'),
+  'Flip 3D':        T([{transform:'rotateY(0)',opacity:1},{transform:'rotateY(90deg)',opacity:0}], [{transform:'rotateY(-90deg)',opacity:0},{transform:'rotateY(0)',opacity:1}]),
+  'Slide w lewo':   T([{transform:'translateX(0)'},{transform:'translateX(-100%)'}], [{transform:'translateX(100%)'},{transform:'translateX(0)'}]),
+  'Slide w górę':   T([{transform:'translateY(0)'},{transform:'translateY(-100%)'}], [{transform:'translateY(100%)'},{transform:'translateY(0)'}]),
+  'Blur-zoom':      T([{opacity:1,filter:'blur(0)',transform:'scale(1)'},{opacity:0,filter:'blur(18px)',transform:'scale(1.3)'}], [{opacity:0,filter:'blur(18px)',transform:'scale(.8)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}]),
+  'Vinyl spin':     T([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX(60%) rotate(200deg)',opacity:0}], [{transform:'translateX(-60%) rotate(-200deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}], 850),
+  'Rotate':         T([{transform:'rotate(0) scale(1)',opacity:1},{transform:'rotate(25deg) scale(.6)',opacity:0}], [{transform:'rotate(-25deg) scale(.6)',opacity:0},{transform:'rotate(0) scale(1)',opacity:1}]),
+  'Card swipe':     T([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX(120%) rotate(18deg)',opacity:0}], [{transform:'scale(.9)',opacity:.4},{transform:'scale(1)',opacity:1}]),
+  'Perspective tilt':T([{transform:'rotateX(0) rotateY(0)',opacity:1},{transform:'rotateX(50deg) rotateY(-30deg) translateZ(-80px)',opacity:0}], [{transform:'rotateX(-50deg) rotateY(30deg) translateZ(-80px)',opacity:0},{transform:'rotateX(0) rotateY(0)',opacity:1}]),
+  'Iris reveal':    T([{opacity:1},{opacity:1}], [{clipPath:'circle(0% at 50% 50%)',opacity:1},{clipPath:'circle(75% at 50% 50%)',opacity:1}], 800),
+  'Glitch':         T([{opacity:1,transform:'translateX(0)'},{opacity:1,transform:'translateX(-6%) skewX(8deg)',offset:.4},{opacity:0,transform:'translateX(6%)'}], [{opacity:0,filter:'hue-rotate(90deg)',transform:'translateX(6%)'},{opacity:1,filter:'hue-rotate(-60deg)',transform:'translateX(-4%) skewX(-6deg)',offset:.5},{opacity:1,filter:'hue-rotate(0)',transform:'translateX(0)'}], 550, 'steps(7,end)'),
+  'Elastic spring': T([{transform:'scale(1)',opacity:1},{transform:'scale(.5)',opacity:0}], [{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}], 900, 'cubic-bezier(.34,1.8,.5,1)'),
+  'Cube':           T([{transform:'rotateY(0) translateZ(0)'},{transform:'rotateY(-90deg) translateX(-50%)',opacity:0}], [{transform:'rotateY(90deg) translateX(50%)',opacity:0},{transform:'rotateY(0)',opacity:1}], 800),
+  'Ken Burns':      T([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.15)'}], [{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}], 1100, 'ease-out')
+};
+const names = Object.keys(ANIMS);
+let lastAnim = '', chosen = 'random';
+try { chosen = localStorage.getItem(LS.anim) || 'random'; } catch {}
+const pickAnim = () => {
+  if (chosen !== 'random' && ANIMS[chosen]) return chosen;
+  let n; do { n = names[Math.floor(Math.random() * names.length)]; } while (n === lastAnim && names.length > 1);
+  return n;
+};
+let slot = 'a';
+window.setCover = url => {
+  if (!url) return;
+  const a = $('track-cover-a'), b = $('track-cover-b');
+  const inc = slot === 'a' ? b : a, out = slot === 'a' ? a : b;
+  inc.parentElement.classList.add('cover-stage');
+  inc.onload = () => {
+    inc.onload = null;
+    const name = RM ? 'Crossfade' : pickAnim(); lastAnim = name;
+    const cfg = ANIMS[name], opt = { duration: cfg.d, easing: cfg.e, fill: 'none' };
+    inc.style.willChange = out.style.willChange = 'transform, opacity';
+    inc.classList.replace('opacity-0', 'opacity-100');
+    out.classList.replace('opacity-100', 'opacity-0');
+    const done = [out.animate(cfg.o, opt).finished, inc.animate(cfg.i, opt).finished];
+    Promise.allSettled(done).then(() => { inc.style.willChange = out.style.willChange = ''; });
+    slot = slot === 'a' ? 'b' : 'a';
+  };
+  inc.src = url;
+  $('cinema-cover-a').src = url;
+  applyColorFromImageUrl(url);
+};
+
+/* ===== PANEL: ustawienia, sleep timer, kolejka, znajomi, aktywni ===== */
+const sec = document.createElement('section');
+sec.id = 'xtra';
+sec.className = 'app-layer lg:col-span-12 deck-surface rounded-3xl p-5 grid grid-cols-1 md:grid-cols-3 gap-5';
+sec.innerHTML = `
+<div class="space-y-3"><h3 class="font-black">Ustawienia</h3>
+  <label class="block text-xs text-slate-300">Animacja okładek<br>
+    <select id="x-anim"><option value="random">Losowa</option>${names.map(n => `<option>${n}</option>`).join('')}</select></label>
+  <label class="block text-xs text-slate-300">Sleep timer<br>
+    <select id="x-sleep"><option value="0">Wyłączony</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+    <span id="x-sleep-left" class="ml-2 font-mono"></span></label>
+  <div id="x-audio" class="text-xs text-slate-400">Audio: —</div>
+  <div class="text-xs text-slate-300">Aktywni teraz: <strong id="x-online" class="text-white">—</strong> <span id="x-online-src" class="text-slate-500"></span></div></div>
+<div><h3 class="font-black mb-2">Up Next</h3><div id="x-queue" class="space-y-1 text-xs max-h-48 overflow-y-auto custom-scroll"></div></div>
+<div><h3 class="font-black mb-2">Znajomi na Spotify</h3><div id="x-friends" class="space-y-1.5 text-xs"></div></div>`;
+document.querySelector('main').appendChild(sec);
+
+$('x-anim').value = chosen;
+$('x-anim').onchange = e => { chosen = e.target.value; try { localStorage.setItem(LS.anim, chosen); } catch {} };
+
+/* Sleep timer: wyciszenie przez fadeMul, state.volume zostaje nietknięte */
+let sleepEnd = 0, sleepTick = null;
+$('x-sleep').onchange = e => {
+  clearInterval(sleepTick); sleepEnd = 0; $('x-sleep-left').textContent = '';
+  const min = Number(e.target.value); if (!min) { fadeMul = 1; applyVol(); return; }
+  sleepEnd = Date.now() + min * 60000;
+  sleepTick = setInterval(() => {
+    const left = sleepEnd - Date.now();
+    $('x-sleep-left').textContent = left > 0 ? fmtTime(left) : '';
+    if (left <= 20000 && left > 0) { fadeMul = Math.max(0.02, left / 20000); applyVol(); }
+    if (left <= 0) {
+      clearInterval(sleepTick); state.player?.pause().catch(() => {});
+      setTimeout(() => { fadeMul = 1; applyVol(); $('x-sleep').value = '0'; }, 800);
+    }
+  }, 500);
+};
+
+/* Kolejka (Spotify API: podgląd + klik = odtwórz) */
+let lastQ = '';
+async function refreshQueue() {
+  if (!state.accessToken || !state.currentTrack) return;
+  const id = state.currentTrack.uri; if (id === lastQ) return; lastQ = id;
+  try {
+    const q = await spotifyApi('/me/player/queue');
+    $('x-queue').innerHTML = (q?.queue || []).slice(0, 12).map((t, i) =>
+      `<button class="block w-full text-left truncate hover:text-white text-slate-300" data-u="${t.uri}" data-n="${escapeHtml(t.name)}">${i + 1}. ${escapeHtml(t.name)} — ${escapeHtml((t.artists || []).map(a => a.name).join(', '))}</button>`).join('')
+      || '<span class="text-slate-500">Kolejka pusta</span>';
+    $('x-queue').querySelectorAll('button').forEach(b => b.onclick = () => playSingleTrackUri(b.dataset.u, b.dataset.n));
+  } catch (e) { $('x-queue').textContent = e.status === 429 ? 'Limit zapytań, spróbuj za chwilę' : 'Kolejka niedostępna'; }
+}
+setInterval(refreshQueue, 3000);
+
+/* Znajomi: dane demo + adapter pod własny backend */
+const FRIENDS_ADAPTER = { fetch: async () => null }; // zwróć [{name,title,artist,playing,ts}]
+const DEMO_FRIENDS = [
+  { name: 'Ola', title: 'Blinding Lights', artist: 'The Weeknd', playing: true },
+  { name: 'Kuba', title: 'Starboy', artist: 'The Weeknd', playing: false, ts: Date.now() - 12 * 60000 },
+  { name: 'Marta', title: 'As It Was', artist: 'Harry Styles', playing: false, ts: Date.now() - 95 * 60000 }
+];
+async function renderFriends() {
+  let list = null; try { list = await FRIENDS_ADAPTER.fetch(); } catch {}
+  const demo = !list; list = list || DEMO_FRIENDS;
+  $('x-friends').innerHTML = list.map((f, i) => `
+    <div class="flex items-center justify-between gap-2 bg-white/[0.04] rounded-xl px-2.5 py-1.5">
+      <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(f.name)}: ${escapeHtml(f.title)}</div>
+        <div class="text-slate-400 truncate">${escapeHtml(f.artist)} • ${f.playing ? 'Słucha teraz' : Math.max(1, Math.round((Date.now() - f.ts) / 60000)) + ' min temu'}</div></div>
+      <button data-i="${i}">▶</button></div>`).join('') + (demo ? '<div class="text-[10px] text-slate-500">dane demonstracyjne</div>' : '');
+  $('x-friends').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const f = list[b.dataset.i]; $('track-search-input').value = `${f.title} ${f.artist}`; searchTracks($('track-search-input').value);
+  });
+}
+renderFriends(); setInterval(renderFriends, 60000);
+
+/* Aktywni użytkownicy: SSE jeśli podasz URL, inaczej symulacja */
+const PRESENCE_URL = ''; // np. 'https://twoj-backend/presence/stream' (zdarzenia: {"online":42})
+(function presence() {
+  const set = (n, src) => { $('x-online').textContent = n; $('x-online-src').textContent = src; };
+  if (PRESENCE_URL && window.EventSource) {
+    const es = new EventSource(PRESENCE_URL);
+    es.onmessage = ev => { try { set(JSON.parse(ev.data).online, ''); } catch {} };
+    es.onerror = () => set('—', '(brak połączenia, ponawiam)');
+  } else {
+    let n = 18; set(n, '(demo)');
+    setInterval(() => { n = Math.max(5, n + Math.round(Math.random() * 4 - 2)); set(n, '(demo)'); }, 5000);
+  }
+})();
+
+/* Stan audio i błędy */
+const hook = setInterval(() => {
+  if (!state.player) return; clearInterval(hook);
+  state.player.addListener('playback_error', ({ message }) => {
+    $('x-audio').textContent = 'Audio: błąd, ponawiam…'; toast('Błąd odtwarzania: ' + message, true);
+    setTimeout(() => state.player.resume().then(() => $('x-audio').textContent = 'Audio: OK').catch(() => {}), 1500);
+  });
+  state.player.addListener('player_state_changed', s => {
+    if (s) $('x-audio').textContent = s.loading ? 'Audio: buforowanie…' : 'Audio: OK';
+  });
+}, 1000);
+
+/* Skróty: strzałki i L (blokada w polach tekstowych) */
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (e.key === 'ArrowRight') seekTo(Math.min(state.durationMs, getInterpolatedPosMs() + 5000));
+  else if (e.key === 'ArrowLeft') seekTo(Math.max(0, getInterpolatedPosMs() - 5000));
+  else if (e.key.toLowerCase() === 'l') setCinemaOpen(!$('cinema-lyrics-modal').classList.contains('is-open'));
+});
+})();
+
+  </script>
 </body>
 </html>

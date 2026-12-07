@@ -334,7 +334,6 @@
       display: none;
     }
 
-    /* Tekst zajmuje dokładnie dostępną wysokość prawego panelu (wyrównanego do lewej karty) i zanika przy dolnej i górnej krawędzi */
     #lyrics-scroll-container {
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
@@ -706,7 +705,7 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-300 max-w-lg leading-relaxed">
-          Synchronizowane teksty z polskim tłumaczeniem, prawdziwy wizualizer beat &amp; sub-bass, kolejka utworów i pełne statystyki słuchacza — bezpośrednio z Twojego konta Spotify.
+          Synchronizowane teksty z polskim tłumaczeniem, czysty strumień audio ze Spotify, wizualizer rytmu, kolejka utworów i statystyki słuchacza.
         </p>
 
         <div class="pt-2 flex flex-col items-center gap-4 w-full">
@@ -722,7 +721,6 @@
             </button>
           </div>
 
-          <!-- Komunikat blokady dla niezalogowanego użytkownika -->
           <div id="home-auth-warning" class="hidden flex-col items-center gap-3 px-6 py-4 rounded-2xl bg-rose-950/75 border border-rose-500/50 backdrop-blur-md shadow-xl">
             <div class="text-sm sm:text-base font-black text-rose-200">
               Najpierw Musisz Się Zalogować!
@@ -756,11 +754,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-6 text-left">
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
             <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">01 • LIVE LYRICS</div>
-            <div class="text-xs text-slate-300">Tekst piosenki z automatycznym tłumaczeniem na język polski w czasie rzeczywistym.</div>
+            <div class="text-xs text-slate-300">Tekst piosenki z naturalnym tłumaczeniem na język polski w czasie rzeczywistym.</div>
           </div>
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
-            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">02 • BEAT ENGINE</div>
-            <div class="text-xs text-slate-300">Wizualizer zsynchronizowany z mapą uderzeń utworu (Spotify Audio Analysis) + 5 trybów.</div>
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">02 • PULSE SPECTRUM</div>
+            <div class="text-xs text-slate-300">Czysty strumień Spotify bez ingerencji w dźwięk + płynny wizualizer w 3 trybach.</div>
           </div>
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
             <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">03 • STATYSTYKI</div>
@@ -770,17 +768,17 @@
       </div>
     </section>
 
-    <!-- WIDOK 1: RADIO (Wyrównana wysokość obu kolumn lg:h-[635px], aby tekst piosenki kończył się dokładnie tam gdzie lewy panel) -->
-    <section id="view-radio" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:h-[635px]">
-      <!-- LEWA KOLUMNA: ODTWARZACZ + WIZUALIZER BEAT + KOLEJKA + AUDIO FX -->
-      <div class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between h-full overflow-hidden">
+    <!-- WIDOK 1: RADIO (Przedłużony panel główny lg:h-[715px], czysty dźwięk Spotify, bez przycinania przycisków) -->
+    <section id="view-radio" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:h-[715px]">
+      <!-- LEWA KOLUMNA -->
+      <div class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between h-full">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-4 pb-2.5 border-b border-white/10">
             <div class="flex items-center gap-2">
               <span style="color: rgb(var(--album-accent-2));">●</span>
               <span class="text-slate-200 font-extrabold">zjava.fm • TOP 1 ONLINE RADIO</span>
             </div>
-            <span id="track-bpm-badge" class="text-[10px] font-mono font-bold text-slate-300">HI-FI STREAM</span>
+            <span id="track-stream-badge" class="text-[10px] font-mono font-bold text-slate-300">SPOTIFY STREAM</span>
           </div>
 
           <!-- Okładka + metadane utworu -->
@@ -859,19 +857,18 @@
             </div>
           </div>
 
-          <!-- STREFA POD PASKIEM CZASU: Prawdziwy Wizualizer Beat + Pełny Ekran + Kolejka + Audio FX & Polubione -->
+          <!-- STREFA POD PASKIEM CZASU: Pulse Spectrum + Pełny Ekran + Kolejka + Akcje -->
           <div class="mt-3.5 rounded-2xl bg-[#070a12]/85 border border-white/10 p-3 space-y-2.5">
-            <!-- Górny wiersz: Prawdziwy Wizualizer Beat & Sub-Bass + Pełny Ekran + Timer -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <div class="flex-1 rounded-xl bg-black/60 border border-white/10 px-3 py-2 flex flex-col justify-between min-h-[78px] relative overflow-hidden">
                 <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 z-10">
                   <span class="flex items-center gap-1.5">
-                    <span id="beat-led-dot" class="w-2 h-2 rounded-full transition-transform duration-75" style="background: rgb(var(--album-accent-2));"></span>
-                    <span>BEAT &amp; SUB-BASS ENGINE</span>
-                    <span id="viz-sync-tag" class="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-slate-300 font-mono">SYNC</span>
+                    <span id="spectrum-led-dot" class="w-2 h-2 rounded-full transition-opacity duration-200" style="background: rgb(var(--album-accent-2));"></span>
+                    <span>PULSE SPECTRUM</span>
+                    <span id="viz-status-tag" class="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-slate-300 font-mono">IDLE</span>
                   </span>
                   <button id="btn-viz-mode" type="button" class="text-[10px] font-bold text-slate-200 hover:text-white px-2 py-0.5 rounded bg-white/10 hover:bg-white/15 border border-white/15 transition">
-                    Tryb: Sub-Bass
+                    Tryb: Słupki
                   </button>
                 </div>
                 <canvas id="audio-wave-canvas" class="w-full h-12 mt-1 block"></canvas>
@@ -901,29 +898,27 @@
               </div>
             </div>
 
-            <!-- Dolny wiersz: Następne w kolejce + Studio FX & Polubione -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
               <div class="md:col-span-7 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">NASTĘPNE W KOLEJCE</span>
                   <button id="btn-refresh-queue" type="button" class="text-[10px] text-slate-400 hover:text-white font-semibold">↻ Odśwież</button>
                 </div>
-                <div id="radio-queue-list" class="space-y-1 max-h-[84px] overflow-y-auto custom-scroll pr-1 text-xs">
+                <div id="radio-queue-list" class="space-y-1 max-h-[82px] overflow-y-auto custom-scroll pr-1 text-xs">
                   <div class="text-[11px] text-slate-400 py-1.5">Brak utworów w kolejce — wyszukaj utwór i kliknij „+ Dodaj do kolejki”.</div>
                 </div>
               </div>
 
-              <!-- Zastąpiony Szybki Strzał: Studio FX (Bass Boost / Tempo / Polub utwór) -->
               <div class="md:col-span-5 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">STUDIO &amp; AKCJE</span>
-                  <span id="fx-active-badge" class="text-[9px] font-bold text-slate-400 uppercase">STANDARD</span>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">SZYBKIE AKCJE</span>
+                  <span class="text-[9px] font-bold text-slate-400 uppercase">SPOTIFY</span>
                 </div>
 
                 <div class="space-y-1.5">
                   <div class="grid grid-cols-2 gap-1.5">
-                    <button id="btn-bass-boost" type="button" class="px-2 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-200 transition text-center">
-                      🔊 Bass Boost
+                    <button id="btn-quick-skip-queue" type="button" class="px-2 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-200 transition text-center">
+                      ⚡ Następny
                     </button>
                     <button id="btn-like-track" type="button" class="px-2 py-1.5 rounded-lg bg-white/[0.05] hover:bg-rose-500/25 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition text-center">
                       ❤️ Polub utwór
@@ -939,7 +934,7 @@
         </div>
 
         <!-- Dolny panel sterowania odtwarzaczem -->
-        <div class="mt-3.5 pt-3 border-t border-white/10 space-y-2.5">
+        <div class="mt-4 pt-3.5 border-t border-white/10 space-y-2.5 shrink-0">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <button id="btn-shuffle" type="button" title="Shuffle" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
@@ -1008,8 +1003,8 @@
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: TEKST PIOSENKI (sztywno wyrównany do wysokości lewej karty, kończy się dokładnie na wysokości czerwonej linii) -->
-      <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col h-[500px] lg:h-full overflow-hidden">
+      <!-- PRAWA KOLUMNA: TEKST PIOSENKI -->
+      <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col h-[520px] lg:h-full overflow-hidden">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10 shrink-0">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS</span>
@@ -1186,7 +1181,7 @@
         verifier: 'zjava_fm_pkce_verifier',
         authState: 'zjava_fm_pkce_state',
         stats: 'zjava_fm_stats_v3',
-        trCache: 'zjava_fm_tr_cache_v1'
+        trCache: 'zjava_fm_tr_cache_v2'
       }
     };
 
@@ -1220,14 +1215,7 @@
       openedPlaylist: null,
       openedPlaylistTracks: [],
       translationEnabled: true,
-      bassBoost: false,
-      vizMode: 0, // 0: Sub-Bass, 1: Lustro, 2: Oscyloskop, 3: Radar, 4: Wstęga
-      beatAnalysis: {
-        trackId: null,
-        beats: [],      // [{start, duration, confidence}]
-        segments: [],   // [{start, duration, loudness_max, pitches}]
-        tempo: 120
-      },
+      vizMode: 0,
       sleepTimerEnd: 0,
       activeTab: 'home',
       trackSession: {
@@ -1564,120 +1552,13 @@
       requestAnimationFrame(render);
     }
 
-    /* ===== PRAWDZIWY WIZUALIZER BEAT & SUB-BASS (synchronizowany z mapą uderzeń Spotify Audio Analysis) ===== */
-    async function fetchBeatAnalysisForTrack(track) {
-      const trackId = track?.id || (track?.uri && track.uri.split(':').pop());
-      if (!trackId || state.beatAnalysis.trackId === trackId) return;
-
-      state.beatAnalysis = {
-        trackId,
-        beats: [],
-        segments: [],
-        tempo: 120
-      };
-
-      const bpmBadge = document.getElementById('track-bpm-badge');
-      const syncTag = document.getElementById('viz-sync-tag');
-      if (bpmBadge) bpmBadge.textContent = 'ANALIZA BEAT...';
-
-      try {
-        const analysis = await spotifyApi(`/audio-analysis/${encodeURIComponent(trackId)}`);
-        if (state.beatAnalysis.trackId !== trackId) return;
-
-        const beats = Array.isArray(analysis?.beats) ? analysis.beats : [];
-        const segments = Array.isArray(analysis?.segments) ? analysis.segments : [];
-        const tempo = Math.round(analysis?.track?.tempo || 120);
-
-        state.beatAnalysis.beats = beats;
-        state.beatAnalysis.segments = segments;
-        state.beatAnalysis.tempo = tempo;
-
-        if (bpmBadge) bpmBadge.textContent = `${tempo} BPM • HI-FI`;
-        if (syncTag) syncTag.textContent = `${tempo} BPM`;
-      } catch {
-        // Fallback do audio-features (tempo), gdy audio-analysis jest niedostępne dla danego utworu
-        try {
-          const feat = await spotifyApi(`/audio-features/${encodeURIComponent(trackId)}`);
-          if (state.beatAnalysis.trackId === trackId && feat?.tempo) {
-            const tempo = Math.round(feat.tempo);
-            state.beatAnalysis.tempo = tempo;
-            if (bpmBadge) bpmBadge.textContent = `${tempo} BPM • HI-FI`;
-            if (syncTag) syncTag.textContent = `${tempo} BPM`;
-          }
-        } catch {
-          if (bpmBadge) bpmBadge.textContent = 'HI-FI STREAM';
-          if (syncTag) syncTag.textContent = 'LIVE';
-        }
-      }
-    }
-
-    function getRealTimeBeatEnvelope(posSec) {
-      const { beats, segments, tempo } = state.beatAnalysis;
-      let beatKick = 0;
-      let loudnessNorm = 0.55;
-      let pitchVector = null;
-
-      // 1. Szukanie aktualnego uderzenia (beat) w mapie Spotify
-      if (beats.length > 0) {
-        let lo = 0, hi = beats.length - 1, idx = -1;
-        while (lo <= hi) {
-          const mid = (lo + hi) >> 1;
-          if (beats[mid].start <= posSec) {
-            idx = mid;
-            lo = mid + 1;
-          } else {
-            hi = mid - 1;
-          }
-        }
-        if (idx >= 0) {
-          const b = beats[idx];
-          const elapsedInBeat = Math.max(0, posSec - b.start);
-          const dur = Math.max(0.15, b.duration || (60 / tempo));
-          const progress = Math.min(1, elapsedInBeat / dur);
-          // Szybki atak (kick) i wykładnicze wygaszanie jak prawdziwy subwoofer
-          beatKick = Math.pow(1 - progress, 2.6) * (0.65 + 0.35 * (b.confidence ?? 0.8));
-        }
-      } else {
-        // Fallback: precyzyjny puls na bazie BPM utworu i pozycji w piosence
-        const beatDur = 60 / Math.max(60, tempo);
-        const phase = (posSec % beatDur) / beatDur;
-        beatKick = Math.pow(1 - phase, 2.8);
-      }
-
-      // 2. Szukanie aktualnego segmentu głośności (dB) i pasm tonalnych (pitches)
-      if (segments.length > 0) {
-        let lo = 0, hi = segments.length - 1, sIdx = -1;
-        while (lo <= hi) {
-          const mid = (lo + hi) >> 1;
-          if (segments[mid].start <= posSec) {
-            sIdx = mid;
-            lo = mid + 1;
-          } else {
-            hi = mid - 1;
-          }
-        }
-        if (sIdx >= 0) {
-          const seg = segments[sIdx];
-          // loudness_max zwykle w przedziale -35 dB (cisza) do -2 dB (drop/refren)
-          const db = typeof seg.loudness_max === 'number' ? seg.loudness_max : -12;
-          loudnessNorm = Math.max(0.12, Math.min(1.0, (db + 34) / 30));
-          if (Array.isArray(seg.pitches) && seg.pitches.length === 12) {
-            pitchVector = seg.pitches;
-          }
-        }
-      }
-
-      return { beatKick, loudnessNorm, pitchVector };
-    }
-
-    function initAudioWaveVisualizer() {
+    /* ===== PULSE SPECTRUM (WIZUALIZER BEZ INGERENCJI W DŹWIĘK) ===== */
+    function initPulseSpectrumVisualizer() {
       const canvas = document.getElementById('audio-wave-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const barsCount = 48;
       const heights = new Float32Array(barsCount);
-      const peaks = new Float32Array(barsCount);
-      const peakDrops = new Float32Array(barsCount);
 
       function render(now) {
         if (state.activeTab === 'radio') {
@@ -1695,150 +1576,79 @@
           const c1 = style.getPropertyValue('--album-accent-1').trim() || '225, 29, 72';
           const c2 = style.getPropertyValue('--album-accent-2').trim() || '251, 113, 133';
 
-          const posSec = getInterpolatedPosMs() / 1000;
-          const { beatKick, loudnessNorm, pitchVector } = state.isPlaying
-            ? getRealTimeBeatEnvelope(posSec)
-            : { beatKick: 0, loudnessNorm: 0.08, pitchVector: null };
+          const tag = document.getElementById('viz-status-tag');
+          const dot = document.getElementById('spectrum-led-dot');
+          if (tag) tag.textContent = state.isPlaying ? 'PLAYING' : 'PAUSED';
+          if (dot) dot.style.opacity = state.isPlaying ? '1' : '0.35';
 
-          // Pulsowanie diody LED pod beat
-          const led = document.getElementById('beat-led-dot');
-          if (led) {
-            const scale = state.isPlaying ? (1 + beatKick * 0.75) : 1;
-            led.style.transform = `scale(${scale.toFixed(2)})`;
-          }
-
-          const boostMult = state.bassBoost ? 1.28 : 1.0;
+          const t = now * 0.0038;
 
           for (let i = 0; i < barsCount; i++) {
-            const norm = i / (barsCount - 1); // 0 = sub-bass (lewa), 1 = treble (prawa)
-            let target = 0.05;
+            const norm = i / (barsCount - 1);
+            let target = 0.07;
 
             if (state.isPlaying) {
-              // Sub-bass (pierwsze 30% pasma) mocno reaguje na beatKick
-              const subBassCurve = Math.exp(-norm * 4.2);
-              const midCurve = Math.exp(-Math.pow((norm - 0.45) * 3.5, 2));
-              const trebleCurve = Math.pow(norm, 1.6);
-
-              const pitchEnergy = pitchVector
-                ? pitchVector[i % 12]
-                : (0.5 + 0.5 * Math.sin(posSec * 9 + i * 0.7));
-
-              const bassHit = beatKick * subBassCurve * 0.88 * boostMult;
-              const midHit = loudnessNorm * midCurve * (0.45 + 0.45 * pitchEnergy);
-              const highHit = loudnessNorm * trebleCurve * (0.25 + 0.55 * pitchEnergy) * (0.6 + 0.4 * beatKick);
-
-              target = 0.08 + bassHit + midHit + highHit;
+              const envelope = Math.sin(norm * Math.PI);
+              const w1 = 0.5 + 0.5 * Math.sin(t * 1.45 + i * 0.34);
+              const w2 = 0.5 + 0.5 * Math.cos(t * 0.92 - i * 0.21);
+              target = 0.14 + (0.28 + 0.56 * envelope) * (0.55 * w1 + 0.45 * w2);
             } else {
-              target = 0.06 + 0.025 * Math.sin(now * 0.002 + i * 0.28);
+              target = 0.06 + 0.015 * Math.sin(now * 0.0018 + i * 0.25);
             }
 
-            target = Math.min(0.98, Math.max(0.05, target));
-            // Szybki atak w górę, płynne opadanie w dół
-            if (target > heights[i]) {
-              heights[i] += (target - heights[i]) * 0.55;
-            } else {
-              heights[i] += (target - heights[i]) * 0.18;
-            }
-
-            // Peak-hold (opadające znaczniki szczytów)
-            if (heights[i] >= peaks[i]) {
-              peaks[i] = heights[i];
-              peakDrops[i] = 0;
-            } else {
-              peakDrops[i] += 0.0025;
-              peaks[i] = Math.max(heights[i], peaks[i] - peakDrops[i]);
-            }
+            heights[i] += (target - heights[i]) * (state.isPlaying ? 0.22 : 0.12);
           }
 
           const grad = ctx.createLinearGradient(0, h, w, 0);
-          grad.addColorStop(0, `rgba(${c1}, 0.98)`);
-          grad.addColorStop(0.5, `rgba(${c2}, 0.98)`);
-          grad.addColorStop(1, `rgba(${c1}, 0.92)`);
-          ctx.fillStyle = grad;
-          ctx.strokeStyle = grad;
+          grad.addColorStop(0, `rgba(${c1}, 0.92)`);
+          grad.addColorStop(0.5, `rgba(${c2}, 0.95)`);
+          grad.addColorStop(1, `rgba(${c1}, 0.88)`);
 
-          if (state.vizMode === 2) {
-            // TRYB 2: Fala Oscyloskopu (podwójna neonowa fala)
-            for (let layer = 0; layer < 2; layer++) {
-              ctx.beginPath();
-              ctx.lineWidth = layer === 0 ? 2.6 : 1.4;
-              ctx.strokeStyle = layer === 0 ? `rgba(${c2}, 0.95)` : `rgba(${c1}, 0.55)`;
-              for (let i = 0; i < barsCount; i++) {
-                const x = (i / (barsCount - 1)) * w;
-                const amp = heights[i] * (h * 0.44);
-                const sign = (i % 2 === 0 ? 1 : -1) * (layer === 0 ? 1 : -0.7);
-                const y = h / 2 + sign * amp;
-                if (i === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-              }
-              ctx.stroke();
-            }
-          } else if (state.vizMode === 3) {
-            // TRYB 3: Impuls Radarowy (koncentryczne pierścienie + linia basu)
-            const cx = w / 2;
-            const cy = h / 2;
-            const maxR = Math.min(w, h) * 0.46;
-            for (let rIdx = 1; rIdx <= 4; rIdx++) {
-              const radius = (maxR * (rIdx / 4)) * (0.72 + beatKick * 0.35);
-              ctx.beginPath();
-              ctx.arc(cx, cy, Math.max(3, radius), 0, Math.PI * 2);
-              ctx.lineWidth = rIdx === 1 ? 2.5 : 1.3;
-              ctx.strokeStyle = rIdx % 2 === 0 ? `rgba(${c2}, ${0.85 - rIdx * 0.14})` : `rgba(${c1}, ${0.9 - rIdx * 0.14})`;
-              ctx.stroke();
-            }
-            const gap = 3;
-            const barW = Math.max(2, (w - gap * (barsCount - 1)) / barsCount);
-            for (let i = 0; i < barsCount; i++) {
-              const x = i * (barW + gap);
-              const bh = Math.max(2, heights[i] * (h * 0.55));
-              ctx.fillStyle = `rgba(${c2}, 0.35)`;
-              ctx.fillRect(x, (h - bh) / 2, barW, bh);
-            }
-          } else if (state.vizMode === 4) {
-            // TRYB 4: Wstęga Widma (wypełniona krzywa widma)
+          if (state.vizMode === 1) {
             ctx.beginPath();
-            ctx.moveTo(0, h);
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = `rgba(${c2}, 0.95)`;
             for (let i = 0; i < barsCount; i++) {
               const x = (i / (barsCount - 1)) * w;
-              const y = h - heights[i] * (h - 4);
-              ctx.lineTo(x, y);
-            }
-            ctx.lineTo(w, h);
-            ctx.closePath();
-            const areaGrad = ctx.createLinearGradient(0, 0, 0, h);
-            areaGrad.addColorStop(0, `rgba(${c2}, 0.85)`);
-            areaGrad.addColorStop(1, `rgba(${c1}, 0.12)`);
-            ctx.fillStyle = areaGrad;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.lineWidth = 2.2;
-            ctx.strokeStyle = `rgba(${c2}, 1)`;
-            for (let i = 0; i < barsCount; i++) {
-              const x = (i / (barsCount - 1)) * w;
-              const y = h - heights[i] * (h - 4);
+              const y = h * 0.5 + Math.sin(t * 1.5 + i * 0.26) * heights[i] * (h * 0.42);
               if (i === 0) ctx.moveTo(x, y);
               else ctx.lineTo(x, y);
             }
             ctx.stroke();
+
+            ctx.beginPath();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = `rgba(${c1}, 0.65)`;
+            for (let i = 0; i < barsCount; i++) {
+              const x = (i / (barsCount - 1)) * w;
+              const y = h * 0.5 - Math.cos(t * 1.2 + i * 0.22) * heights[i] * (h * 0.34);
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          } else if (state.vizMode === 2) {
+            const cx = w / 2;
+            const cy = h / 2;
+            const avg = heights.reduce((acc, v) => acc + v, 0) / barsCount;
+            const maxR = Math.min(w, h) * 0.44;
+            for (let r = 1; r <= 3; r++) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, Math.max(4, maxR * (r / 3) * (0.78 + avg * 0.32)), 0, Math.PI * 2);
+              ctx.lineWidth = r === 1 ? 2.2 : 1.3;
+              ctx.strokeStyle = r % 2 === 0 ? `rgba(${c2}, 0.85)` : `rgba(${c1}, 0.85)`;
+              ctx.stroke();
+            }
           } else {
-            // TRYB 0: Sub-Bass Bars (z peak-hold) / TRYB 1: Symetria (Lustro)
             const gap = 2.5;
             const barW = Math.max(2, (w - gap * (barsCount - 1)) / barsCount);
+            ctx.fillStyle = grad;
             for (let i = 0; i < barsCount; i++) {
               const x = i * (barW + gap);
               const bh = Math.max(3, heights[i] * (h - 6));
-              const y = state.vizMode === 1 ? (h - bh) / 2 : h - bh;
-              ctx.fillStyle = grad;
+              const y = h - bh;
               ctx.beginPath();
               ctx.roundRect(x, y, barW, bh, 2.5);
               ctx.fill();
-
-              if (state.vizMode === 0) {
-                const py = h - Math.max(4, peaks[i] * (h - 6)) - 2;
-                ctx.fillStyle = `rgba(255, 255, 255, 0.78)`;
-                ctx.fillRect(x, py, barW, 1.8);
-              }
             }
           }
         }
@@ -1886,7 +1696,7 @@
       img.src = url;
     }
 
-    /* ===== WYRAZISTE ANIMACJE ZMIANY OKŁADKI ===== */
+    /* ===== ANIMACJE ZMIANY OKŁADKI ===== */
     let deckSlot = 'a';
     let coverUrl = '';
     let lastCoverAnim = '';
@@ -2106,7 +1916,7 @@
       } catch {}
     }
 
-    /* ===== KOLEJKA (BEZ BŁĘDU PRZY DODAWANIU) ===== */
+    /* ===== KOLEJKA ===== */
     function renderRadioQueue() {
       const qBox = document.getElementById('radio-queue-list');
       if (!qBox) return;
@@ -2154,7 +1964,6 @@
       if (!token) return;
 
       try {
-        // Bezpośrednie wywołanie bez parsowania JSON na pustej/204/200 odpowiedzi, żeby uniknąć fałszywego błędu
         await fetch(`https://api.spotify.com/v1/me/player/queue?uri=${encodeURIComponent(track.uri)}&device_id=${encodeURIComponent(state.deviceId)}`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` }
@@ -2242,7 +2051,6 @@
       setCover(cover);
       resolveReleaseDateForTrack(track);
       tryLoadAnimatedCanvas(track);
-      fetchBeatAnalysisForTrack(track);
 
       const tStats = state.stats.perTrack[track.id] || { banger: 0, skip: 0 };
       document.getElementById('banger-count').textContent = String(tStats.banger || 0);
@@ -2441,7 +2249,7 @@
       }).join('');
     }
 
-    /* ===== TEKST PIOSENKI + TŁUMACZENIE ===== */
+    /* ===== TEKST PIOSENKI + TŁUMACZENIE (KONTEKST + SENS + IDIOMY) ===== */
     function parseLrc(lrc) {
       const lines = [];
       for (const raw of (lrc || '').split('\n')) {
@@ -2471,36 +2279,124 @@
       } catch {}
     }
 
+    function polishNaturalize(plText, origText) {
+      let out = String(plText || '').trim();
+      if (!out) return '';
+
+      out = out
+        .replace(/\bnie czapka\b/gi, 'bez kitu')
+        .replace(/\bbez czapki\b/gi, 'bez kitu')
+        .replace(/\bupuść to\b/gi, 'odpal to')
+        .replace(/\bupuszczam\b/gi, 'wypuszczam')
+        .replace(/\bkochanie moje\b/gi, 'kochanie')
+        .replace(/\bty jesteś\b/gi, 'jesteś')
+        .replace(/\bja jestem\b/gi, 'jestem')
+        .replace(/\bto jest\b/gi, 'to')
+        .replace(/\s+([,.!?…])/g, '$1')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      const lowOrig = String(origText || '').toLowerCase();
+      if (/\bno cap\b/.test(lowOrig) && !/bez kitu|serio|bez ściemy/i.test(out)) {
+        out = out.replace(/bez czapki|nie czapka/gi, 'bez kitu');
+      }
+      if (/\bshawty\b/.test(lowOrig)) {
+        out = out.replace(/\b(szorty|laska|dziewczyna)\b/gi, 'mała');
+      }
+      if (/\bride or die\b/.test(lowOrig)) {
+        out = 'na dobre i na złe';
+      }
+      if (/\bon my mind\b/.test(lowOrig) && out.length < 35) {
+        out = out.replace(/na moim umyśle/gi, 'w mojej głowie');
+      }
+      if (/\blowkey\b/.test(lowOrig)) {
+        out = out.replace(/niskim kluczem|po cichu/gi, 'tak po cichu');
+      }
+
+      out = out.charAt(0).toUpperCase() + out.slice(1);
+      return out;
+    }
+
+    function extractTaggedTranslations(rawTranslated, count) {
+      const result = new Array(count).fill('');
+      const markerRegex = /\[(\d{1,4})\]\s*([\s\S]*?)(?=(?:\[\d{1,4}\]|$))/g;
+      let match;
+      let matchedAny = false;
+
+      while ((match = markerRegex.exec(rawTranslated)) !== null) {
+        const idx = Number(match[1]) - 1;
+        if (idx >= 0 && idx < count) {
+          result[idx] = match[2].replace(/\n+/g, ' ').trim();
+          matchedAny = true;
+        }
+      }
+
+      if (!matchedAny) {
+        const fallback = rawTranslated
+          .split('\n')
+          .map(s => s.replace(/^\[\d{1,4}\]\s*/, '').trim())
+          .filter(Boolean);
+        for (let i = 0; i < Math.min(count, fallback.length); i++) {
+          result[i] = fallback[i];
+        }
+      }
+
+      return result;
+    }
+
     async function translateLyricsLinesToPolish(lines, trackKey) {
       if (!lines || !lines.length) return;
       const cache = loadTrCache();
 
-      if (Array.isArray(cache[trackKey]) && cache[trackKey].length === lines.length) {
+      if (Array.isArray(cache[trackKey]) && cache[trackKey].length === lines.length && cache[trackKey].some(Boolean)) {
         lines.forEach((l, i) => { l.tr = cache[trackKey][i] || ''; });
         updateRenderedTranslations();
         return;
       }
 
-      const chunkSize = 15;
+      const chunkSize = 24;
       for (let start = 0; start < lines.length; start += chunkSize) {
         if (state.lyrics.key !== trackKey) return;
         const slice = lines.slice(start, start + chunkSize);
-        const joined = slice.map(x => x.text).join('\n');
+
+        const taggedBlock = slice
+          .map((lineObj, i) => `[${String(i + 1).padStart(3, '0')}] ${lineObj.text}`)
+          .join('\n');
+
+        const prevContext = start > 0
+          ? lines.slice(Math.max(0, start - 3), start).map(x => x.text).join(' / ')
+          : '';
+        const nextContext = (start + chunkSize) < lines.length
+          ? lines.slice(start + chunkSize, Math.min(lines.length, start + chunkSize + 3)).map(x => x.text).join(' / ')
+          : '';
+
+        const payloadText = [
+          prevContext ? `(Kontekst wcześniej: ${prevContext})` : '',
+          taggedBlock,
+          nextContext ? `(Kontekst dalej: ${nextContext})` : ''
+        ].filter(Boolean).join('\n');
 
         try {
-          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pl&dt=t&q=${encodeURIComponent(joined)}`;
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pl&dt=t&q=${encodeURIComponent(payloadText)}`;
           const res = await fetch(url);
           if (!res.ok) continue;
           const data = await res.json();
           const fullTranslated = (data?.[0] || []).map(part => part?.[0] || '').join('');
-          const splitTr = fullTranslated.split('\n');
+
+          const cleanBody = fullTranslated
+            .replace(/\(Kontekst wcześniej:[^)]*\)/gi, '')
+            .replace(/\(Kontekst dalej:[^)]*\)/gi, '')
+            .trim();
+
+          const parsed = extractTaggedTranslations(cleanBody, slice.length);
 
           slice.forEach((lineObj, idx) => {
-            const candidate = (splitTr[idx] || '').trim();
+            const candidate = polishNaturalize(parsed[idx] || '', lineObj.text);
             if (candidate && candidate.toLowerCase() !== lineObj.text.toLowerCase()) {
               lineObj.tr = candidate;
             }
           });
+
           updateRenderedTranslations();
         } catch {}
       }
@@ -3387,8 +3283,13 @@
       document.getElementById('track-search-input').addEventListener('keydown', e => {
         if (e.key === 'Enter') searchTracks(e.target.value);
       });
+      document.getElementById('track-search-input').addEventListener('input', e => {
+        document.getElementById('btn-clear-search').classList.toggle('hidden', !e.target.value);
+      });
       document.getElementById('btn-clear-search').addEventListener('click', () => {
-        document.getElementById('track-search-input').value = '';
+        const inp = document.getElementById('track-search-input');
+        inp.value = '';
+        document.getElementById('btn-clear-search').classList.add('hidden');
         document.getElementById('search-results-box').classList.add('hidden');
       });
       document.getElementById('btn-close-search-results').addEventListener('click', () => {
@@ -3396,27 +3297,42 @@
       });
 
       document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
-      document.getElementById('cinema-btn-play-pause').addEventListener('click', togglePlayPause);
       document.getElementById('btn-next').addEventListener('click', nextTrack);
-      document.getElementById('cinema-btn-next').addEventListener('click', nextTrack);
       document.getElementById('btn-prev').addEventListener('click', prevTrack);
-      document.getElementById('cinema-btn-prev').addEventListener('click', prevTrack);
       document.getElementById('btn-shuffle').addEventListener('click', toggleShuffle);
-      document.getElementById('cinema-btn-shuffle').addEventListener('click', toggleShuffle);
       document.getElementById('btn-repeat').addEventListener('click', cycleRepeat);
-      document.getElementById('cinema-btn-repeat').addEventListener('click', cycleRepeat);
 
-      // Przełącznik 5 trybów wizualizera
-      document.getElementById('btn-viz-mode').addEventListener('click', e => {
-        state.vizMode = (state.vizMode + 1) % 5;
-        const labels = [
-          'Tryb: Sub-Bass',
-          'Tryb: Lustro',
-          'Tryb: Oscyloskop',
-          'Tryb: Radar',
-          'Tryb: Wstęga'
-        ];
-        e.currentTarget.textContent = labels[state.vizMode];
+      document.getElementById('btn-quick-skip-queue').addEventListener('click', () => {
+        nextTrack();
+      });
+
+      document.getElementById('btn-like-track').addEventListener('click', async () => {
+        const id = state.currentTrack?.id;
+        if (!id || !state.accessToken) {
+          toast('Brak aktywnego utworu', true);
+          return;
+        }
+        try {
+          await spotifyApi(`/me/tracks?ids=${encodeURIComponent(id)}`, { method: 'PUT' });
+          toast(`❤️ Polubiono: ${state.currentTrack.name}`);
+        } catch (e) {
+          toast(`Nie udało się polubić: ${e.message}`, true);
+        }
+      });
+
+      document.getElementById('btn-copy-track').addEventListener('click', () => {
+        if (!state.currentTrack) return;
+        const artists = (state.currentTrack.artists || []).map(a => a.name).join(', ');
+        const txt = `${state.currentTrack.name} — ${artists}`;
+        navigator.clipboard?.writeText(txt).then(() => toast('📋 Skopiowano tytuł i wykonawcę')).catch(() => toast(txt));
+      });
+
+      document.getElementById('btn-refresh-queue').addEventListener('click', refreshSpotifyQueue);
+
+      const vizModes = ['Tryb: Słupki', 'Tryb: Fala', 'Tryb: Koła'];
+      document.getElementById('btn-viz-mode').addEventListener('click', () => {
+        state.vizMode = (state.vizMode + 1) % vizModes.length;
+        document.getElementById('btn-viz-mode').textContent = vizModes[state.vizMode];
       });
 
       document.getElementById('btn-sleep-timer').addEventListener('click', () => {
@@ -3426,92 +3342,55 @@
           toast('Timer snu wyłączony');
         } else {
           state.sleepTimerEnd = Date.now() + 15 * 60 * 1000;
-          toast('⏱ Auto-pauza ustawiona na 15 minut');
+          document.getElementById('sleep-timer-label').textContent = '15:00';
+          toast('⏱ Auto-pauza ustawiona za 15 minut');
         }
       });
 
-      document.getElementById('btn-refresh-queue').addEventListener('click', refreshSpotifyQueue);
+      document.getElementById('cinema-btn-play-pause').addEventListener('click', togglePlayPause);
+      document.getElementById('cinema-btn-next').addEventListener('click', nextTrack);
+      document.getElementById('cinema-btn-prev').addEventListener('click', prevTrack);
+      document.getElementById('cinema-btn-shuffle').addEventListener('click', toggleShuffle);
+      document.getElementById('cinema-btn-repeat').addEventListener('click', cycleRepeat);
 
-      // Studio & Akcje: Bass Boost + Polub utwór + Kopiuj
-      document.getElementById('btn-bass-boost').addEventListener('click', e => {
-        state.bassBoost = !state.bassBoost;
-        e.currentTarget.classList.toggle('is-active-mode', state.bassBoost);
-        document.getElementById('fx-active-badge').textContent = state.bassBoost ? 'BASS +28%' : 'STANDARD';
-        toast(state.bassBoost ? '🔊 Bass Boost: wzmocnienie niskich tonów włączone' : 'Bass Boost: wyłączony');
+      const seekSlider = document.getElementById('seek-slider');
+      seekSlider.addEventListener('input', () => {
+        state.isSeeking = true;
+        const ms = (Number(seekSlider.value) / 1000) * (state.durationMs || 0);
+        document.getElementById('time-elapsed').textContent = fmtTime(ms);
+      });
+      seekSlider.addEventListener('change', () => {
+        const ms = Math.round((Number(seekSlider.value) / 1000) * (state.durationMs || 0));
+        state.isSeeking = false;
+        seekTo(ms);
       });
 
-      document.getElementById('btn-like-track').addEventListener('click', async e => {
-        const tr = state.currentTrack;
-        const id = tr?.id || (tr?.uri && tr.uri.split(':').pop());
-        if (!id) {
-          toast('Najpierw włącz utwór', true);
-          return;
-        }
-        triggerButtonAnim(e.currentTarget, 'animate-btnBounce');
-        try {
-          const token = await ensureValidToken();
-          await fetch(`https://api.spotify.com/v1/me/tracks?ids=${encodeURIComponent(id)}`, {
-            method: 'PUT',
-            headers: { Authorization: `Bearer ${token}` }
-          });
-          toast(`❤️ Dodano do Polubionych na Spotify: ${tr.name}`);
-        } catch {
-          toast('Nie udało się polubić utworu', true);
-        }
+      const cinSeek = document.getElementById('cinema-seek-slider');
+      cinSeek.addEventListener('change', () => {
+        const ms = Math.round((Number(cinSeek.value) / 1000) * (state.durationMs || 0));
+        seekTo(ms);
       });
 
-      document.getElementById('btn-copy-track').addEventListener('click', async () => {
-        const tr = state.currentTrack;
-        if (!tr) return;
-        const artists = (tr.artists || []).map(a => a.name).join(', ');
-        const text = `${tr.name} — ${artists}`;
-        try {
-          await navigator.clipboard.writeText(text);
-          toast(`📋 Skopiowano: ${text}`);
-        } catch {}
+      document.getElementById('volume-slider').addEventListener('input', e => {
+        setVolumePercent(e.target.value);
       });
-
-      const bindSlider = id => {
-        const sl = document.getElementById(id);
-        sl.addEventListener('input', () => {
-          state.isSeeking = true;
-          const ms = (Number(sl.value) / 1000) * (state.durationMs || 0);
-          document.getElementById('time-elapsed').textContent = fmtTime(ms);
-        });
-        sl.addEventListener('change', () => {
-          const ms = (Number(sl.value) / 1000) * (state.durationMs || 0);
-          state.isSeeking = false;
-          seekTo(ms);
-        });
-      };
-      bindSlider('seek-slider');
-      bindSlider('cinema-seek-slider');
-
-      document.getElementById('volume-slider').addEventListener('input', e => setVolumePercent(e.target.value));
       document.getElementById('btn-mute').addEventListener('click', () => {
-        triggerButtonAnim(document.getElementById('btn-mute'), 'animate-btnBounce');
-        setVolumePercent(state.volume > 0 ? 0 : Math.round((state.lastVolume || 0.7) * 100));
+        if (state.volume > 0) setVolumePercent(0);
+        else setVolumePercent(Math.round((state.lastVolume || 0.7) * 100));
       });
 
-      document.getElementById('btn-toggle-translation').addEventListener('click', e => {
-        triggerButtonAnim(e.currentTarget, 'animate-btnBounce');
+      document.getElementById('btn-toggle-translation').addEventListener('click', () => {
         state.translationEnabled = !state.translationEnabled;
-        document.getElementById('translation-state-label').textContent = state.translationEnabled ? 'wł.' : 'wył.';
-        e.currentTarget.classList.toggle('is-active-mode', state.translationEnabled);
         document.body.classList.toggle('hide-translations', !state.translationEnabled);
-        toast(state.translationEnabled ? 'Tłumaczenie na polski: włączone' : 'Tłumaczenie na polski: wyłączone');
+        document.getElementById('translation-state-label').textContent = state.translationEnabled ? 'wł.' : 'wył.';
+        document.getElementById('btn-toggle-translation').classList.toggle('is-active-mode', state.translationEnabled);
       });
 
       document.getElementById('btn-open-cinema').addEventListener('click', () => setCinemaOpen(true));
       document.getElementById('btn-close-cinema').addEventListener('click', () => setCinemaOpen(false));
 
-      document.getElementById('btn-reload-playlists').addEventListener('click', e => {
-        triggerButtonAnim(e.currentTarget, 'animate-btnSpin');
-        fetchUserPlaylists();
-      });
-      document.getElementById('playlist-filter-input').addEventListener('input', e => {
-        renderUserPlaylists(e.target.value);
-      });
+      document.getElementById('btn-reload-playlists').addEventListener('click', fetchUserPlaylists);
+      document.getElementById('playlist-filter-input').addEventListener('input', e => renderUserPlaylists(e.target.value));
       document.getElementById('btn-back-to-playlists').addEventListener('click', backToPlaylistsList);
       document.getElementById('btn-play-opened-playlist').addEventListener('click', () => {
         if (!state.openedPlaylist) return;
@@ -3523,86 +3402,84 @@
         switchTab('radio');
       });
 
-      ['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
-        const el = document.getElementById(id);
-        const pause = () => {
+      [document.getElementById('lyrics-scroll-container'), document.getElementById('cinema-lyrics-container')].forEach(c => {
+        c.addEventListener('wheel', () => {
           state.lyrics.userScrolling = true;
           clearTimeout(state.lyrics.scrollTimer);
           state.lyrics.scrollTimer = setTimeout(() => {
             state.lyrics.userScrolling = false;
-            centerLyric(el, el.querySelector('.is-active'));
           }, 3500);
-        };
-        el.addEventListener('wheel', pause, { passive: true });
-        el.addEventListener('touchmove', pause, { passive: true });
+        }, { passive: true });
       });
 
       document.addEventListener('keydown', e => {
-        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
-        else if (e.key.toLowerCase() === 'm') { setVolumePercent(state.volume > 0 ? 0 : 70); }
-        else if (e.key.toLowerCase() === 'n') { nextTrack(); }
-        else if (e.key.toLowerCase() === 'p') { prevTrack(); }
-        else if (e.key.toLowerCase() === 'f') { setCinemaOpen(!document.getElementById('cinema-lyrics-modal').classList.contains('is-open')); }
-        else if (e.key === 'Escape') { setCinemaOpen(false); }
+        else if (e.key === 'm' || e.key === 'M') {
+          if (state.volume > 0) setVolumePercent(0);
+          else setVolumePercent(Math.round((state.lastVolume || 0.7) * 100));
+        }
+        else if (e.key === 'n' || e.key === 'N') nextTrack();
+        else if (e.key === 'p' || e.key === 'P') prevTrack();
+        else if (e.key === 'f' || e.key === 'F') {
+          const isOpen = document.getElementById('cinema-lyrics-modal').classList.contains('is-open');
+          setCinemaOpen(!isOpen);
+        }
+        else if (e.key === 'Escape') setCinemaOpen(false);
       });
+
+      setInterval(updateProgressUI, 120);
+      setInterval(updateLiveClockAndPhase, 1000);
     }
 
     async function init() {
+      bindEvents();
+      updateLiveClockAndPhase();
       initChristmasGarlandAndSnow();
       initHomeBackgroundCanvas();
-      initAudioWaveVisualizer();
-      updateLiveClockAndPhase();
-      setInterval(updateLiveClockAndPhase, 1000);
-
-      bindEvents();
+      initPulseSpectrumVisualizer();
       renderStatsPanel();
+      renderRadioQueue();
       switchTab('home');
 
       const params = new URLSearchParams(window.location.search);
       const code = params.get('code');
-      if (code) {
+      const authError = params.get('error');
+
+      if (authError) {
+        toast(`Logowanie Spotify anulowane: ${authError}`, true);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (code) {
         try {
           await exchangeCodeForToken(code);
+          toast('Zalogowano pomyślnie przez Spotify!');
         } catch (e) {
-          toast(e.message, true);
+          toast(`Błąd logowania: ${e.message}`, true);
         }
-      } else {
-        state.accessToken = localStorage.getItem(CONFIG.keys.accessToken);
-        state.refreshToken = localStorage.getItem(CONFIG.keys.refreshToken);
-        state.expiresAt = Number(localStorage.getItem(CONFIG.keys.expiresAt) || '0');
       }
 
-      if (state.accessToken) {
+      const savedToken = localStorage.getItem(CONFIG.keys.accessToken);
+      const savedRefresh = localStorage.getItem(CONFIG.keys.refreshToken);
+      const savedExp = Number(localStorage.getItem(CONFIG.keys.expiresAt) || 0);
+
+      if (savedToken) {
+        state.accessToken = savedToken;
+        state.refreshToken = savedRefresh;
+        state.expiresAt = savedExp;
+        if (Date.now() > savedExp && savedRefresh) {
+          await refreshAccessToken();
+        }
         await loadUserProfileAndPlaylists();
       }
 
-      const sdkWatchdog = setInterval(() => {
-        if (state.deviceId) {
-          clearInterval(sdkWatchdog);
-          return;
-        }
-        if (state.accessToken && state.sdkLoaded) {
-          connectSpotifyDevice();
-        }
-      }, 2000);
-
-      setInterval(updateProgressUI, 250);
-      (function lyricLoop() {
-        if (state.isPlaying && !document.hidden && state.lyrics.lines.length) {
-          syncLyricsHighlight(getInterpolatedPosMs());
-        }
-        requestAnimationFrame(lyricLoop);
-      })();
-
-      setInterval(() => {
-        saveStats();
-        if (state.activeTab === 'stats') renderStatsPanel();
-      }, 15000);
+      const sdkScript = document.createElement('script');
+      sdkScript.src = 'https://sdk.scdn.co/spotify-sdk.js';
+      sdkScript.async = true;
+      document.body.appendChild(sdkScript);
     }
 
     init();
   </script>
-  <script src="https://sdk.scdn.co/spotify-player.js"></script>
 </body>
 </html>

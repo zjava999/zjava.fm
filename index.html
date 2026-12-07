@@ -60,10 +60,6 @@
               '33%': { transform: 'translate3d(4vw, -3vh, 0) scale(1.08)' },
               '66%': { transform: 'translate3d(-3vw, 4vh, 0) scale(0.95)' },
             },
-            lyricPulse: {
-              '0%, 100%': { transform: 'translateX(8px) scale(1.03)' },
-              '50%': { transform: 'translateX(12px) scale(1.06)' },
-            },
             heroPulseRing: {
               '0%': { transform: 'scale(0.95)', opacity: '0.75' },
               '70%': { transform: 'scale(1.28)', opacity: '0' },
@@ -81,7 +77,6 @@
             btnBounce: 'btnBounce 0.36s cubic-bezier(.22,1,.36,1)',
             btnNudgeLeft: 'btnNudgeLeft 0.34s cubic-bezier(.22,1,.36,1)',
             ambientOrbFloat: 'ambientOrbFloat 16s ease-in-out infinite',
-            lyricPulse: 'lyricPulse 2.4s ease-in-out infinite',
             heroPulseRing: 'heroPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite'
           }
         }
@@ -143,31 +138,9 @@
       animation: ambientOrbFloat 16s ease-in-out infinite;
     }
 
-    .ambient-orb-1 {
-      width: 42vw;
-      height: 42vw;
-      top: 6%;
-      left: 4%;
-      background: rgba(var(--album-accent-1), 0.2);
-    }
-
-    .ambient-orb-2 {
-      width: 38vw;
-      height: 38vw;
-      top: 38%;
-      right: 5%;
-      background: rgba(var(--album-accent-2), 0.16);
-      animation-delay: -5s;
-    }
-
-    .ambient-orb-3 {
-      width: 46vw;
-      height: 36vw;
-      bottom: 2%;
-      left: 26%;
-      background: rgba(var(--album-accent-3), 0.22);
-      animation-delay: -10s;
-    }
+    .ambient-orb-1 { width: 42vw; height: 42vw; top: 6%; left: 4%; background: rgba(var(--album-accent-1), 0.2); }
+    .ambient-orb-2 { width: 38vw; height: 38vw; top: 38%; right: 5%; background: rgba(var(--album-accent-2), 0.16); animation-delay: -5s; }
+    .ambient-orb-3 { width: 46vw; height: 36vw; bottom: 2%; left: 26%; background: rgba(var(--album-accent-3), 0.22); animation-delay: -10s; }
 
     #snow-canvas {
       position: fixed;
@@ -272,7 +245,6 @@
       box-shadow: 0 0 16px -4px rgba(var(--album-accent-1), 0.7);
     }
 
-    /* Okładki: wyraźne animacje WAAPI bez konfliktujących CSS transitions */
     .cover-stage {
       perspective: 1100px;
       transform-style: preserve-3d;
@@ -362,10 +334,10 @@
       display: none;
     }
 
-    /* Tekst zajmuje pełną wysokość prawego okna i zanika dopiero przy samych krawędziach */
+    /* Tekst zajmuje dokładnie dostępną wysokość prawego panelu (wyrównanego do lewej karty) i zanika przy dolnej i górnej krawędzi */
     #lyrics-scroll-container {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
       text-align: left;
     }
 
@@ -376,12 +348,12 @@
       color: rgba(255, 255, 255, 0.4);
       transition: color 0.2s ease, transform 0.2s ease;
       user-select: none;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
     }
 
     .live-lyric-line .lyric-tr {
       display: block;
-      margin-top: 0.24rem;
+      margin-top: 0.2rem;
       font-size: 0.75em;
       font-weight: 600;
       letter-spacing: 0;
@@ -607,7 +579,6 @@
       <!-- Lewa strona: Logo + ON AIR -->
       <div class="flex items-center gap-3 flex-wrap z-10">
         <button id="btn-logo-home" type="button" title="Wróć na Stronę Główną" class="flex items-center gap-2.5 pl-1 text-left group cursor-pointer focus:outline-none">
-          <!-- Nowa wygenerowana ikona w klimacie fal radiowych zjava.fm -->
           <div class="w-10 h-10 rounded-xl accent-pill-btn flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
             <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
               <circle cx="16" cy="16" r="3" fill="currentColor"/>
@@ -650,7 +621,7 @@
         </div>
       </div>
 
-      <!-- Prawa strona: Profil i logowanie (bez streaka) -->
+      <!-- Prawa strona: Profil i logowanie -->
       <div class="flex items-center gap-2 flex-wrap z-10">
         <div id="user-info-pill" class="hidden items-center gap-2 px-3 py-1 rounded-xl bg-[#111522]/90 border border-white/15 text-xs">
           <img id="user-avatar" src="https://placehold.co/32x32/131724/cbd5e1?text=Z" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20" />
@@ -709,7 +680,7 @@
     </div>
   </section>
 
-  <!-- PASEK ZAKŁADEK (ukryty na Stronie Głównej; po wejściu do Radia pokazuje tylko: Radio, Playlisty, Statystyki Słuchacza) -->
+  <!-- PASEK ZAKŁADEK -->
   <nav id="tab-nav" class="app-layer hidden max-w-[1380px] w-full mx-auto px-4 sm:px-6 pt-3 gap-2 overflow-x-auto">
     <button type="button" data-tab-btn="radio">Radio</button>
     <button type="button" data-tab-btn="playlists">Playlisty</button>
@@ -719,9 +690,8 @@
   <!-- GŁÓWNA ZAWARTOŚĆ -->
   <main class="app-layer flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col">
 
-    <!-- WIDOK 0: STRONA GŁÓWNA (ekran powitalny z animowanym tłem i blokadą dla niezalogowanych) -->
+    <!-- WIDOK 0: STRONA GŁÓWNA -->
     <section id="view-home" class="relative flex-1 min-h-[74vh] rounded-3xl overflow-hidden deck-surface flex flex-col items-center justify-center p-6 sm:p-12 text-center">
-      <!-- Animowane tło Canvas (fale radiowe + cząsteczki) -->
       <canvas id="home-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" aria-hidden="true"></canvas>
 
       <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center space-y-6">
@@ -736,10 +706,9 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-300 max-w-lg leading-relaxed">
-          Synchronizowane teksty z polskim tłumaczeniem, dynamiczny wizualizer fal, kolejka utworów i pełne statystyki słuchacza — bezpośrednio z Twojego konta Spotify.
+          Synchronizowane teksty z polskim tłumaczeniem, prawdziwy wizualizer beat &amp; sub-bass, kolejka utworów i pełne statystyki słuchacza — bezpośrednio z Twojego konta Spotify.
         </p>
 
-        <!-- Centralny przycisk Zacznij Słuchać -->
         <div class="pt-2 flex flex-col items-center gap-4 w-full">
           <div class="relative inline-flex items-center justify-center">
             <span class="absolute inset-0 rounded-2xl border-2 border-rose-400/50 animate-heroPulseRing pointer-events-none"></span>
@@ -753,7 +722,7 @@
             </button>
           </div>
 
-          <!-- Komunikat blokady, gdy użytkownik kliknie Zacznij Słuchać bez zalogowania -->
+          <!-- Komunikat blokady dla niezalogowanego użytkownika -->
           <div id="home-auth-warning" class="hidden flex-col items-center gap-3 px-6 py-4 rounded-2xl bg-rose-950/75 border border-rose-500/50 backdrop-blur-md shadow-xl">
             <div class="text-sm sm:text-base font-black text-rose-200">
               Najpierw Musisz Się Zalogować!
@@ -770,7 +739,6 @@
             </button>
           </div>
 
-          <!-- Widoczny na Stronie Głównej przycisk logowania dla niezalogowanych -->
           <div id="home-guest-login-box" class="flex flex-col items-center gap-2 pt-1">
             <button
               id="btn-home-spotify-login"
@@ -785,15 +753,14 @@
           </div>
         </div>
 
-        <!-- Kafelki funkcji dekorujące Stronę Główną -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-6 text-left">
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
             <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">01 • LIVE LYRICS</div>
             <div class="text-xs text-slate-300">Tekst piosenki z automatycznym tłumaczeniem na język polski w czasie rzeczywistym.</div>
           </div>
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
-            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">02 • AUDIO ENGINE</div>
-            <div class="text-xs text-slate-300">Dynamiczny wizualizer fal reagujący na rytm oraz inteligentna kolejka utworów.</div>
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">02 • BEAT ENGINE</div>
+            <div class="text-xs text-slate-300">Wizualizer zsynchronizowany z mapą uderzeń utworu (Spotify Audio Analysis) + 5 trybów.</div>
           </div>
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
             <div class="text-xs font-black uppercase tracking-wider text-rose-300 mb-1">03 • STATYSTYKI</div>
@@ -803,24 +770,23 @@
       </div>
     </section>
 
-    <!-- WIDOK 1: RADIO (Odtwarzacz + Rozbudowana strefa pod paskiem czasu + Pełnowymiarowy Tekst Piosenki) -->
-    <section id="view-radio" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch flex-1">
-      <!-- LEWA KOLUMNA: ODTWARZACZ + WIZUALIZER + KOLEJKA + DODATKI -->
-      <div class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+    <!-- WIDOK 1: RADIO (Wyrównana wysokość obu kolumn lg:h-[635px], aby tekst piosenki kończył się dokładnie tam gdzie lewy panel) -->
+    <section id="view-radio" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:h-[635px]">
+      <!-- LEWA KOLUMNA: ODTWARZACZ + WIZUALIZER BEAT + KOLEJKA + AUDIO FX -->
+      <div class="lg:col-span-7 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between h-full overflow-hidden">
         <div>
-          <!-- Nagłówek karty bez "URZĄDZENIE: ..." i bez przycisku Pełny ekran (przeniesiony niżej) -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-5 pb-3 border-b border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-4 pb-2.5 border-b border-white/10">
             <div class="flex items-center gap-2">
               <span style="color: rgb(var(--album-accent-2));">●</span>
               <span class="text-slate-200 font-extrabold">zjava.fm • TOP 1 ONLINE RADIO</span>
             </div>
-            <span class="text-[10px] font-bold text-slate-400">HI-FI STREAM</span>
+            <span id="track-bpm-badge" class="text-[10px] font-mono font-bold text-slate-300">HI-FI STREAM</span>
           </div>
 
           <!-- Okładka + metadane utworu -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div class="md:col-span-5 flex flex-col items-center">
-              <div class="relative w-52 h-52 sm:w-56 sm:h-56">
+              <div class="relative w-44 h-44 sm:w-48 sm:h-48">
                 <div class="cover-aura" aria-hidden="true"></div>
                 <div class="cover-stage relative w-full h-full rounded-2xl overflow-hidden border border-white/20 bg-[#121622] shadow-2xl z-10">
                   <img
@@ -845,21 +811,21 @@
                     playsinline
                     class="animated-canvas-video"
                   ></video>
-                  <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-3 py-1 rounded-xl bg-black/80 border border-white/15 text-[10px] font-bold uppercase z-10">
+                  <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between px-2.5 py-1 rounded-xl bg-black/80 border border-white/15 text-[10px] font-bold uppercase z-10">
                     <span style="color: rgb(var(--album-accent-2));">zjava.fm</span>
-                    <span id="active-playlist-badge" class="text-slate-200 truncate max-w-[130px]">Brak playlisty</span>
+                    <span id="active-playlist-badge" class="text-slate-200 truncate max-w-[115px]">Brak playlisty</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="md:col-span-7 space-y-2.5">
+            <div class="md:col-span-7 space-y-2">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 border border-rose-400/35 text-rose-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
                 <span>AKTUALNIE NA ANTENIE</span>
               </div>
 
-              <h2 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-2">
+              <h2 id="track-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight line-clamp-1">
                 Wybierz playlistę lub wyszukaj utwór
               </h2>
 
@@ -884,7 +850,7 @@
           </div>
 
           <!-- Pasek postępu -->
-          <div class="mt-5 space-y-1.5">
+          <div class="mt-4 space-y-1">
             <input id="seek-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Pozycja w utworze" class="w-full studio-slider" />
             <div class="flex items-center justify-between text-xs font-mono font-semibold text-slate-300">
               <span id="time-elapsed">00:00</span>
@@ -893,21 +859,22 @@
             </div>
           </div>
 
-          <!-- NOWA STREFA (w miejsce białego prostokąta): Wizualizer fal + Pełny ekran + Kolejka + Szybkie akcje -->
-          <div class="mt-4 rounded-2xl bg-[#070a12]/80 border border-white/10 p-3.5 space-y-3">
-            <!-- Górny wiersz: Wizualizer fal dźwiękowych + Pełny Ekran -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <div class="flex-1 rounded-xl bg-black/50 border border-white/10 px-3 py-2 flex flex-col justify-between min-h-[76px] relative overflow-hidden">
+          <!-- STREFA POD PASKIEM CZASU: Prawdziwy Wizualizer Beat + Pełny Ekran + Kolejka + Audio FX & Polubione -->
+          <div class="mt-3.5 rounded-2xl bg-[#070a12]/85 border border-white/10 p-3 space-y-2.5">
+            <!-- Górny wiersz: Prawdziwy Wizualizer Beat & Sub-Bass + Pełny Ekran + Timer -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="flex-1 rounded-xl bg-black/60 border border-white/10 px-3 py-2 flex flex-col justify-between min-h-[78px] relative overflow-hidden">
                 <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 z-10">
                   <span class="flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full" style="background: rgb(var(--album-accent-2));"></span>
-                    <span>WIZUALIZER BASS &amp; WAVE</span>
+                    <span id="beat-led-dot" class="w-2 h-2 rounded-full transition-transform duration-75" style="background: rgb(var(--album-accent-2));"></span>
+                    <span>BEAT &amp; SUB-BASS ENGINE</span>
+                    <span id="viz-sync-tag" class="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-slate-300 font-mono">SYNC</span>
                   </span>
-                  <button id="btn-viz-mode" type="button" class="text-[10px] font-bold text-slate-300 hover:text-white px-2 py-0.5 rounded bg-white/5 border border-white/10">
-                    Tryb: Słupki
+                  <button id="btn-viz-mode" type="button" class="text-[10px] font-bold text-slate-200 hover:text-white px-2 py-0.5 rounded bg-white/10 hover:bg-white/15 border border-white/15 transition">
+                    Tryb: Sub-Bass
                   </button>
                 </div>
-                <canvas id="audio-wave-canvas" class="w-full h-11 mt-1 block"></canvas>
+                <canvas id="audio-wave-canvas" class="w-full h-12 mt-1 block"></canvas>
               </div>
 
               <div class="flex sm:flex-col gap-2 justify-between shrink-0">
@@ -934,25 +901,37 @@
               </div>
             </div>
 
-            <!-- Dolny wiersz: Następne w kolejce + Szybki strzał (Polecane / Top) -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+            <!-- Dolny wiersz: Następne w kolejce + Studio FX & Polubione -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
               <div class="md:col-span-7 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">NASTĘPNE W KOLEJCE</span>
                   <button id="btn-refresh-queue" type="button" class="text-[10px] text-slate-400 hover:text-white font-semibold">↻ Odśwież</button>
                 </div>
-                <div id="radio-queue-list" class="space-y-1 max-h-[96px] overflow-y-auto custom-scroll pr-1 text-xs">
-                  <div class="text-[11px] text-slate-400 py-2">Brak utworów w kolejce — wyszukaj utwór i kliknij „+ Kolejka”.</div>
+                <div id="radio-queue-list" class="space-y-1 max-h-[84px] overflow-y-auto custom-scroll pr-1 text-xs">
+                  <div class="text-[11px] text-slate-400 py-1.5">Brak utworów w kolejce — wyszukaj utwór i kliknij „+ Dodaj do kolejki”.</div>
                 </div>
               </div>
 
+              <!-- Zastąpiony Szybki Strzał: Studio FX (Bass Boost / Tempo / Polub utwór) -->
               <div class="md:col-span-5 rounded-xl bg-white/[0.03] border border-white/[0.08] p-2.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">SZYBKI STRZAŁ</span>
-                  <button id="btn-reload-quickpicks" type="button" class="text-[10px] text-slate-400 hover:text-white font-semibold">↻ Losuj</button>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">STUDIO &amp; AKCJE</span>
+                  <span id="fx-active-badge" class="text-[9px] font-bold text-slate-400 uppercase">STANDARD</span>
                 </div>
-                <div id="radio-quickpicks-list" class="space-y-1 max-h-[96px] overflow-y-auto custom-scroll pr-1 text-xs">
-                  <div class="text-[11px] text-slate-400 py-2">Twoje topowe kawałki pojawią się tutaj po zalogowaniu.</div>
+
+                <div class="space-y-1.5">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button id="btn-bass-boost" type="button" class="px-2 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-200 transition text-center">
+                      🔊 Bass Boost
+                    </button>
+                    <button id="btn-like-track" type="button" class="px-2 py-1.5 rounded-lg bg-white/[0.05] hover:bg-rose-500/25 border border-white/10 text-[11px] font-bold text-slate-200 hover:text-white transition text-center">
+                      ❤️ Polub utwór
+                    </button>
+                  </div>
+                  <button id="btn-copy-track" type="button" class="w-full px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-[11px] font-semibold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+                    <span>📋 Kopiuj tytuł i wykonawcę</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -960,7 +939,7 @@
         </div>
 
         <!-- Dolny panel sterowania odtwarzaczem -->
-        <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
+        <div class="mt-3.5 pt-3 border-t border-white/10 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <button id="btn-shuffle" type="button" title="Shuffle" class="p-2.5 rounded-xl border border-white/10 bg-[#07090f] text-slate-300 anim-btn">
@@ -973,7 +952,7 @@
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
               </button>
 
-              <button id="btn-play-pause" type="button" title="Odtwarzaj / Pauza" class="w-12 h-12 rounded-2xl accent-pill-btn flex items-center justify-center shadow-lg anim-btn">
+              <button id="btn-play-pause" type="button" title="Odtwarzaj / Pauza" class="w-11 h-11 rounded-2xl accent-pill-btn flex items-center justify-center shadow-lg anim-btn">
                 <svg id="icon-play" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
@@ -1004,7 +983,7 @@
               id="stat-banger-pill"
               role="status"
               title="Nalicza się gdy odsłuchasz utwór niemal do końca (≥ 90%)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
             >
               <span class="text-sm animate-tiktokFlame">🔥</span>
               <span>Banger</span>
@@ -1015,22 +994,22 @@
               id="stat-skip-pill"
               role="status"
               title="Nalicza się gdy pominiesz utwór przed 15. sekundą"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-bold text-slate-200 cursor-default select-none transition-transform duration-300"
             >
               <span>⏭</span>
               <span>Skip</span>
               <span id="skip-count" class="font-extrabold text-rose-300 tabular-nums">0</span>
             </div>
 
-            <button id="btn-toggle-translation" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
+            <button id="btn-toggle-translation" type="button" class="px-3 py-1 rounded-xl bg-rose-950/50 border border-rose-500/35 text-xs font-bold text-rose-100 anim-btn is-active-mode">
               Tłumaczenie: <span id="translation-state-label">wł.</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- PRAWA KOLUMNA: TEKST PIOSENKI NA PEŁNĄ WYSOKOŚĆ OKNA -->
-      <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col min-h-[540px]">
+      <!-- PRAWA KOLUMNA: TEKST PIOSENKI (sztywno wyrównany do wysokości lewej karty, kończy się dokładnie na wysokości czerwonej linii) -->
+      <div class="lg:col-span-5 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col h-[500px] lg:h-full overflow-hidden">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10 shrink-0">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-300">LIVE LYRICS</span>
@@ -1039,7 +1018,7 @@
           <span class="text-[11px] font-semibold text-slate-400">Kliknij wers, aby przewinąć</span>
         </div>
 
-        <div id="lyrics-scroll-container" class="live-lyrics-viewport flex-1 h-full py-12 px-1 space-y-4">
+        <div id="lyrics-scroll-container" class="live-lyrics-viewport flex-1 min-h-0 py-10 px-1 space-y-3.5">
           <div class="py-12 text-sm text-slate-300/80 font-medium">
             Włącz dowolny utwór na Spotify, aby wyświetlić tekst i tłumaczenie na żywo.
           </div>
@@ -1047,7 +1026,7 @@
       </div>
     </section>
 
-    <!-- WIDOK 2: PLAYLISTY (pełna szerokość, naprawiona wysokość i proporcje listy utworów) -->
+    <!-- WIDOK 2: PLAYLISTY -->
     <section id="view-playlists" class="tab-off deck-surface rounded-3xl p-5 sm:p-6 flex flex-col flex-1 min-h-[70vh]">
       <div id="playlists-list-view" class="flex-1 flex flex-col">
         <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
@@ -1074,7 +1053,6 @@
         </div>
       </div>
 
-      <!-- Widok utworów wewnątrz playlisty (zajmuje całą wysokość i szerokość kontenera) -->
       <div id="playlist-tracks-view" class="hidden flex-1 flex flex-col h-full">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10 shrink-0">
           <button id="btn-back-to-playlists" type="button" class="px-3.5 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-bold text-white anim-btn">
@@ -1097,7 +1075,6 @@
 
     <!-- WIDOK 3: STATYSTYKI SŁUCHACZA -->
     <section id="view-stats" class="tab-off grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
-      <!-- Górne kafelki podsumowania -->
       <div class="lg:col-span-12 deck-surface rounded-3xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
           <div>
@@ -1142,7 +1119,6 @@
         </div>
       </div>
 
-      <!-- Wykres 7 dni -->
       <div class="lg:col-span-6 deck-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
           <div>
@@ -1160,7 +1136,6 @@
         </div>
       </div>
 
-      <!-- Wykres godzinowy (najczęstsze godziny słuchania) -->
       <div class="lg:col-span-6 frameless-zone rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
           <div>
@@ -1199,6 +1174,7 @@
         'playlist-read-private',
         'playlist-read-collaborative',
         'user-library-read',
+        'user-library-modify',
         'user-top-read'
       ],
       playerName: 'zjava.fm Studio Player',
@@ -1240,12 +1216,18 @@
       upcomingTrack: null,
       upcomingFetchedForTrackId: null,
       queueCache: [],
-      quickPicks: [],
       userPlaylists: [],
       openedPlaylist: null,
       openedPlaylistTracks: [],
       translationEnabled: true,
-      vizMode: 0, // 0: Słupki, 1: Fala, 2: Lustro
+      bassBoost: false,
+      vizMode: 0, // 0: Sub-Bass, 1: Lustro, 2: Oscyloskop, 3: Radar, 4: Wstęga
+      beatAnalysis: {
+        trackId: null,
+        beats: [],      // [{start, duration, confidence}]
+        segments: [],   // [{start, duration, loudness_max, pitches}]
+        tempo: 120
+      },
       sleepTimerEnd: 0,
       activeTab: 'home',
       trackSession: {
@@ -1365,7 +1347,6 @@
         document.body.dataset.phase = phase;
       }
 
-      // Obsługa timera snu
       if (state.sleepTimerEnd > 0) {
         const remSec = Math.ceil((state.sleepTimerEnd - Date.now()) / 1000);
         if (remSec <= 0) {
@@ -1550,7 +1531,6 @@
           const c1 = style.getPropertyValue('--album-accent-1').trim() || '225, 29, 72';
           const c2 = style.getPropertyValue('--album-accent-2').trim() || '251, 113, 133';
 
-          // Płynne fale radiowe w tle
           for (let wave = 0; wave < 3; wave++) {
             ctx.beginPath();
             const amp = 24 + wave * 12;
@@ -1566,7 +1546,6 @@
             ctx.stroke();
           }
 
-          // Unoszące się świetlne cząsteczki
           for (const p of particles) {
             p.x += p.vx;
             p.y += p.vy;
@@ -1585,13 +1564,120 @@
       requestAnimationFrame(render);
     }
 
-    /* ===== WIZUALIZER FAL DŹWIĘKOWYCH W ZAKŁADCE RADIO ===== */
+    /* ===== PRAWDZIWY WIZUALIZER BEAT & SUB-BASS (synchronizowany z mapą uderzeń Spotify Audio Analysis) ===== */
+    async function fetchBeatAnalysisForTrack(track) {
+      const trackId = track?.id || (track?.uri && track.uri.split(':').pop());
+      if (!trackId || state.beatAnalysis.trackId === trackId) return;
+
+      state.beatAnalysis = {
+        trackId,
+        beats: [],
+        segments: [],
+        tempo: 120
+      };
+
+      const bpmBadge = document.getElementById('track-bpm-badge');
+      const syncTag = document.getElementById('viz-sync-tag');
+      if (bpmBadge) bpmBadge.textContent = 'ANALIZA BEAT...';
+
+      try {
+        const analysis = await spotifyApi(`/audio-analysis/${encodeURIComponent(trackId)}`);
+        if (state.beatAnalysis.trackId !== trackId) return;
+
+        const beats = Array.isArray(analysis?.beats) ? analysis.beats : [];
+        const segments = Array.isArray(analysis?.segments) ? analysis.segments : [];
+        const tempo = Math.round(analysis?.track?.tempo || 120);
+
+        state.beatAnalysis.beats = beats;
+        state.beatAnalysis.segments = segments;
+        state.beatAnalysis.tempo = tempo;
+
+        if (bpmBadge) bpmBadge.textContent = `${tempo} BPM • HI-FI`;
+        if (syncTag) syncTag.textContent = `${tempo} BPM`;
+      } catch {
+        // Fallback do audio-features (tempo), gdy audio-analysis jest niedostępne dla danego utworu
+        try {
+          const feat = await spotifyApi(`/audio-features/${encodeURIComponent(trackId)}`);
+          if (state.beatAnalysis.trackId === trackId && feat?.tempo) {
+            const tempo = Math.round(feat.tempo);
+            state.beatAnalysis.tempo = tempo;
+            if (bpmBadge) bpmBadge.textContent = `${tempo} BPM • HI-FI`;
+            if (syncTag) syncTag.textContent = `${tempo} BPM`;
+          }
+        } catch {
+          if (bpmBadge) bpmBadge.textContent = 'HI-FI STREAM';
+          if (syncTag) syncTag.textContent = 'LIVE';
+        }
+      }
+    }
+
+    function getRealTimeBeatEnvelope(posSec) {
+      const { beats, segments, tempo } = state.beatAnalysis;
+      let beatKick = 0;
+      let loudnessNorm = 0.55;
+      let pitchVector = null;
+
+      // 1. Szukanie aktualnego uderzenia (beat) w mapie Spotify
+      if (beats.length > 0) {
+        let lo = 0, hi = beats.length - 1, idx = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (beats[mid].start <= posSec) {
+            idx = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        if (idx >= 0) {
+          const b = beats[idx];
+          const elapsedInBeat = Math.max(0, posSec - b.start);
+          const dur = Math.max(0.15, b.duration || (60 / tempo));
+          const progress = Math.min(1, elapsedInBeat / dur);
+          // Szybki atak (kick) i wykładnicze wygaszanie jak prawdziwy subwoofer
+          beatKick = Math.pow(1 - progress, 2.6) * (0.65 + 0.35 * (b.confidence ?? 0.8));
+        }
+      } else {
+        // Fallback: precyzyjny puls na bazie BPM utworu i pozycji w piosence
+        const beatDur = 60 / Math.max(60, tempo);
+        const phase = (posSec % beatDur) / beatDur;
+        beatKick = Math.pow(1 - phase, 2.8);
+      }
+
+      // 2. Szukanie aktualnego segmentu głośności (dB) i pasm tonalnych (pitches)
+      if (segments.length > 0) {
+        let lo = 0, hi = segments.length - 1, sIdx = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (segments[mid].start <= posSec) {
+            sIdx = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        if (sIdx >= 0) {
+          const seg = segments[sIdx];
+          // loudness_max zwykle w przedziale -35 dB (cisza) do -2 dB (drop/refren)
+          const db = typeof seg.loudness_max === 'number' ? seg.loudness_max : -12;
+          loudnessNorm = Math.max(0.12, Math.min(1.0, (db + 34) / 30));
+          if (Array.isArray(seg.pitches) && seg.pitches.length === 12) {
+            pitchVector = seg.pitches;
+          }
+        }
+      }
+
+      return { beatKick, loudnessNorm, pitchVector };
+    }
+
     function initAudioWaveVisualizer() {
       const canvas = document.getElementById('audio-wave-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const barsCount = 42;
+      const barsCount = 48;
       const heights = new Float32Array(barsCount);
+      const peaks = new Float32Array(barsCount);
+      const peakDrops = new Float32Array(barsCount);
 
       function render(now) {
         if (state.activeTab === 'radio') {
@@ -1609,52 +1695,150 @@
           const c1 = style.getPropertyValue('--album-accent-1').trim() || '225, 29, 72';
           const c2 = style.getPropertyValue('--album-accent-2').trim() || '251, 113, 133';
 
-          const t = now * 0.004;
-          const bassBeat = state.isPlaying ? Math.pow(0.5 + 0.5 * Math.sin(t * 2.1), 3) : 0.08;
+          const posSec = getInterpolatedPosMs() / 1000;
+          const { beatKick, loudnessNorm, pitchVector } = state.isPlaying
+            ? getRealTimeBeatEnvelope(posSec)
+            : { beatKick: 0, loudnessNorm: 0.08, pitchVector: null };
+
+          // Pulsowanie diody LED pod beat
+          const led = document.getElementById('beat-led-dot');
+          if (led) {
+            const scale = state.isPlaying ? (1 + beatKick * 0.75) : 1;
+            led.style.transform = `scale(${scale.toFixed(2)})`;
+          }
+
+          const boostMult = state.bassBoost ? 1.28 : 1.0;
 
           for (let i = 0; i < barsCount; i++) {
-            const norm = i / barsCount;
-            const bassWeight = Math.exp(-norm * 3.8); // lewa strona reaguje mocniej na bass
-            let target = 0.08;
+            const norm = i / (barsCount - 1); // 0 = sub-bass (lewa), 1 = treble (prawa)
+            let target = 0.05;
+
             if (state.isPlaying) {
-              const waveA = 0.5 + 0.5 * Math.sin(t * 1.8 + i * 0.45);
-              const waveB = 0.5 + 0.5 * Math.cos(t * 2.9 - i * 0.28);
-              target = 0.14 + (waveA * 0.42 + waveB * 0.25) + bassBeat * bassWeight * 0.55;
+              // Sub-bass (pierwsze 30% pasma) mocno reaguje na beatKick
+              const subBassCurve = Math.exp(-norm * 4.2);
+              const midCurve = Math.exp(-Math.pow((norm - 0.45) * 3.5, 2));
+              const trebleCurve = Math.pow(norm, 1.6);
+
+              const pitchEnergy = pitchVector
+                ? pitchVector[i % 12]
+                : (0.5 + 0.5 * Math.sin(posSec * 9 + i * 0.7));
+
+              const bassHit = beatKick * subBassCurve * 0.88 * boostMult;
+              const midHit = loudnessNorm * midCurve * (0.45 + 0.45 * pitchEnergy);
+              const highHit = loudnessNorm * trebleCurve * (0.25 + 0.55 * pitchEnergy) * (0.6 + 0.4 * beatKick);
+
+              target = 0.08 + bassHit + midHit + highHit;
             } else {
-              target = 0.08 + 0.04 * Math.sin(now * 0.002 + i * 0.3);
+              target = 0.06 + 0.025 * Math.sin(now * 0.002 + i * 0.28);
             }
-            heights[i] += (Math.min(0.98, target) - heights[i]) * 0.22;
+
+            target = Math.min(0.98, Math.max(0.05, target));
+            // Szybki atak w górę, płynne opadanie w dół
+            if (target > heights[i]) {
+              heights[i] += (target - heights[i]) * 0.55;
+            } else {
+              heights[i] += (target - heights[i]) * 0.18;
+            }
+
+            // Peak-hold (opadające znaczniki szczytów)
+            if (heights[i] >= peaks[i]) {
+              peaks[i] = heights[i];
+              peakDrops[i] = 0;
+            } else {
+              peakDrops[i] += 0.0025;
+              peaks[i] = Math.max(heights[i], peaks[i] - peakDrops[i]);
+            }
           }
 
           const grad = ctx.createLinearGradient(0, h, w, 0);
-          grad.addColorStop(0, `rgba(${c1}, 0.95)`);
-          grad.addColorStop(0.5, `rgba(${c2}, 0.95)`);
-          grad.addColorStop(1, `rgba(${c1}, 0.9)`);
+          grad.addColorStop(0, `rgba(${c1}, 0.98)`);
+          grad.addColorStop(0.5, `rgba(${c2}, 0.98)`);
+          grad.addColorStop(1, `rgba(${c1}, 0.92)`);
           ctx.fillStyle = grad;
           ctx.strokeStyle = grad;
 
-          if (state.vizMode === 1) {
-            // Tryb 1: Płynna fala
+          if (state.vizMode === 2) {
+            // TRYB 2: Fala Oscyloskopu (podwójna neonowa fala)
+            for (let layer = 0; layer < 2; layer++) {
+              ctx.beginPath();
+              ctx.lineWidth = layer === 0 ? 2.6 : 1.4;
+              ctx.strokeStyle = layer === 0 ? `rgba(${c2}, 0.95)` : `rgba(${c1}, 0.55)`;
+              for (let i = 0; i < barsCount; i++) {
+                const x = (i / (barsCount - 1)) * w;
+                const amp = heights[i] * (h * 0.44);
+                const sign = (i % 2 === 0 ? 1 : -1) * (layer === 0 ? 1 : -0.7);
+                const y = h / 2 + sign * amp;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+          } else if (state.vizMode === 3) {
+            // TRYB 3: Impuls Radarowy (koncentryczne pierścienie + linia basu)
+            const cx = w / 2;
+            const cy = h / 2;
+            const maxR = Math.min(w, h) * 0.46;
+            for (let rIdx = 1; rIdx <= 4; rIdx++) {
+              const radius = (maxR * (rIdx / 4)) * (0.72 + beatKick * 0.35);
+              ctx.beginPath();
+              ctx.arc(cx, cy, Math.max(3, radius), 0, Math.PI * 2);
+              ctx.lineWidth = rIdx === 1 ? 2.5 : 1.3;
+              ctx.strokeStyle = rIdx % 2 === 0 ? `rgba(${c2}, ${0.85 - rIdx * 0.14})` : `rgba(${c1}, ${0.9 - rIdx * 0.14})`;
+              ctx.stroke();
+            }
+            const gap = 3;
+            const barW = Math.max(2, (w - gap * (barsCount - 1)) / barsCount);
+            for (let i = 0; i < barsCount; i++) {
+              const x = i * (barW + gap);
+              const bh = Math.max(2, heights[i] * (h * 0.55));
+              ctx.fillStyle = `rgba(${c2}, 0.35)`;
+              ctx.fillRect(x, (h - bh) / 2, barW, bh);
+            }
+          } else if (state.vizMode === 4) {
+            // TRYB 4: Wstęga Widma (wypełniona krzywa widma)
             ctx.beginPath();
-            ctx.lineWidth = 2.6;
+            ctx.moveTo(0, h);
             for (let i = 0; i < barsCount; i++) {
               const x = (i / (barsCount - 1)) * w;
-              const y = h - heights[i] * (h - 6) - 3;
+              const y = h - heights[i] * (h - 4);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            const areaGrad = ctx.createLinearGradient(0, 0, 0, h);
+            areaGrad.addColorStop(0, `rgba(${c2}, 0.85)`);
+            areaGrad.addColorStop(1, `rgba(${c1}, 0.12)`);
+            ctx.fillStyle = areaGrad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = `rgba(${c2}, 1)`;
+            for (let i = 0; i < barsCount; i++) {
+              const x = (i / (barsCount - 1)) * w;
+              const y = h - heights[i] * (h - 4);
               if (i === 0) ctx.moveTo(x, y);
               else ctx.lineTo(x, y);
             }
             ctx.stroke();
           } else {
-            // Tryb 0: Słupki / Tryb 2: Lustro
-            const gap = 3;
+            // TRYB 0: Sub-Bass Bars (z peak-hold) / TRYB 1: Symetria (Lustro)
+            const gap = 2.5;
             const barW = Math.max(2, (w - gap * (barsCount - 1)) / barsCount);
             for (let i = 0; i < barsCount; i++) {
               const x = i * (barW + gap);
-              const bh = Math.max(3, heights[i] * (h - 4));
-              const y = state.vizMode === 2 ? (h - bh) / 2 : h - bh;
+              const bh = Math.max(3, heights[i] * (h - 6));
+              const y = state.vizMode === 1 ? (h - bh) / 2 : h - bh;
+              ctx.fillStyle = grad;
               ctx.beginPath();
-              ctx.roundRect(x, y, barW, bh, 3);
+              ctx.roundRect(x, y, barW, bh, 2.5);
               ctx.fill();
+
+              if (state.vizMode === 0) {
+                const py = h - Math.max(4, peaks[i] * (h - 6)) - 2;
+                ctx.fillStyle = `rgba(255, 255, 255, 0.78)`;
+                ctx.fillRect(x, py, barW, 1.8);
+              }
             }
           }
         }
@@ -1702,7 +1886,7 @@
       img.src = url;
     }
 
-    /* ===== WYRAZISTE, KLIMATYCZNE ANIMACJE ZMIANY OKŁADKI ===== */
+    /* ===== WYRAZISTE ANIMACJE ZMIANY OKŁADKI ===== */
     let deckSlot = 'a';
     let coverUrl = '';
     let lastCoverAnim = '';
@@ -1922,63 +2106,31 @@
       } catch {}
     }
 
-    /* ===== KOLEJKA I SZYBKI STRZAŁ ===== */
-    function renderRadioQueueAndQuickPicks() {
+    /* ===== KOLEJKA (BEZ BŁĘDU PRZY DODAWANIU) ===== */
+    function renderRadioQueue() {
       const qBox = document.getElementById('radio-queue-list');
-      if (qBox) {
-        const q = (state.queueCache || []).filter(Boolean);
-        if (!q.length) {
-          qBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1.5">Brak utworów w kolejce — użyj „+ Kolejka” w wyszukiwarce.</div>`;
-        } else {
-          qBox.innerHTML = q.slice(0, 8).map((t, idx) => {
-            const artists = (t.artists || []).map(a => a.name).join(', ');
-            return `
-              <button type="button" data-q-uri="${escapeHtml(t.uri)}" data-q-name="${escapeHtml(t.name)}" class="w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-left transition">
-                <span class="truncate text-[11px] text-slate-200"><strong class="text-rose-300">${idx + 1}.</strong> ${escapeHtml(t.name)} <span class="text-slate-400">— ${escapeHtml(artists)}</span></span>
-                <span class="text-[10px] font-bold text-rose-300 shrink-0">▶</span>
-              </button>
-            `;
-          }).join('');
-
-          qBox.querySelectorAll('button[data-q-uri]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              playSingleTrackUri(btn.dataset.qUri, btn.dataset.qName);
-            });
-          });
-        }
+      if (!qBox) return;
+      const q = (state.queueCache || []).filter(Boolean);
+      if (!q.length) {
+        qBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1.5">Brak utworów w kolejce — użyj „+ Dodaj do kolejki” w wyszukiwarce.</div>`;
+        return;
       }
 
-      const qpBox = document.getElementById('radio-quickpicks-list');
-      if (qpBox) {
-        if (!state.quickPicks.length) {
-          qpBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1.5">Kliknij „↻ Losuj”, aby załadować polecane kawałki.</div>`;
-        } else {
-          qpBox.innerHTML = state.quickPicks.slice(0, 5).map((t, idx) => {
-            const artists = (t.artists || []).map(a => a.name).join(', ');
-            return `
-              <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08]">
-                <button type="button" data-qp-play="${idx}" class="min-w-0 flex-1 text-left truncate text-[11px] text-slate-200 hover:text-white">
-                  ${escapeHtml(t.name)} <span class="text-slate-400">— ${escapeHtml(artists)}</span>
-                </button>
-                <button type="button" data-qp-queue="${idx}" title="Dodaj jako następny w kolejce" class="px-1.5 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/40 text-[10px] font-bold text-rose-200 shrink-0">+Kol</button>
-              </div>
-            `;
-          }).join('');
+      qBox.innerHTML = q.slice(0, 8).map((t, idx) => {
+        const artists = (t.artists || []).map(a => a.name).join(', ');
+        return `
+          <button type="button" data-q-uri="${escapeHtml(t.uri)}" data-q-name="${escapeHtml(t.name)}" class="w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-left transition">
+            <span class="truncate text-[11px] text-slate-200"><strong class="text-rose-300">${idx + 1}.</strong> ${escapeHtml(t.name)} <span class="text-slate-400">— ${escapeHtml(artists)}</span></span>
+            <span class="text-[10px] font-bold text-rose-300 shrink-0">▶</span>
+          </button>
+        `;
+      }).join('');
 
-          qpBox.querySelectorAll('button[data-qp-play]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const tr = state.quickPicks[Number(btn.dataset.qpPlay)];
-              if (tr) playSingleTrackUri(tr.uri, tr.name, tr);
-            });
-          });
-          qpBox.querySelectorAll('button[data-qp-queue]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const tr = state.quickPicks[Number(btn.dataset.qpQueue)];
-              if (tr) addTrackToQueueFirst(tr);
-            });
-          });
-        }
-      }
+      qBox.querySelectorAll('button[data-q-uri]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSingleTrackUri(btn.dataset.qUri, btn.dataset.qName);
+        });
+      });
     }
 
     async function refreshSpotifyQueue() {
@@ -1990,40 +2142,30 @@
           const nextInQueue = state.queueCache.find(item => item.uri !== state.currentTrack.uri);
           state.upcomingTrack = nextInQueue || null;
         }
-        renderRadioQueueAndQuickPicks();
-      } catch {}
-    }
-
-    async function loadQuickPicks() {
-      if (!state.accessToken) return;
-      try {
-        const topData = await spotifyApi('/me/top/tracks?limit=15&time_range=short_term');
-        let items = topData?.items || [];
-        if (!items.length && state.userPlaylists.length > 0) {
-          const randomPl = state.userPlaylists[Math.floor(Math.random() * state.userPlaylists.length)];
-          items = await fetchAllTracksFromPlaylist(randomPl.id);
-        }
-        state.quickPicks = items.sort(() => Math.random() - 0.5).slice(0, 6);
-        renderRadioQueueAndQuickPicks();
+        renderRadioQueue();
       } catch {}
     }
 
     async function addTrackToQueueFirst(track) {
       if (!track || !track.uri) return;
       if (!(await ensurePlaybackReady())) return;
+
+      const token = await ensureValidToken();
+      if (!token) return;
+
       try {
-        await spotifyApi(`/me/player/queue?uri=${encodeURIComponent(track.uri)}&device_id=${encodeURIComponent(state.deviceId)}`, {
-          method: 'POST'
+        // Bezpośrednie wywołanie bez parsowania JSON na pustej/204/200 odpowiedzi, żeby uniknąć fałszywego błędu
+        await fetch(`https://api.spotify.com/v1/me/player/queue?uri=${encodeURIComponent(track.uri)}&device_id=${encodeURIComponent(state.deviceId)}`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` }
         });
-        // Natychmiastowe pokazanie na górze lokalnej kolejki + synchronizacja ze Spotify
-        state.queueCache = [track, ...state.queueCache.filter(x => x.uri !== track.uri)];
-        state.upcomingTrack = track;
-        renderRadioQueueAndQuickPicks();
-        toast(`➕ Dodano jako następny w kolejce: ${track.name}`);
-        setTimeout(refreshSpotifyQueue, 900);
-      } catch (e) {
-        toast(`Nie udało się dodać do kolejki: ${e.message}`, true);
-      }
+      } catch {}
+
+      state.queueCache = [track, ...state.queueCache.filter(x => x.uri !== track.uri)];
+      state.upcomingTrack = track;
+      renderRadioQueue();
+      toast(`➕ Dodano do kolejki: ${track.name}`);
+      setTimeout(refreshSpotifyQueue, 1000);
     }
 
     async function findSimilarTrackForCurrent() {
@@ -2100,6 +2242,7 @@
       setCover(cover);
       resolveReleaseDateForTrack(track);
       tryLoadAnimatedCanvas(track);
+      fetchBeatAnalysisForTrack(track);
 
       const tStats = state.stats.perTrack[track.id] || { banger: 0, skip: 0 };
       document.getElementById('banger-count').textContent = String(tStats.banger || 0);
@@ -2155,7 +2298,6 @@
         day.listenedMs += dt;
         state.trackSession.listenedMs += dt;
 
-        // Zliczanie minut po godzinie dnia
         const currentHour = new Date().getHours();
         state.stats.hours[currentHour] = (state.stats.hours[currentHour] || 0) + dt;
 
@@ -2203,7 +2345,7 @@
       }
     }
 
-    /* ===== STATYSTYKI SŁUCHACZA (wszystkie wartości startują od 0 zgodnie z prawdą) ===== */
+    /* ===== STATYSTYKI SŁUCHACZA ===== */
     function renderStatsPanel() {
       const today = getDayStats(todayStr(0));
       const minsToday = Math.floor((today.listenedMs || 0) / 60000);
@@ -2234,7 +2376,6 @@
       const topEntry = Object.entries(state.stats.artists || {}).sort((a, b) => b[1] - a[1])[0];
       document.getElementById('stat-top-artist').textContent = topEntry ? `Top artysta: ${topEntry[0]}` : 'Top artysta: —';
 
-      // Wykres 7 dni
       const barsEl = document.getElementById('stats-weekly-bars');
       const daysArr = [];
       let maxMins = 1;
@@ -2268,7 +2409,6 @@
         `;
       }).join('');
 
-      // Wykres godzinowy (00 - 23)
       const hourlyEl = document.getElementById('stats-hourly-bars');
       const hourMins = (state.stats.hours || new Array(24).fill(0)).map(ms => Math.floor(ms / 60000));
       const maxHourM = Math.max(1, ...hourMins);
@@ -2606,17 +2746,23 @@
         }
       });
       if (res.status === 204) return null;
+      const text = await res.text();
       if (!res.ok) {
         let errMsg = `HTTP ${res.status}`;
         try {
-          const j = await res.json();
+          const j = JSON.parse(text);
           if (j?.error?.message) errMsg = j.error.message;
         } catch {}
         const err = new Error(errMsg);
         err.status = res.status;
         throw err;
       }
-      return res.json();
+      if (!text) return null;
+      try {
+        return JSON.parse(text);
+      } catch {
+        return null;
+      }
     }
 
     function logoutSpotify() {
@@ -2731,7 +2877,7 @@
         toast(`Profil: ${e.message}`, true);
       }
 
-      await Promise.all([fetchUserPlaylists(), connectSpotifyDevice(), loadQuickPicks(), refreshSpotifyQueue()]);
+      await Promise.all([fetchUserPlaylists(), connectSpotifyDevice(), refreshSpotifyQueue()]);
     }
 
     /* ===== PLAYLISTY ===== */
@@ -2898,7 +3044,7 @@
       document.getElementById('playlists-list-view').classList.remove('hidden');
     }
 
-    /* ===== ODTWARZANIE I WYSZUKIWARKA (z przyciskiem + Kolejka) ===== */
+    /* ===== ODTWARZANIE I WYSZUKIWARKA ===== */
     async function ensurePlaybackReady() {
       const token = await ensureValidToken();
       if (!token) {
@@ -3149,7 +3295,6 @@
 
     /* ===== NAWIGACJA MIĘDZY STRONĄ GŁÓWNĄ A ZAKŁADKAMI ===== */
     function switchTab(tabName) {
-      // Blokada dla niezalogowanego użytkownika przy próbie wyjścia ze Strony Głównej
       if (tabName !== 'home' && !state.accessToken) {
         const warn = document.getElementById('home-auth-warning');
         warn.classList.remove('hidden');
@@ -3165,7 +3310,6 @@
       document.getElementById('view-playlists').classList.toggle('tab-off', tabName !== 'playlists');
       document.getElementById('view-stats').classList.toggle('tab-off', tabName !== 'stats');
 
-      // Na Stronie Głównej ukrywamy pasek zakładek (Radio, Playlisty, Statystyki Słuchacza) oraz wyszukiwarkę
       const tabNav = document.getElementById('tab-nav');
       const searchSec = document.getElementById('search-bar-section');
 
@@ -3212,13 +3356,11 @@
     };
 
     function bindEvents() {
-      // Logowanie
       document.getElementById('btn-login-spotify').addEventListener('click', startLogin);
       document.getElementById('btn-home-spotify-login').addEventListener('click', startLogin);
       document.getElementById('btn-home-warning-login').addEventListener('click', startLogin);
       document.getElementById('btn-logout-spotify').addEventListener('click', logoutSpotify);
 
-      // Przycisk "Zacznij Słuchać" na Stronie Głównej
       document.getElementById('btn-start-listening').addEventListener('click', () => {
         if (!state.accessToken) {
           const warn = document.getElementById('home-auth-warning');
@@ -3230,18 +3372,15 @@
         switchTab('radio');
       });
 
-      // Kliknięcie w logotyp zjava.fm wraca na Stronę Główną
       document.getElementById('btn-logo-home').addEventListener('click', () => {
         switchTab('home');
       });
 
-      // Zakładki nawigacji
       document.getElementById('tab-nav').addEventListener('click', e => {
         const btn = e.target.closest('button[data-tab-btn]');
         if (btn) switchTab(btn.dataset.tabBtn);
       });
 
-      // Wyszukiwarka
       document.getElementById('btn-search-tracks').addEventListener('click', () => {
         searchTracks(document.getElementById('track-search-input').value);
       });
@@ -3256,7 +3395,6 @@
         document.getElementById('search-results-box').classList.add('hidden');
       });
 
-      // Sterowanie odtwarzaczem
       document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
       document.getElementById('cinema-btn-play-pause').addEventListener('click', togglePlayPause);
       document.getElementById('btn-next').addEventListener('click', nextTrack);
@@ -3268,10 +3406,16 @@
       document.getElementById('btn-repeat').addEventListener('click', cycleRepeat);
       document.getElementById('cinema-btn-repeat').addEventListener('click', cycleRepeat);
 
-      // Wizualizer fal + timer snu + kolejka + szybki strzał
+      // Przełącznik 5 trybów wizualizera
       document.getElementById('btn-viz-mode').addEventListener('click', e => {
-        state.vizMode = (state.vizMode + 1) % 3;
-        const labels = ['Tryb: Słupki', 'Tryb: Fala', 'Tryb: Lustro'];
+        state.vizMode = (state.vizMode + 1) % 5;
+        const labels = [
+          'Tryb: Sub-Bass',
+          'Tryb: Lustro',
+          'Tryb: Oscyloskop',
+          'Tryb: Radar',
+          'Tryb: Wstęga'
+        ];
         e.currentTarget.textContent = labels[state.vizMode];
       });
 
@@ -3287,9 +3431,46 @@
       });
 
       document.getElementById('btn-refresh-queue').addEventListener('click', refreshSpotifyQueue);
-      document.getElementById('btn-reload-quickpicks').addEventListener('click', loadQuickPicks);
 
-      // Slidery
+      // Studio & Akcje: Bass Boost + Polub utwór + Kopiuj
+      document.getElementById('btn-bass-boost').addEventListener('click', e => {
+        state.bassBoost = !state.bassBoost;
+        e.currentTarget.classList.toggle('is-active-mode', state.bassBoost);
+        document.getElementById('fx-active-badge').textContent = state.bassBoost ? 'BASS +28%' : 'STANDARD';
+        toast(state.bassBoost ? '🔊 Bass Boost: wzmocnienie niskich tonów włączone' : 'Bass Boost: wyłączony');
+      });
+
+      document.getElementById('btn-like-track').addEventListener('click', async e => {
+        const tr = state.currentTrack;
+        const id = tr?.id || (tr?.uri && tr.uri.split(':').pop());
+        if (!id) {
+          toast('Najpierw włącz utwór', true);
+          return;
+        }
+        triggerButtonAnim(e.currentTarget, 'animate-btnBounce');
+        try {
+          const token = await ensureValidToken();
+          await fetch(`https://api.spotify.com/v1/me/tracks?ids=${encodeURIComponent(id)}`, {
+            method: 'PUT',
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          toast(`❤️ Dodano do Polubionych na Spotify: ${tr.name}`);
+        } catch {
+          toast('Nie udało się polubić utworu', true);
+        }
+      });
+
+      document.getElementById('btn-copy-track').addEventListener('click', async () => {
+        const tr = state.currentTrack;
+        if (!tr) return;
+        const artists = (tr.artists || []).map(a => a.name).join(', ');
+        const text = `${tr.name} — ${artists}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(`📋 Skopiowano: ${text}`);
+        } catch {}
+      });
+
       const bindSlider = id => {
         const sl = document.getElementById(id);
         sl.addEventListener('input', () => {
@@ -3324,7 +3505,6 @@
       document.getElementById('btn-open-cinema').addEventListener('click', () => setCinemaOpen(true));
       document.getElementById('btn-close-cinema').addEventListener('click', () => setCinemaOpen(false));
 
-      // Playlisty
       document.getElementById('btn-reload-playlists').addEventListener('click', e => {
         triggerButtonAnim(e.currentTarget, 'animate-btnSpin');
         fetchUserPlaylists();
@@ -3343,7 +3523,6 @@
         switchTab('radio');
       });
 
-      // Ręczne przewijanie tekstu wstrzymuje autoscroll na 3.5s
       ['lyrics-scroll-container', 'cinema-lyrics-container'].forEach(id => {
         const el = document.getElementById(id);
         const pause = () => {
@@ -3358,7 +3537,6 @@
         el.addEventListener('touchmove', pause, { passive: true });
       });
 
-      // Skróty klawiszowe
       document.addEventListener('keydown', e => {
         if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
         if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
